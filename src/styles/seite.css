@@ -133,3 +133,26 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .galerie figure img, .zwei img { aspect-ratio: 16 / 9; object-fit: cover; }
 .prosa { max-width: 720px; }
 .prosa h3 { margin-top: 24px; }
+
+/* Account area */
+.konto { max-width: 720px; }
+.konto [hidden] { display: none !important; }
+.konto section { margin-top: 40px; }
+.karte-rand { border: var(--rand); background: color-mix(in srgb, var(--sign-panel) 70%, transparent); padding: 18px 20px; }
+.konto form { display: grid; gap: 14px; }
+.konto label { display: grid; gap: 6px; font-size: 15px; color: var(--ui-text-dim); }
+.konto input { font: inherit; color: var(--ui-text); background: var(--night-sky); border: var(--rand); padding: 9px 12px; }
+.konto input:focus { border-color: var(--neon-cyan); outline: none; box-shadow: var(--glow-cyan); }
+.konto .knopf:disabled { opacity: .5; cursor: wait; }
+.konto-meldung { border-left: 3px solid var(--neon-cyan); padding: 8px 14px; background: color-mix(in srgb, var(--neon-cyan) 10%, transparent); }
+.konto-meldung.fehler, .konto-gesperrt { border-left: 3px solid var(--neon-pink); padding: 8px 14px; background: color-mix(in srgb, var(--neon-pink) 12%, transparent); }
+.konto-kopf { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+.konto-kopf h2 { margin-bottom: 4px; }
+.konto-server { list-style: none; padding: 0; display: grid; gap: 12px; }
+.konto-server li p { margin: 6px 0 12px; word-break: break-all; }
+.konto-server-kopf { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.punkt { font-family: var(--text-mono); font-size: 13px; color: var(--ui-text-dim); }
+.punkt::before { content: "●"; margin-right: 6px; }
+.punkt.an { color: var(--neon-cyan); }
+.hinweis { color: var(--neon-yellow); }
+.gefahr { border-color: color-mix(in srgb, var(--neon-pink) 60%, var(--curb)); }

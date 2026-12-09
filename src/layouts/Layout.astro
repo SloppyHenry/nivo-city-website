@@ -45,6 +45,7 @@ const other = otherLang(lang);
             </a>
           ))}
         </nav>
+        <a class="sprache" href={pathTo(lang, "account")} aria-current={route === "account" ? "page" : undefined}>{t("nav.account")}</a>
         <a class="sprache" href={pathTo(other, route)} hreflang={other} lang={other}>{languages[other]}</a>
         <a class="knopf haupt" href={pathTo(lang, "download")}>{t("nav.play")}</a>
       </div>

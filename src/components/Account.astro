@@ -1,0 +1,65 @@
+---
+// Account area: talks to the coordinator through the same-origin proxy at /api/ (see
+// deploy/Caddyfile.website). The session lives in an HttpOnly cookie the script never sees.
+import type { Lang, UiKey } from "../i18n/ui";
+import { ui } from "../i18n/ui";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const texts = Object.fromEntries(
+  (Object.keys(ui[lang]) as UiKey[]).filter((k) => k.startsWith("account.")).map((k) => [k.slice(8), ui[lang][k]]),
+);
+const t = (k: string) => texts[k] ?? k;
+---
+<div class="konto" data-lang={lang} data-texts={JSON.stringify(texts)}>
+  <p class="konto-meldung" role="status" aria-live="polite" hidden></p>
+
+  <form class="konto-anmelden karte-rand" hidden>
+    <label>{t("name")}<input name="name" autocomplete="username" required maxlength="100" /></label>
+    <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
+    <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("login")}</button></div>
+    <p class="leise">{t("noAccount")}<br />{t("forgot")}</p>
+  </form>
+
+  <div class="konto-bereich" hidden>
+    <div class="konto-kopf">
+      <div>
+        <h2 class="konto-name"></h2>
+        <p class="leise konto-seit"></p>
+        <p class="konto-gesperrt" hidden></p>
+      </div>
+      <button class="knopf konto-abmelden" type="button">{t("logout")}</button>
+    </div>
+
+    <section>
+      <h2>{t("servers")}</h2>
+      <p class="leise">{t("serversIntro")}</p>
+      <ul class="konto-server"></ul>
+      <p class="leise konto-keine" hidden>{t("noServers")}</p>
+    </section>
+
+    <section>
+      <h2>{t("passwordTitle")}</h2>
+      <form class="konto-passwort karte-rand">
+        <input type="text" name="name" autocomplete="username" hidden />
+        <label>{t("oldPassword")}<input name="alt" type="password" autocomplete="current-password" required maxlength="200" /></label>
+        <label>{t("newPassword")}<input name="neu" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
+        <div class="knopfreihe"><button class="knopf" type="submit">{t("change")}</button></div>
+      </form>
+    </section>
+
+    <section>
+      <h2>{t("dangerTitle")}</h2>
+      <form class="konto-loeschen karte-rand gefahr">
+        <p class="leise">{t("dangerText")}</p>
+        <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
+        <div class="knopfreihe"><button class="knopf" type="submit">{t("deleteAccount")}</button></div>
+      </form>
+    </section>
+  </div>
+</div>
+
+<script>
+  import { start } from "../lib/account";
+  for (const el of document.querySelectorAll<HTMLElement>(".konto")) start(el);
+</script>

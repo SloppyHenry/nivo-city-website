@@ -1,6 +1,7 @@
 ---
 // Every page in every language. Slugs come from src/i18n/ui.ts, texts from src/content.
 import { getEntry, render } from "astro:content";
+import Account from "../../components/Account.astro";
 import Sections from "../../components/Sections.astro";
 import Layout from "../../layouts/Layout.astro";
 import { routes, type Lang, type Route } from "../../i18n/ui";
@@ -34,5 +35,6 @@ const rest = sections.filter((s) => s.type !== "hero");
     {doc && <h1>{doc.data.title}</h1>}
     {Content && <Content />}
     <Sections lang={lang} sections={rest} />
+    {route === "account" && <Account lang={lang} />}
   </main>
 </Layout>

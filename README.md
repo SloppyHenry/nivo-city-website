@@ -41,3 +41,11 @@ npm run build    # type check and build to dist/
 It needs the secret `DEPLOY_KEY` and the variables `DEPLOY_HOST` and
 `DEPLOY_KNOWN_HOSTS`. The web server serves the folder as static files with
 HTTPS.
+
+## Account area
+
+`/en/account/` and `/de/konto/` let players log in with their Nivo City account, see the servers
+they joined (online or last seen), ask a server to delete their data, change their password and
+delete the account. The page is static; `src/lib/account.ts` talks to the coordinator through
+`/api/konto/web/…`, which Caddy passes to the coordinator on the same origin (see
+`deploy/Caddyfile.website`). The session is an HttpOnly cookie the script never reads.

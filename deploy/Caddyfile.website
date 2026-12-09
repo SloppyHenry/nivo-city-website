@@ -31,6 +31,14 @@ www.nivo-game.de {
 	@html path */ *.html
 	header @html Cache-Control "no-cache"
 
+	# Account area (/en/account/, /de/konto/): the coordinator on the same origin, so its
+	# HttpOnly session cookie stays first-party. Only the website routes are passed through.
+	handle_path /api/* {
+		@fremd not path /konto/web/*
+		respond @fremd 404
+		reverse_proxy 127.0.0.1:24570
+	}
+
 	file_server
 	handle_errors {
 		@404 expression {err.status_code} == 404
