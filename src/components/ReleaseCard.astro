@@ -1,0 +1,24 @@
+---
+// News card for a game release: teaser from the release notes, links to download and notes.
+import type { Lang } from "../i18n/ui";
+import { formatDate, pathTo, useTranslations } from "../i18n/utils";
+import { anchor, teaserHtml, type Release } from "../lib/releases";
+
+interface Props { release: Release; lang: Lang }
+const { release, lang } = Astro.props;
+const t = useTranslations(lang);
+const v = release.version;
+const heading = release.title || t(release.prerelease ? "release.coming" : "release.isOut", { v });
+const teaser = teaserHtml(release, lang) || t("release.fallbackTeaser");
+---
+<div class="karte hell">
+  <span class="etikett">{t(release.prerelease ? "release.preview" : "release.new")} · {t("release.version")} {v} · {formatDate(release.date, lang)}</span>
+  <h3>{heading}</h3>
+  <p set:html={teaser} />
+  <div class="knopfreihe">
+    {release.prerelease
+      ? <a class="knopf haupt" href={release.url}>{t("release.tryPreview")}</a>
+      : <a class="knopf haupt" href={pathTo(lang, "download")}>{t("release.get")}</a>}
+    <a class="knopf" href={pathTo(lang, "patchnotes", anchor(release))}>{t("release.notes")}</a>
+  </div>
+</div>

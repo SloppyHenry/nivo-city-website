@@ -1,0 +1,34 @@
+---
+// Latest release(s) first, then editorial news posts of the page language.
+import { getCollection } from "astro:content";
+import type { Lang } from "../i18n/ui";
+import { formatDate, useTranslations } from "../i18n/utils";
+import { resolveLink } from "../lib/links";
+import { getReleases, latestStable } from "../lib/releases";
+import ReleaseCard from "./ReleaseCard.astro";
+
+interface Props { lang: Lang; count: number }
+const { lang, count } = Astro.props;
+const t = useTranslations(lang);
+const releases = await getReleases();
+const stable = latestStable(releases);
+const shown = [releases[0], stable].filter((r, i, all) => r && all.indexOf(r) === i);
+const posts = (await getCollection("news", (p) => p.id.startsWith(`${lang}/`) && !p.data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, count);
+---
+<section class="abschnitt">
+  <span class="etikett">{t("news.label")}</span>
+  <h2>{t("news.title")}</h2>
+  <div class="raster">
+    {shown.map((r) => r && <ReleaseCard release={r} lang={lang} />)}
+    {posts.map((p) => (
+      <div class="karte">
+        <span class="etikett">{formatDate(p.data.date, lang)}</span>
+        <h3>{p.data.title}</h3>
+        <p>{p.data.teaser}</p>
+        {p.data.link && <a href={resolveLink(lang, p.data.link)}>→</a>}
+      </div>
+    ))}
+  </div>
+</section>

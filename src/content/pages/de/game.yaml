@@ -1,0 +1,38 @@
+title: Das Spiel – Nivo City
+heading: Das Spiel
+description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Neontal. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz und Bauen. Allein oder mit anderen auf einem dedizierten Server.
+sections:
+  - type: split
+    image: { src: /bilder/laden.png, alt: "Ladenzeile mit Neonschild – Szene aus dem Spiel" }
+    imageRight: true
+    title: Ein Leben aufbauen
+    text: |
+      Jede Handlung zahlt sofort zurück: Münzklang, „+12 CR“, Trinkgeld blinkt gelb. Nach der Schicht gibt's Sterne, nach der Woche eine Beförderung, irgendwann wächst dein eigenes Hochhaus Stockwerk für Stockwerk.
+
+      Das nächste Ziel steht immer am Handy: „Noch 340 CR bis Moped“.
+  - type: cards
+    title: Wer bist du?
+    items:
+      - { title: Ansehen, stat: "0–100", accent: cyan, text: "Wie die Bürger dich sehen. Gute Jobs, Kredite, Wohnungen." }
+      - { title: Straßenruf, stat: "0–100", accent: pink, text: "Ruf in der Unterwelt. Hehler, Crews, zwielichtige Aufträge." }
+      - { title: Hitze, stat: "★★★☆☆", accent: orange, text: "Bis zu fünf Neon-Sirenen. Untertauchen kühlt ab." }
+      - { title: Akte, stat: "A–E", accent: yellow, text: "Verurteilungen, Bewährung, Bonität – alles bleibt sichtbar." }
+  - type: table
+    title: Jobs & Wege
+    columns: [Stufe, Ehrlich, Krumm]
+    rows:
+      - { cells: [Straße, "Betteln, Straßenmusik", Taschendiebstahl] }
+      - { cells: [Einstieg, "Imbiss, Müllabfuhr, Kurier", "Hehlerei, Schmiere stehen"] }
+      - { cells: [Aufstieg, "Vorarbeiter, LKW, eigenes Geschäft", "Einbruch, eigene Crew"] }
+      - { cells: [Ganz oben, "Firma, Bauherr, Stadtlegende", Graue Eminenz] }
+  - type: split
+    image: { src: /bilder/boulevard.png, alt: Boulevard bei Nacht }
+    label: Bauen
+    title: Die Stadt gehört dir
+    text: Grundstücke kaufen, abreißen, neu bauen. Im Bau-Modus entstehen Straßen, Alleen und ganze Viertel – allein oder gemeinsam auf dem Server.
+  - type: cards
+    title: Unsere Versprechen
+    items:
+      - { title: Kein Echtgeld, accent: green, text: Alles im Spiel wird im Spiel verdient. }
+      - { title: Keine Lootboxen, accent: green, text: "Zufall gibt's nur im Kleinen – im Mülleimer, nicht im Shop." }
+      - { title: Pause erlaubt, accent: green, text: Keine verfallenden Tagesserien. Die Stadt wartet auf dich. }

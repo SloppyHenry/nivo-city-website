@@ -1,0 +1,109 @@
+---
+// Renders the sections of a page from src/content/pages.
+import type { CollectionEntry } from "astro:content";
+import { marked } from "marked";
+import type { Lang } from "../i18n/ui";
+import { isExternal, resolveLink } from "../lib/links";
+import Downloads from "./Downloads.astro";
+import News from "./News.astro";
+import ReleaseNotes from "./ReleaseNotes.astro";
+
+interface Props { lang: Lang; sections: CollectionEntry<"pages">["data"]["sections"] }
+const { lang, sections } = Astro.props;
+const href = (link: string) => resolveLink(lang, link);
+const rel = (link: string) => (isExternal(link) ? "noopener" : undefined);
+const md = (text: string) => marked.parse(text, { async: false });
+const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", orange: "rot", violet: "violett" } as const;
+---
+{sections.map((s) => {
+  switch (s.type) {
+    case "hero":
+      return (
+        <section class="buehne" style={`--buehne-bild: url("${s.image}")`}>
+          <div class="innen">
+            <h1 class="versteckt-titel">Nivo City</h1>
+            <img class="logo-gross flackern" src="/logo/nivo_logo.svg" alt="" />
+            {s.label && <span class="etikett">{s.label}</span>}
+            <p class="unterzeile">{s.text}</p>
+            <div class="knopfreihe">
+              {s.buttons.map((b) => <a class={b.primary ? "knopf haupt gross" : "knopf gross"} href={href(b.link)} rel={rel(b.link)}>{b.label}</a>)}
+            </div>
+          </div>
+        </section>
+      );
+    case "cards":
+      return (
+        <section class="abschnitt">
+          {s.label && <span class="etikett">{s.label}</span>}
+          {s.title && <h2>{s.title}</h2>}
+          <div class="raster">
+            {s.items.map((c) => (
+              <div class="karte">
+                <h3 class={c.accent && !c.stat ? colour[c.accent] : undefined}>{c.title}</h3>
+                {c.stat && <div class={`zahl ${c.accent ? colour[c.accent] : ""}`}>{c.stat}</div>}
+                <p class={c.stat ? "leise" : undefined}>{c.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      );
+    case "split": {
+      const img = <img class="bild" src={s.image.src} alt={s.image.alt} loading="lazy" />;
+      return (
+        <div class="zwei">
+          {!s.imageRight && img}
+          <div>
+            {s.label && <span class="etikett">{s.label}</span>}
+            <h2>{s.title}</h2>
+            <Fragment set:html={md(s.text)} />
+            {s.button && <a class={s.button.primary ? "knopf haupt" : "knopf"} href={href(s.button.link)} rel={rel(s.button.link)}>{s.button.label}</a>}
+          </div>
+          {s.imageRight && img}
+        </div>
+      );
+    }
+    case "gallery":
+      return (
+        <section class="abschnitt">
+          {s.label && <span class="etikett">{s.label}</span>}
+          <h2>{s.title}</h2>
+          <div class="galerie">
+            {s.images.map((i) => <figure><img class="bild" src={i.src} alt={i.alt} loading="lazy" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
+          </div>
+        </section>
+      );
+    case "table":
+      return (
+        <section class="abschnitt">
+          <h2>{s.title}</h2>
+          <div class="tabelle"><table>
+            <thead><tr>{s.columns.map((c) => <th>{c}</th>)}</tr></thead>
+            <tbody>{s.rows.map((r) => <tr>{r.cells.map((c, i) => <td class={i === 0 ? "leise" : undefined}>{c}</td>)}</tr>)}</tbody>
+          </table></div>
+          {s.note && <p class="leise mono" style="margin-top:8px">{s.note}</p>}
+        </section>
+      );
+    case "notice":
+      return <div class="band">{s.text}</div>;
+    case "news":
+      return <News lang={lang} count={s.count} />;
+    case "downloads":
+      return <Downloads lang={lang} />;
+    case "releases":
+      return <ReleaseNotes lang={lang} />;
+    case "cta":
+      return (
+        <section class="karte hell" style="text-align:center">
+          <h2>{s.title}</h2><p>{s.text}</p>
+          <a class={s.button.primary ? "knopf haupt gross" : "knopf gross"} href={href(s.button.link)}>{s.button.label}</a>
+        </section>
+      );
+    case "text":
+      return (
+        <section class="abschnitt prosa" id={s.id}>
+          {s.title && <h2 class="leise">{s.title}</h2>}
+          <Fragment set:html={md(s.body)} />
+        </section>
+      );
+  }
+})}

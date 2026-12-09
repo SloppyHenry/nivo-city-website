@@ -1,0 +1,21 @@
+title: Download – Nivo City
+heading: Download
+sections:
+  - type: notice
+    text: "Early Access: Nivo City ist in Entwicklung. Spielstände können sich zwischen Versionen ändern."
+  - type: downloads
+  - type: table
+    title: Systemanforderungen
+    columns: ["", Minimum, Empfohlen]
+    rows:
+      - { cells: [Grafik, "Vulkan 1.1 / Metal, 2 GB", 4 GB VRAM] }
+      - { cells: [Arbeitsspeicher, 8 GB, 16 GB] }
+      - { cells: [Speicher, 3 GB frei, SSD] }
+    note: Werte vorläufig.
+  - type: split
+    image: { src: /bilder/skyline.png, alt: Hochhäuser am Broadway }
+    imageRight: true
+    label: Mehrspieler
+    title: Eigener Server
+    text: Der dedizierte Server läuft als Docker-Image und wird im Browser verwaltet – im selben Neon-Look. Öffentliche Server erscheinen direkt in der Serverliste im Spiel.
+    button: { label: Server-Anleitung auf GitHub, link: "https://github.com/SloppyHenry/nivo-city-server" }

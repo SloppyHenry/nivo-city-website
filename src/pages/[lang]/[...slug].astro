@@ -1,0 +1,38 @@
+---
+// Every page in every language. Slugs come from src/i18n/ui.ts, texts from src/content.
+import { getEntry, render } from "astro:content";
+import Sections from "../../components/Sections.astro";
+import Layout from "../../layouts/Layout.astro";
+import { routes, type Lang, type Route } from "../../i18n/ui";
+import { allLangs } from "../../i18n/utils";
+
+export function getStaticPaths() {
+  return allLangs.flatMap((lang) =>
+    (Object.keys(routes) as Route[]).map((route) => ({
+      params: { lang, slug: routes[route][lang] || undefined },
+      props: { lang, route },
+    })),
+  );
+}
+
+interface Props { lang: Lang; route: Route }
+const { lang, route } = Astro.props;
+const legal = route === "imprint" || route === "privacy";
+const page = legal ? undefined : await getEntry("pages", `${lang}/${route}`);
+const doc = legal ? await getEntry("legal", `${lang}/${route}`) : undefined;
+if (!page && !doc) throw new Error(`Missing content for ${lang}/${route}`);
+const { Content } = doc ? await render(doc) : { Content: null };
+const sections = page?.data.sections ?? [];
+const hero = sections.filter((s) => s.type === "hero");
+const rest = sections.filter((s) => s.type !== "hero");
+---
+<Layout lang={lang} route={route} title={page?.data.title ?? `${doc!.data.title} – Nivo City`} description={page?.data.description}>
+  <Sections lang={lang} sections={hero} />
+  <main class={legal ? "prosa" : undefined}>
+    {page?.data.heading && <h1>{page.data.heading}</h1>}
+    {page?.data.description && page.data.heading && <p class="leise prosa">{page.data.description}</p>}
+    {doc && <h1>{doc.data.title}</h1>}
+    {Content && <Content />}
+    <Sections lang={lang} sections={rest} />
+  </main>
+</Layout>

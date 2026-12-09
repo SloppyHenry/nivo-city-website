@@ -1,0 +1,64 @@
+---
+import "../styles/farben.css";
+import "../styles/seite.css";
+import { languages, type Lang, type Route } from "../i18n/ui";
+import { allLangs, otherLang, pathTo, useTranslations } from "../i18n/utils";
+import { getReleases, latestStable } from "../lib/releases";
+
+interface Props {
+  lang: Lang;
+  route: Route;
+  title: string;
+  description?: string;
+}
+const { lang, route, title, description } = Astro.props;
+const t = useTranslations(lang);
+const site = Astro.site!;
+const nav: Route[] = ["home", "game", "download", "patchnotes"];
+const current = latestStable(await getReleases());
+const other = otherLang(lang);
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description ?? t("site.description")} />
+    <link rel="canonical" href={new URL(pathTo(lang, route), site)} />
+    {allLangs.map((l) => <link rel="alternate" hreflang={l} href={new URL(pathTo(l, route), site)} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL(pathTo("en", route), site)} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description ?? t("site.description")} />
+    <meta property="og:image" content={new URL("/bilder/strasse.png", site)} />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_GB"} />
+    <link rel="icon" href="/logo/nivo_icon.svg" />
+  </head>
+  <body>
+    <header class="kopf">
+      <div class="innen">
+        <a class="logo" href={pathTo(lang, "home")}><img src="/logo/nivo_logo.svg" alt="Nivo City" /></a>
+        <nav aria-label={t("nav.label")}>
+          {nav.map((r) => (
+            <a href={pathTo(lang, r)} class={r === route ? "aktiv" : undefined} aria-current={r === route ? "page" : undefined}>
+              {t(`nav.${r}` as "nav.home")}
+            </a>
+          ))}
+        </nav>
+        <a class="sprache" href={pathTo(other, route)} hreflang={other} lang={other}>{languages[other]}</a>
+        <a class="knopf haupt" href={pathTo(lang, "download")}>{t("nav.play")}</a>
+      </div>
+    </header>
+    <slot />
+    <footer class="fuss">
+      <div class="innen">
+        <div>© 2026 Nivo City · {t("footer.claim")}</div>
+        <div>
+          <a href={pathTo(lang, "imprint")}>{t("footer.imprint")}</a>
+          <a href={pathTo(lang, "privacy")}>{t("footer.privacy")}</a>
+          {current && <a href={pathTo(lang, "patchnotes")}>{t("footer.version")} {current.version}</a>}
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

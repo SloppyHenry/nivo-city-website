@@ -1,0 +1,25 @@
+title: Patchnotizen – Nivo City
+heading: Patchnotizen
+description: Jede neue Version erscheint hier automatisch, sobald sie veröffentlicht ist.
+sections:
+  - type: releases
+  - type: text
+    title: Ältere Versionen
+    body: |
+      ### Umbenennung in Nivo City · 04.12.2026
+      Das Spiel heißt jetzt Nivo City.
+      - Kreuzungssuche, Kreuzungshöhen und Straßenschnitt jetzt in nativem Code – deutlich schneller.
+      - Etagenschnitt der Innenräume beschleunigt.
+      - Die Spielkamera rückt vor Gebäude, statt hineinzusehen.
+
+      ### Version 0.1.1 · Dezember 2026
+      - Straßenbäume und Allee auf dem Boulevard.
+      - Spurwechsel auf zweispurigen Straßen, Vorfahrt an Knoten ohne Ampel.
+      - Ausgestiegene Autos bleiben stehen und lassen sich wieder übernehmen.
+      - Stadtplanung beim Kaltstart von 48,5 s auf 2,2 s.
+      - Spielerauto und Figur prallen an echten Grundrissen ab.
+      - Server: Passwörter werden im Hintergrund geprüft, Anmeldebremse je IP.
+
+      ### Version 0.1.0 · Erste Veröffentlichung
+      - Client-Pakete für Windows, macOS und Linux.
+      - Dedizierter Server mit Weboberfläche im Neon-Design.

@@ -1,0 +1,38 @@
+title: The Game – Nivo City
+heading: The Game
+description: Nivo City is a life simulation in the neon city of Neontal. Work honestly or hustle, with reputation, criminal record, police and courts, property and building. Alone or with others on a dedicated server.
+sections:
+  - type: split
+    image: { src: /bilder/laden.png, alt: "Row of shops with a neon sign – scene from the game" }
+    imageRight: true
+    title: Build a life
+    text: |
+      Every action pays off right away: the clink of coins, "+12 CR", a tip flashing yellow. Stars after your shift, a promotion after the week, and one day your own tower grows floor by floor.
+
+      Your next goal is always on your phone: "340 CR left until the moped".
+  - type: cards
+    title: Who are you?
+    items:
+      - { title: Standing, stat: "0–100", accent: cyan, text: "How citizens see you. Good jobs, loans, flats." }
+      - { title: Street cred, stat: "0–100", accent: pink, text: "Your name in the underworld. Fences, crews, shady jobs." }
+      - { title: Heat, stat: "★★★☆☆", accent: orange, text: "Up to five neon sirens. Lying low cools you down." }
+      - { title: Record, stat: "A–E", accent: yellow, text: "Convictions, probation, credit rating – everything stays visible." }
+  - type: table
+    title: Jobs & paths
+    columns: [Tier, Honest, Crooked]
+    rows:
+      - { cells: [Street, "Begging, busking", Pickpocketing] }
+      - { cells: [Entry, "Snack bar, garbage collection, courier", "Fencing, keeping watch"] }
+      - { cells: [Rising, "Foreman, truck driver, own shop", "Burglary, own crew"] }
+      - { cells: [Top, "Company, developer, city legend", Grey eminence] }
+  - type: split
+    image: { src: /bilder/boulevard.png, alt: Boulevard at night }
+    label: Building
+    title: The city is yours
+    text: Buy land, tear down, rebuild. Build mode creates streets, avenues and whole districts – alone or together on a server.
+  - type: cards
+    title: Our promises
+    items:
+      - { title: No real money, accent: green, text: Everything in the game is earned in the game. }
+      - { title: No loot boxes, accent: green, text: "Chance only in small things – in the trash can, not in a shop." }
+      - { title: Breaks allowed, accent: green, text: No expiring daily streaks. The city waits for you. }

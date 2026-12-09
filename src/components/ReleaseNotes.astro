@@ -1,0 +1,20 @@
+---
+// All releases with their notes in the page language.
+import type { Lang } from "../i18n/ui";
+import { formatDate, useTranslations } from "../i18n/utils";
+import { anchor, getReleases, notesHtml } from "../lib/releases";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const releases = await getReleases();
+---
+{releases.map((r) => (
+  <article class="patch" id={anchor(r)}>
+    <h2>{`${t("release.version")} ${r.version}${r.title ? ` · ${r.title}` : ""}`}{r.prerelease && <span class="abz gelb"> {t("release.preview")}</span>}</h2>
+    <p class="datum">{formatDate(r.date, lang)}</p>
+    {lang === "de" && r.germanMissing && <p class="leise">{t("release.onlyEnglish")}</p>}
+    {r.notes[lang] ? <Fragment set:html={notesHtml(r, lang)} /> : <p class="leise">{t("release.noNotes")}</p>}
+    <p class="mono"><a href={r.url}>{t("release.files", { tag: r.tag })}</a></p>
+  </article>
+))}

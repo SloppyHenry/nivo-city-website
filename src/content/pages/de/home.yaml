@@ -1,0 +1,33 @@
+title: Nivo City – Ein Leben in der Neon-Stadt
+sections:
+  - type: hero
+    label: Early Access
+    text: Eine Neon-Stadt, in der es immer Nacht ist. Du kommst mit nichts – und entscheidest selbst, wer du wirst.
+    image: /bilder/strasse.png
+    buttons:
+      - { label: Kostenlos laden, link: "@download", primary: true }
+      - { label: Mehr erfahren, link: "@game" }
+  - type: cards
+    items:
+      - { title: Verdienen, text: "Pommes über den Tresen, Müllrunde, Straßenmusik – oder krumme Dinger im Hafen." }
+      - { title: Ausgeben, text: "Vom Notquartier ins Penthouse: Wohnung, Kleidung, Moped, Immobilien." }
+      - { title: Prägen, text: "Ruf, Akte, Besitz. Kauf Grundstücke, lass abreißen, bau dein eigenes Hochhaus." }
+  - type: split
+    image: { src: /bilder/kreuzung.png, alt: "Kreuzung mit Ampel und Neonlicht – Szene aus dem Spiel" }
+    label: Ruf & Akte
+    title: Die Stadt sieht hin
+    text: Bürger reden, die Polizei ermittelt, Gerichte urteilen und Arbeitgeber lesen dein Führungszeugnis. Ehrbare Fachkraft, Kleinganove oder beides zugleich – ein Doppelleben ist riskant, aber lukrativ.
+    button: { label: Über das Spiel, link: "@game" }
+  - type: gallery
+    label: Aus dem Spiel
+    title: Neontal bei Nacht
+    images:
+      - { src: /bilder/skyline.png, alt: Hochhäuser am Broadway, caption: Broadway }
+      - { src: /bilder/fassade.png, alt: Neonfassaden in einer Seitenstraße, caption: Seitenstraße }
+      - { src: /bilder/boulevard.png, alt: Boulevard mit Bäumen und Laternen, caption: Boulevard }
+  - type: news
+    count: 2
+  - type: cta
+    title: Bereit für die Nacht?
+    text: Windows, macOS und Linux. Einzelspieler oder online.
+    button: { label: Zum Download, link: "@download", primary: true }

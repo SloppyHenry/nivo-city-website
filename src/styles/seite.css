@@ -1,0 +1,135 @@
+/* Nivo City website. Same look as the in-game menu and the server dashboard:
+   IBM Plex for all text, neon only as accent, colours only from farben.css. */
+@font-face { font-family: "Plex Sans"; src: url("/schrift/IBMPlexSans-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Plex Sans"; src: url("/schrift/IBMPlexSans-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/schrift/IBMPlexMono-Regular.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Plex Mono"; src: url("/schrift/IBMPlexMono-Medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+:root {
+  --glow-pink: 0 0 6px color-mix(in srgb, var(--neon-pink) 70%, transparent);
+  --glow-cyan: 0 0 6px color-mix(in srgb, var(--neon-cyan) 70%, transparent);
+  --rand: 2px solid var(--curb);
+  --abstand: 16px;
+  --text-sans: "Plex Sans", system-ui, sans-serif;
+  --text-mono: "Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --breite: 1100px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--text-sans);
+  font-size: 17px; line-height: 1.65; color: var(--ui-text);
+  background: radial-gradient(ellipse at 50% -20%, var(--horizon-glow), transparent 60%), linear-gradient(var(--night-sky), var(--sign-panel));
+  background-attachment: fixed;
+}
+body::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--sign-panel) 35%, transparent) 2px 3px);
+}
+h1, h2, h3 { font-weight: 500; margin: 0 0 var(--abstand); line-height: 1.2; }
+h1 { font-size: 40px; color: var(--ui-text); }
+h1::after { content: ""; display: block; width: 64px; height: 3px; margin-top: 12px; background: var(--neon-pink); box-shadow: var(--glow-pink); }
+h2 { font-size: 28px; color: var(--ui-text); }
+.etikett { display: block; font-family: var(--text-mono); font-size: 13px; color: var(--neon-cyan); text-transform: uppercase; letter-spacing: 3px; margin-bottom: 8px; }
+h3 { font-size: 18px; color: var(--neon-yellow); margin-bottom: 8px; }
+a { color: var(--neon-cyan); }
+p { margin: 0 0 12px; }
+ul { padding-left: 20px; margin: 0 0 12px; }
+li::marker { color: var(--neon-pink); }
+.leise { color: var(--ui-text-dim); }
+.mono { font-family: var(--text-mono); font-size: 13px; }
+:focus-visible { outline: 2px solid var(--neon-pink); outline-offset: 2px; }
+
+/* Kopf mit Navigation oben, wie bei Spieleseiten üblich. */
+.kopf {
+  position: sticky; top: 0; z-index: 40;
+  border-bottom: 2px solid var(--neon-pink);
+  box-shadow: 0 2px 14px color-mix(in srgb, var(--neon-pink) 35%, transparent);
+  background: color-mix(in srgb, var(--sign-panel) 88%, transparent);
+}
+.kopf .innen { display: flex; align-items: center; gap: 20px; max-width: var(--breite); margin: 0 auto; padding: 12px var(--abstand); }
+.logo img { height: 46px; display: block; }
+.kopf nav { display: flex; gap: 4px; flex: 1; flex-wrap: wrap; }
+.kopf nav a { color: var(--ui-text); font-weight: 500; text-decoration: none; padding: 6px 12px; border-bottom: 3px solid transparent; }
+.kopf nav a:hover { border-bottom-color: var(--neon-cyan); }
+.kopf nav a.aktiv { border-bottom-color: var(--neon-pink); }
+main { max-width: var(--breite); margin: 0 auto; padding: 32px var(--abstand) 48px; }
+
+/* Knöpfe */
+.knopf {
+  display: inline-block; font: inherit; font-size: 16px; font-weight: 500; text-decoration: none;
+  color: var(--neon-cyan); background: var(--sign-panel); border: 2px solid var(--neon-cyan); padding: 9px 18px; cursor: pointer;
+  box-shadow: inset 0 0 8px color-mix(in srgb, var(--neon-cyan) 25%, transparent);
+}
+.knopf:hover { background: color-mix(in srgb, var(--neon-cyan) 18%, var(--sign-panel)); box-shadow: var(--glow-cyan); }
+.knopf.haupt { color: var(--neon-pink); border-color: var(--neon-pink); box-shadow: inset 0 0 8px color-mix(in srgb, var(--neon-pink) 30%, transparent); }
+.knopf.haupt:hover { background: color-mix(in srgb, var(--neon-pink) 18%, var(--sign-panel)); box-shadow: var(--glow-pink); }
+.knopf.gross { font-size: 18px; padding: 14px 28px; }
+.knopfreihe { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.knopfreihe.eine-zeile { flex-wrap: nowrap; }
+.knopfreihe.eine-zeile .knopf { white-space: nowrap; }
+.groessen { font-size: 12px; margin: 8px 0 0; }
+
+/* Bausteine */
+.karte { background: color-mix(in srgb, var(--sign-panel) 92%, transparent); border: 1px solid var(--curb); border-top: 2px solid var(--neon-cyan); padding: 20px; }
+.karte.hell { border-color: var(--neon-violet); border-top-color: var(--neon-pink); box-shadow: 0 0 10px color-mix(in srgb, var(--neon-violet) 35%, transparent); }
+.raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--abstand); margin-bottom: 40px; }
+.zwei { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; align-items: center; margin-bottom: 40px; }
+.abschnitt { margin-bottom: 48px; }
+.abz { display: inline-block; padding: 0 6px; border: 1px solid currentColor; font-size: 11px; margin-right: 4px; }
+.gruen { color: var(--neon-green); } .gelb { color: var(--neon-yellow); } .rot { color: var(--neon-orange); }
+.pink { color: var(--neon-pink); } .cyan { color: var(--neon-cyan); } .violett { color: var(--neon-violet); }
+.bild { width: 100%; display: block; border: 1px solid var(--curb); image-rendering: pixelated; }
+.galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 48px; }
+.galerie figure { margin: 0; }
+.galerie figcaption { font-size: 14px; color: var(--ui-text-dim); padding-top: 6px; }
+.band { background: color-mix(in srgb, var(--neon-yellow) 14%, var(--sign-panel)); border: 2px solid var(--neon-yellow); color: var(--neon-yellow); padding: 8px 12px; margin-bottom: 24px; }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--ui-text-dim); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; font-size: 12px; border-bottom: 2px solid var(--curb); padding: 6px; }
+td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top; }
+.tabelle { overflow-x: auto; }
+
+/* Startseite: großes Bühnenbild */
+.buehne {
+  position: relative; min-height: 70vh; display: flex; align-items: flex-end;
+  background:
+    linear-gradient(to right, color-mix(in srgb, var(--night-sky) 92%, transparent) 0%, color-mix(in srgb, var(--night-sky) 60%, transparent) 40%, transparent 70%),
+    linear-gradient(to top, var(--night-sky) 0%, transparent 35%),
+    var(--buehne-bild) center / cover no-repeat;
+  image-rendering: pixelated;
+  border-bottom: 2px solid var(--neon-violet);
+}
+.buehne .innen { max-width: var(--breite); margin: 0 auto; padding: 48px var(--abstand); width: 100%; }
+.buehne .logo-gross { width: min(440px, 80vw); display: block; margin: 0 0 12px -18px; }
+.buehne .unterzeile { font-size: 21px; max-width: 560px; }
+@media (prefers-reduced-motion: no-preference) {
+  .flackern { animation: flackern 6s steps(1) infinite; }
+  @keyframes flackern { 0%, 91%, 95%, 100% { opacity: 1; } 92%, 94% { opacity: 0.4; } }
+  .blinken { animation: blinken 1.2s steps(2) infinite; }
+  @keyframes blinken { 50% { opacity: 0.35; } }
+}
+.zahl { font-family: var(--text-mono); font-weight: 500; font-size: 30px; color: var(--neon-cyan); text-shadow: var(--glow-cyan); line-height: 1.1; }
+
+/* Patchnotizen */
+.patch { border-left: 4px solid var(--neon-pink); padding-left: var(--abstand); margin-bottom: 40px; }
+.patch .datum { color: var(--ui-text-dim); font-family: var(--text-mono); font-size: 14px; }
+.patch h3 { margin-top: 16px; margin-bottom: 6px; }
+
+/* Fuß */
+.fuss { border-top: var(--rand); color: var(--ui-text-dim); font-size: 14px; }
+.fuss .innen { max-width: var(--breite); margin: 0 auto; padding: 20px var(--abstand); display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+.fuss a { color: var(--ui-text-dim); margin-right: 14px; }
+.fuss a:hover { color: var(--neon-cyan); }
+
+@media (max-width: 760px) {
+  .kopf .innen { flex-wrap: wrap; gap: 8px; }
+  .kopf nav a { padding: 4px 6px; font-size: 15px; }
+  .kopf .knopf.haupt { display: none; }
+  h1 { font-size: 30px; }
+  main { padding-top: 20px; }
+}
+.versteckt-titel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.kopf .sprache { color: var(--ui-text-dim); font-family: var(--text-mono); font-size: 13px; text-decoration: none; padding: 6px 8px; border: 1px solid var(--curb); }
+.kopf .sprache:hover { color: var(--neon-cyan); border-color: var(--neon-cyan); }
+.galerie figure img, .zwei img { aspect-ratio: 16 / 9; object-fit: cover; }
+.prosa { max-width: 720px; }
+.prosa h3 { margin-top: 24px; }

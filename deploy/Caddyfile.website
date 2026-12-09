@@ -1,0 +1,56 @@
+# Nivo City website (static, uploaded by the Deploy workflow).
+www.nivo-game.de {
+	root * /srv/nivo-website
+	encode zstd gzip
+
+	# Language choice on the root by browser language.
+	@root_de {
+		path /
+		header_regexp Accept-Language (?i)^\s*de
+	}
+	redir @root_de /de/ 302
+	redir / /en/ 302
+
+	# Addresses of the first version of the site.
+	redir /index.html /de/ 301
+	redir /spiel.html /de/spiel/ 301
+	redir /download.html /de/download/ 301
+	redir /patchnotizen.html /de/patchnotizen/ 301
+	redir /impressum.html /de/impressum/ 301
+	redir /datenschutz.html /de/datenschutz/ 301
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-ancestors 'none'"
+	}
+	# The CMS talks to the GitHub API from the browser.
+	header /admin/* Content-Security-Policy "default-src 'self'; connect-src 'self' https://api.github.com https://*.githubusercontent.com https://github.com; img-src 'self' data: blob: https://*.githubusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-eval'; worker-src 'self' blob:; frame-ancestors 'none'"
+	header /_astro/* Cache-Control "public, max-age=31536000, immutable"
+	@html path */ *.html
+	header @html Cache-Control "no-cache"
+
+	file_server
+	handle_errors {
+		@404 expression {err.status_code} == 404
+		rewrite @404 /404.html
+		file_server
+	}
+
+	log {
+		output file /var/log/caddy/nivo-website.log {
+			roll_keep_for 168h
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip ip_mask {
+					ipv4 16
+					ipv6 32
+				}
+				request>headers delete
+			}
+		}
+	}
+}

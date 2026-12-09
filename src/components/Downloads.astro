@@ -1,0 +1,44 @@
+---
+// Download buttons per platform for the latest stable release.
+import type { Lang, UiKey } from "../i18n/ui";
+import { pathTo, useTranslations } from "../i18n/utils";
+import { GAME_REPO, getReleases, latestStable, megabytes } from "../lib/releases";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const release = latestStable(await getReleases());
+
+const platforms: { name: string; hint: Record<Lang, string>; packages: { suffix: string; label: UiKey }[] }[] = [
+  { name: "Windows", hint: { en: "Windows 10/11, 64-bit", de: "Windows 10/11, 64 Bit" },
+    packages: [{ suffix: "windows-setup.exe", label: "download.installer" }, { suffix: "windows.zip", label: "download.zip" }] },
+  { name: "macOS", hint: { en: "macOS 13 or later, Apple Silicon & Intel", de: "macOS 13 oder neuer, Apple Silicon & Intel" },
+    packages: [{ suffix: "macos.dmg", label: "download.dmg" }, { suffix: "macos.zip", label: "download.zip" }] },
+  { name: "Linux", hint: { en: "x86_64", de: "x86_64" },
+    packages: [{ suffix: ".AppImage", label: "download.appimage" }, { suffix: "linux-x86_64.tar.gz", label: "download.targz" }] },
+];
+const cards = platforms.map((p) => ({
+  ...p,
+  files: p.packages.flatMap((pkg) => {
+    const asset = release?.assets.find((a) => a.name.endsWith(pkg.suffix));
+    return asset ? [{ ...asset, label: t(pkg.label) }] : [];
+  }),
+}));
+---
+{release && (
+  <p>{t("download.current")}: <span class="cyan">{release.version}</span> · <a href={pathTo(lang, "patchnotes")}>{t("download.whatsNew")}</a></p>
+)}
+<div class="raster">
+  {cards.map((card, i) => (
+    <div class={i === 0 ? "karte hell" : "karte"}>
+      <h2>{card.name}</h2>
+      <p class="leise">{card.hint[lang]}</p>
+      <div class="knopfreihe eine-zeile">
+        {card.files.length
+          ? card.files.map((f, j) => <a class={j === 0 ? "knopf haupt" : "knopf"} href={f.url} title={`${f.name} · ${megabytes(f.size)}`}>{f.label}</a>)
+          : <a class="knopf" href={`https://github.com/${GAME_REPO}/releases`}>{t("download.onGithub")}</a>}
+      </div>
+      {card.files.length > 0 && <p class="leise mono groessen">{card.files.map((f) => `${f.label} ${megabytes(f.size)}`).join(" · ")}</p>}
+    </div>
+  ))}
+</div>

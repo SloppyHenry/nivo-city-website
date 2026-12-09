@@ -1,0 +1,19 @@
+{
+  "name": "nivo-city-website",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "node tools/copy-cms.mjs && astro dev",
+    "build": "node tools/copy-cms.mjs && astro check && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@sveltia/cms": "^5.6.8",
+    "astro": "^5.18.2",
+    "js-yaml": "^5.5.1",
+    "marked": "^18.4.1",
+    "typescript": "^5.9.3"
+  }
+}

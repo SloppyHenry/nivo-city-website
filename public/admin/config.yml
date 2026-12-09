@@ -1,0 +1,134 @@
+# Sveltia CMS: edits the Markdown/YAML files in this repository and commits them.
+# Every commit to main is built and deployed by .github/workflows/deploy.yml.
+backend:
+  name: github
+  repo: SloppyHenry/nivo-city-website
+  branch: main
+  commit_messages:
+    create: "content: create {{collection}} “{{slug}}”"
+    update: "content: update {{collection}} “{{slug}}”"
+    delete: "content: delete {{collection}} “{{slug}}”"
+
+media_folder: public/bilder
+public_folder: /bilder
+
+i18n:
+  structure: multiple_folders
+  locales: [en, de]
+  default_locale: en
+
+link_hint: &link_hint 'Page link: @home, @game, @download, @patchnotes (optionally with #anchor) or a full https:// URL.'
+
+fields:
+  link: &link
+    { name: link, label: Link, widget: object, i18n: true, fields: [
+      { name: label, label: Text, widget: string, i18n: true },
+      { name: link, label: Target, widget: string, i18n: duplicate, hint: *link_hint },
+      { name: primary, label: Main button, widget: boolean, default: false, required: false, i18n: duplicate } ] }
+  image: &image
+    { name: image, label: Image, widget: object, i18n: true, fields: [
+      { name: src, label: File, widget: image, i18n: duplicate },
+      { name: alt, label: Alt text, widget: string, i18n: true },
+      { name: caption, label: Caption, widget: string, required: false, i18n: true } ] }
+
+sections: &sections
+  name: sections
+  label: Sections
+  widget: list
+  i18n: true
+  types:
+    - { name: hero, label: Hero, widget: object, fields: [
+        { name: label, label: Label, widget: string, required: false },
+        { name: text, label: Text, widget: text },
+        { name: image, label: Background image, widget: image },
+        { name: buttons, label: Buttons, widget: list, fields: [
+            { name: label, label: Text, widget: string },
+            { name: link, label: Target, widget: string, hint: *link_hint },
+            { name: primary, label: Main button, widget: boolean, default: false, required: false } ] } ] }
+    - { name: cards, label: Cards, widget: object, fields: [
+        { name: label, label: Label, widget: string, required: false },
+        { name: title, label: Title, widget: string, required: false },
+        { name: items, label: Cards, widget: list, fields: [
+            { name: title, label: Title, widget: string },
+            { name: stat, label: Big value, widget: string, required: false },
+            { name: accent, label: Colour, widget: select, required: false, options: [cyan, pink, yellow, green, orange, violet] },
+            { name: text, label: Text, widget: text } ] } ] }
+    - { name: split, label: Image and text, widget: object, fields: [
+        *image,
+        { name: imageRight, label: Image on the right, widget: boolean, default: false, required: false },
+        { name: label, label: Label, widget: string, required: false },
+        { name: title, label: Title, widget: string },
+        { name: text, label: Text, widget: markdown },
+        { name: button, label: Button, widget: object, required: false, fields: [
+            { name: label, label: Text, widget: string },
+            { name: link, label: Target, widget: string, hint: *link_hint },
+            { name: primary, label: Main button, widget: boolean, default: false, required: false } ] } ] }
+    - { name: gallery, label: Gallery, widget: object, fields: [
+        { name: label, label: Label, widget: string, required: false },
+        { name: title, label: Title, widget: string },
+        { name: images, label: Images, widget: list, fields: [
+            { name: src, label: File, widget: image },
+            { name: alt, label: Alt text, widget: string },
+            { name: caption, label: Caption, widget: string, required: false } ] } ] }
+    - { name: table, label: Table, widget: object, fields: [
+        { name: title, label: Title, widget: string },
+        { name: columns, label: Column headings, widget: list },
+        { name: rows, label: Rows, widget: list, fields: [ { name: cells, label: Cells, widget: list } ] },
+        { name: note, label: Note, widget: string, required: false } ] }
+    - { name: notice, label: Notice banner, widget: object, fields: [ { name: text, label: Text, widget: string } ] }
+    - { name: news, label: News (latest release + posts), widget: object, fields: [ { name: count, label: Number of posts, widget: number, default: 3 } ] }
+    - { name: downloads, label: Download buttons (from latest release), widget: object, fields: [] }
+    - { name: releases, label: Patch notes (from releases), widget: object, fields: [] }
+    - { name: cta, label: Call to action, widget: object, fields: [
+        { name: title, label: Title, widget: string },
+        { name: text, label: Text, widget: string },
+        { name: button, label: Button, widget: object, fields: [
+            { name: label, label: Text, widget: string },
+            { name: link, label: Target, widget: string, hint: *link_hint },
+            { name: primary, label: Main button, widget: boolean, default: true, required: false } ] } ] }
+    - { name: text, label: Text, widget: object, fields: [
+        { name: title, label: Title, widget: string, required: false },
+        { name: body, label: Text, widget: markdown } ] }
+
+page_fields: &page_fields
+  - { name: title, label: Browser title, widget: string, i18n: true }
+  - { name: heading, label: Heading, widget: string, required: false, i18n: true }
+  - { name: description, label: Intro / description, widget: text, required: false, i18n: true }
+  - *sections
+
+collections:
+  - name: news
+    label: News
+    label_singular: Post
+    folder: src/content/news
+    extension: md
+    create: true
+    i18n: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: date, label: Date, widget: datetime, time_format: false, date_format: "YYYY-MM-DD", format: "YYYY-MM-DD", i18n: duplicate }
+      - { name: teaser, label: Teaser, widget: text, i18n: true }
+      - { name: link, label: Link, widget: string, required: false, i18n: duplicate, hint: *link_hint }
+      - { name: draft, label: Draft, widget: boolean, default: false, required: false, i18n: duplicate }
+      - { name: body, label: Text, widget: markdown, required: false, i18n: true }
+
+  - name: pages
+    label: Pages
+    i18n: true
+    format: yaml
+    files:
+      - { name: home, label: Home, file: "src/content/pages/{{locale}}/home.yaml", i18n: true, fields: *page_fields }
+      - { name: game, label: The Game, file: "src/content/pages/{{locale}}/game.yaml", i18n: true, fields: *page_fields }
+      - { name: download, label: Download, file: "src/content/pages/{{locale}}/download.yaml", i18n: true, fields: *page_fields }
+      - { name: patchnotes, label: Patch notes, file: "src/content/pages/{{locale}}/patchnotes.yaml", i18n: true, fields: *page_fields }
+
+  - name: legal
+    label: Legal
+    i18n: true
+    files:
+      - { name: imprint, label: Imprint, file: "src/content/legal/{{locale}}/imprint.md", i18n: true, fields: [
+          { name: title, label: Title, widget: string, i18n: true }, { name: body, label: Text, widget: markdown, i18n: true } ] }
+      - { name: privacy, label: Privacy, file: "src/content/legal/{{locale}}/privacy.md", i18n: true, fields: [
+          { name: title, label: Title, widget: string, i18n: true }, { name: body, label: Text, widget: markdown, i18n: true } ] }

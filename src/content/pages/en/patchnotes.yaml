@@ -1,0 +1,25 @@
+title: Patch Notes – Nivo City
+heading: Patch Notes
+description: Every new version appears here automatically as soon as it is released.
+sections:
+  - type: releases
+  - type: text
+    title: Older versions
+    body: |
+      ### Renamed to Nivo City · 4 Dec 2026
+      The game is now called Nivo City.
+      - Junction search, junction heights and road cutting now run in native code – much faster.
+      - Faster floor cutting for interiors.
+      - The game camera moves in front of buildings instead of looking into them.
+
+      ### Version 0.1.1 · December 2026
+      - Street trees and an avenue on the boulevard.
+      - Lane changes on two-lane roads, right of way at junctions without traffic lights.
+      - Cars you leave stay parked and can be taken again.
+      - City planning on cold start down from 48.5 s to 2.2 s.
+      - Player car and character collide with real building footprints.
+      - Server: passwords are checked in the background, login throttling per IP.
+
+      ### Version 0.1.0 · First release
+      - Client packages for Windows, macOS and Linux.
+      - Dedicated server with a neon web dashboard.
