@@ -3,9 +3,11 @@ title: Imprint
 ---
 ### Information according to § 5 DDG (German Digital Services Act)
 Henry Roth  
-<span class="rw">71 grebrettoR mI</span>  
-<span class="rw">hciremmüH 74535</span>  
+<details class="anschrift"><summary>Show address</summary>
+<span class="rw">71 grebrettoR mI</span><br>
+<span class="rw">hciremmüH 74535</span><br>
 Germany
+</details>
 
 ### Contact
 Email: <a class="mail-schutz rw" data-m="ed.emag-ovin@liam">ed.emag-ovin@liam</a>

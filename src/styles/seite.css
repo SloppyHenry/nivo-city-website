@@ -243,3 +243,5 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
   .kopf nav + .sprache { margin-left: auto; }
 }
 .rw { unicode-bidi: bidi-override; direction: rtl; display: inline-block; }
+.anschrift { margin: 4px 0 12px; }
+.anschrift summary { cursor: pointer; color: var(--neon-cyan); width: fit-content; }

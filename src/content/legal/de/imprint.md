@@ -3,9 +3,11 @@ title: Impressum
 ---
 ### Angaben gemäß § 5 DDG
 Henry Roth  
-<span class="rw">71 grebrettoR mI</span>  
-<span class="rw">hciremmüH 74535</span>  
+<details class="anschrift"><summary>Anschrift anzeigen</summary>
+<span class="rw">71 grebrettoR mI</span><br>
+<span class="rw">hciremmüH 74535</span><br>
 Deutschland
+</details>
 
 ### Kontakt
 E-Mail: <a class="mail-schutz rw" data-m="ed.emag-ovin@liam">ed.emag-ovin@liam</a>
