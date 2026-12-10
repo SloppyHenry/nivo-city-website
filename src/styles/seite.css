@@ -217,3 +217,28 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
   background: linear-gradient(color-mix(in srgb, var(--night-sky) 70%, transparent), color-mix(in srgb, var(--night-sky) 85%, transparent)), var(--schluss-bild, none) center / cover no-repeat, var(--sign-panel); image-rendering: pixelated; }
 .schluss h2 { font-size: 52px; text-shadow: var(--glow-pink); }
 .schluss p { font-size: 19px; margin-bottom: 24px; }
+
+/* Account overview: profile card, server block, collapsible settings */
+.konto-bereich > * + * { margin-top: 28px; }
+.konto .konto-kopf { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; border-top: 2px solid var(--neon-pink); }
+.konto-avatar { width: 56px; height: 56px; flex: none; display: grid; place-items: center; font-family: var(--text-mono); font-size: 26px; color: var(--neon-pink); border: 2px solid var(--neon-pink); box-shadow: var(--glow-pink); background: var(--night-sky); }
+.konto-wer { flex: 1; min-width: 180px; }
+.konto-wer h2 { font-size: 24px; margin: 0; }
+.konto-wer p { margin: 2px 0 0; font-size: 15px; }
+.konto .konto-block { margin-top: 28px; }
+.konto-block h2, .konto-einstellungen h2 { font-size: 22px; margin-bottom: 4px; }
+.konto .konto-einstellungen { margin-top: 28px; display: grid; gap: 12px; }
+.konto-einstellungen details { padding: 0; }
+.konto-einstellungen summary { cursor: pointer; list-style: none; padding: 14px 20px; font-weight: 500; display: flex; justify-content: space-between; }
+.konto-einstellungen summary::after { content: "+"; font-family: var(--text-mono); color: var(--neon-cyan); }
+.konto-einstellungen details[open] summary::after { content: "–"; }
+.konto-einstellungen .gefahr summary { color: var(--neon-pink); }
+.konto-einstellungen .gefahr summary::after { color: var(--neon-pink); }
+.konto-einstellungen form { padding: 0 20px 18px; }
+
+/* Header: wrap earlier so account and language never get cut off */
+@media (max-width: 1000px) {
+  .kopf .innen { flex-wrap: wrap; gap: 8px 14px; }
+  .kopf nav { order: 3; flex-basis: 100%; }
+  .kopf nav + .sprache { margin-left: auto; }
+}

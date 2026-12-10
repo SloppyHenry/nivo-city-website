@@ -35,8 +35,9 @@ const t = (k: string) => texts[k] ?? k;
   </form>
 
   <div class="konto-bereich" hidden>
-    <div class="konto-kopf">
-      <div>
+    <div class="konto-kopf karte-rand">
+      <div class="konto-avatar" aria-hidden="true"></div>
+      <div class="konto-wer">
         <h2 class="konto-name"></h2>
         <p class="leise konto-seit"></p>
         <p class="konto-gesperrt" hidden></p>
@@ -44,30 +45,32 @@ const t = (k: string) => texts[k] ?? k;
       <button class="knopf konto-abmelden" type="button">{t("logout")}</button>
     </div>
 
-    <section>
+    <section class="konto-block">
       <h2>{t("servers")}</h2>
       <p class="leise">{t("serversIntro")}</p>
       <ul class="konto-server"></ul>
       <p class="leise konto-keine" hidden>{t("noServers")}</p>
     </section>
 
-    <section>
-      <h2>{t("passwordTitle")}</h2>
-      <form class="konto-passwort karte-rand">
+    <section class="konto-einstellungen">
+    <details class="karte-rand">
+      <summary>{t("passwordTitle")}</summary>
+      <form class="konto-passwort">
         <input type="text" name="name" autocomplete="username" hidden />
         <label>{t("oldPassword")}<input name="alt" type="password" autocomplete="current-password" required maxlength="200" /></label>
         <label>{t("newPassword")}<input name="neu" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
         <div class="knopfreihe"><button class="knopf" type="submit">{t("change")}</button></div>
       </form>
-    </section>
+    </details>
 
-    <section>
-      <h2>{t("dangerTitle")}</h2>
-      <form class="konto-loeschen karte-rand gefahr">
+    <details class="karte-rand gefahr">
+      <summary>{t("dangerTitle")}</summary>
+      <form class="konto-loeschen">
         <p class="leise">{t("dangerText")}</p>
         <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
-        <div class="knopfreihe"><button class="knopf" type="submit">{t("deleteAccount")}</button></div>
+        <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("deleteAccount")}</button></div>
       </form>
+    </details>
     </section>
   </div>
 </div>

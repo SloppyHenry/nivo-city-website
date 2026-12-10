@@ -123,6 +123,7 @@ export function start(root: HTMLElement) {
     area.hidden = false;
     $(".konto-name").textContent = t("hello", { name: o.name });
     $(".konto-seit").textContent = t("since", { date: date(o.erstellt) });
+    $(".konto-avatar").textContent = (o.name || "?").slice(0, 1).toUpperCase();
     const banned = $<HTMLParagraphElement>(".konto-gesperrt");
     banned.textContent = o.gesperrt ?? "";
     banned.hidden = !o.gesperrt;
