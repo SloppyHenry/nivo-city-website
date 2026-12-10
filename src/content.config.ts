@@ -36,6 +36,7 @@ const section = z.discriminatedUnion("type", [
   z.object({ type: z.literal("notice"), text: z.string() }),
   z.object({ type: z.literal("news"), count: z.number().default(3) }),
   z.object({ type: z.literal("downloads") }),
+  z.object({ type: z.literal("app") }),
   z.object({ type: z.literal("releases") }),
   z.object({ type: z.literal("cta"), title: z.string(), text: z.string(), button: link }),
   z.object({ type: z.literal("text"), title: z.string().optional(), body: z.string(), id: z.string().optional() }),

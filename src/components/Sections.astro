@@ -4,6 +4,7 @@ import type { CollectionEntry } from "astro:content";
 import { marked } from "marked";
 import type { Lang } from "../i18n/ui";
 import { isExternal, resolveLink } from "../lib/links";
+import AppDownload from "./AppDownload.astro";
 import Downloads from "./Downloads.astro";
 import News from "./News.astro";
 import ReleaseNotes from "./ReleaseNotes.astro";
@@ -89,6 +90,8 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
       return <News lang={lang} count={s.count} />;
     case "downloads":
       return <Downloads lang={lang} />;
+    case "app":
+      return <AppDownload lang={lang} />;
     case "releases":
       return <ReleaseNotes lang={lang} />;
     case "cta":

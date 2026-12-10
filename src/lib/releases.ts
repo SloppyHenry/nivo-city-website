@@ -1,6 +1,7 @@
 // Game releases from the public GitHub API, fetched once per build.
-// English notes: the release text. German notes: docs/patchnotes/<tag>.de.md in the
-// game repository at that tag; without it the English text is shown.
+// Notes come from docs/patchnotes/<tag>.<lang>.md in the game repository, read from main so
+// they can be added or corrected after the release; for English the release text is the
+// fallback, for German the English text (with a note).
 import { marked } from "marked";
 import type { Lang } from "../i18n/ui";
 
@@ -56,8 +57,9 @@ async function load(): Promise<Release[]> {
 }
 
 async function toRelease(r: ApiRelease): Promise<Release> {
-  const english = (r.body ?? "").trim();
-  const german = await fetchText(`${RAW}/${r.tag_name}/docs/patchnotes/${r.tag_name}.de.md`);
+  const notes = (lang: Lang) => fetchText(`${RAW}/main/docs/patchnotes/${r.tag_name}.${lang}.md`);
+  const [en, german] = await Promise.all([notes("en"), notes("de")]);
+  const english = en ?? (r.body ?? "").trim();
   const version = r.tag_name.replace(/^v/, "");
   const name = (r.name ?? "").trim();
   return {

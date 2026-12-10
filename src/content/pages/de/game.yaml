@@ -11,6 +11,15 @@ sections:
 
       Das nächste Ziel steht immer am Handy: „Noch 340 CR bis Moped“.
   - type: cards
+    label: Neu in Version 0.4
+    title: Die Stadt lebt
+    items:
+      - { title: Jedes Haus begehbar, accent: cyan, text: "Grundrisse, eingerichtete Läden und echte Türen – in der ganzen Stadt." }
+      - { title: Leute mit Alltag, accent: pink, text: "Sie gehen in Läden und Kneipen, warten an Haltestellen, bummeln über Märkte. Hunde schnüffeln und bellen." }
+      - { title: Köln und Bonn, accent: yellow, text: "Der Kölner Dom am Hauptbahnhof, Bonner Wahrzeichen und neue Neon-Viertel." }
+      - { title: Das Handy in echt, accent: violet, text: "Mit der App NivOS hast du Geld, Ruf, Schicht und Kontakte auch auf deinem Smartphone." }
+
+  - type: cards
     title: Wer bist du?
     items:
       - { title: Ansehen, stat: "0–100", accent: cyan, text: "Wie die Bürger dich sehen. Gute Jobs, Kredite, Wohnungen." }

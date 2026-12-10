@@ -13,6 +13,7 @@ export const routes = {
   imprint: { en: "imprint", de: "impressum" },
   privacy: { en: "privacy", de: "datenschutz" },
   account: { en: "account", de: "konto" },
+  app: { en: "app", de: "app" },
 } as const;
 export type Route = keyof typeof routes;
 
@@ -56,6 +57,10 @@ export const ui = {
     "news.label": "News",
     "news.title": "Latest news",
     "nav.account": "Account",
+    "app.android": "Download for Android",
+    "app.version": "Version {v}",
+    "app.soon": "NivOS is not available for download yet. It will appear here as soon as the first version is out.",
+    "app.ios": "iPhone: coming later.",
     "account.name": "Username or e-mail",
     "account.password": "Password",
     "account.login": "Log in",
@@ -128,6 +133,10 @@ export const ui = {
     "news.label": "News",
     "news.title": "Neuigkeiten",
     "nav.account": "Konto",
+    "app.android": "Für Android laden",
+    "app.version": "Version {v}",
+    "app.soon": "NivOS gibt es noch nicht zum Download. Sobald die erste Version erscheint, findest du sie hier.",
+    "app.ios": "iPhone: folgt später.",
     "account.name": "Name oder E-Mail",
     "account.password": "Passwort",
     "account.login": "Anmelden",

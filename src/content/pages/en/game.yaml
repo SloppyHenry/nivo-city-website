@@ -11,6 +11,15 @@ sections:
 
       Your next goal is always on your phone: "340 CR left until the moped".
   - type: cards
+    label: New in version 0.4
+    title: The city is alive
+    items:
+      - { title: Every house open, accent: cyan, text: "Floor plans, furnished shops and real doors – all across the city." }
+      - { title: People with a day, accent: pink, text: "They shop, go to pubs, wait at stops and stroll through markets. Dogs sniff and bark." }
+      - { title: Cologne and Bonn, accent: yellow, text: "Cologne Cathedral at the main station, Bonn landmarks and new neon districts." }
+      - { title: The phone, for real, accent: violet, text: "With the NivOS app you have money, reputation, shift and contacts on your own phone too." }
+
+  - type: cards
     title: Who are you?
     items:
       - { title: Standing, stat: "0–100", accent: cyan, text: "How citizens see you. Good jobs, loans, flats." }

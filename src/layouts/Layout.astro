@@ -55,6 +55,7 @@ const other = otherLang(lang);
       <div class="innen">
         <div>© 2026 Nivo City · {t("footer.claim")}</div>
         <div>
+          <a href={pathTo(lang, "app")}>NivOS</a>
           <a href={pathTo(lang, "imprint")}>{t("footer.imprint")}</a>
           <a href={pathTo(lang, "privacy")}>{t("footer.privacy")}</a>
           {current && <a href={pathTo(lang, "patchnotes")}>{t("footer.version")} {current.version}</a>}

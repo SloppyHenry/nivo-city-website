@@ -1,0 +1,25 @@
+---
+// Download button for the NivOS app, or a "not yet" notice while there is no release.
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import { getAppRelease } from "../lib/app";
+import { megabytes } from "../lib/releases";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const app = await getAppRelease();
+---
+<section class="abschnitt" id="download">
+  {app ? (
+    <>
+      <div class="knopfreihe eine-zeile">
+        <a class="knopf haupt gross" href={app.apk.url}>{t("app.android")}</a>
+      </div>
+      <p class="groessen leise mono">{t("app.version", { v: app.version })} · APK · {megabytes(app.apk.size)}</p>
+    </>
+  ) : (
+    <p class="hinweis">{t("app.soon")}</p>
+  )}
+  <p class="leise">{t("app.ios")}</p>
+</section>

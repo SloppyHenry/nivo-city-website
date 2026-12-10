@@ -78,6 +78,7 @@ sections: &sections
     - { name: notice, label: Notice banner, widget: object, fields: [ { name: text, label: Text, widget: string } ] }
     - { name: news, label: News (latest release + posts), widget: object, fields: [ { name: count, label: Number of posts, widget: number, default: 3 } ] }
     - { name: downloads, label: Download buttons (from latest release), widget: object, fields: [] }
+    - { name: app, label: NivOS download (from the latest app release), widget: object, fields: [] }
     - { name: releases, label: Patch notes (from releases), widget: object, fields: [] }
     - { name: cta, label: Call to action, widget: object, fields: [
         { name: title, label: Title, widget: string },
@@ -123,6 +124,8 @@ collections:
       - { name: game, label: The Game, file: "src/content/pages/{{locale}}/game.yaml", i18n: true, fields: *page_fields }
       - { name: download, label: Download, file: "src/content/pages/{{locale}}/download.yaml", i18n: true, fields: *page_fields }
       - { name: patchnotes, label: Patch notes, file: "src/content/pages/{{locale}}/patchnotes.yaml", i18n: true, fields: *page_fields }
+      - { name: app, label: NivOS app, file: "src/content/pages/{{locale}}/app.yaml", i18n: true, fields: *page_fields }
+      - { name: account, label: Account, file: "src/content/pages/{{locale}}/account.yaml", i18n: true, fields: *page_fields }
 
   - name: legal
     label: Legal

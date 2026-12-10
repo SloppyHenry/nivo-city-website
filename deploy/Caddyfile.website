@@ -11,6 +11,15 @@ www.nivo-game.de {
 	redir @root_de /de/ 302
 	redir / /en/ 302
 
+	# Short link from the QR code in the game's settings (Phone app tab).
+	@app_de {
+		path /app /app/
+		header_regexp Accept-Language (?i)^\s*de
+	}
+	redir @app_de /de/app/ 302
+	@app path /app /app/
+	redir @app /en/app/ 302
+
 	# Addresses of the first version of the site.
 	redir /index.html /de/ 301
 	redir /spiel.html /de/spiel/ 301

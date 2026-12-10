@@ -1,0 +1,20 @@
+title: NivOS – die Handy-App zu Nivo City
+heading: NivOS
+description: Das Handy deiner Figur, auf deinem echten Smartphone. Mit deinem Nivo-City-Konto anmelden, per Einladungscode mit deinem Server verbinden – und die Stadt bleibt in der Hosentasche.
+sections:
+  - type: app
+  - type: cards
+    title: Was NivOS kann
+    items:
+      - { title: Live aus der Stadt, accent: cyan, text: "Geld, Ruf, laufende Schicht und Kontakte – aktualisiert, während du spielst." }
+      - { title: Wie im Spiel, accent: pink, text: "Sperrbildschirm, Startbildschirm und Apps sehen aus wie das Handy deiner Figur. Symbole und Widgets lassen sich verschieben." }
+      - { title: Nachrichten & Markt, accent: yellow, text: "Nachrichten, Telefonbuch, Laden und Auftragsmarkt – direkt vom Server." }
+      - { title: Sicher angemeldet, accent: green, text: "Dein Passwort wird nicht gespeichert. Die App merkt sich nur eine widerrufbare Anmeldung im Schlüsselbund des Geräts." }
+  - type: text
+    title: So verbindest du dich
+    body: |
+      1. Im Spiel unter **Einstellungen → Handy-App** den QR-Code scannen, um hierher zu kommen.
+      2. Die App installieren und mit deinem Nivo-City-Konto anmelden.
+      3. Den Einladungscode deines Servers eingeben.
+
+      Die Android-Datei (APK) kommt direkt von uns, nicht aus dem Play Store. Android fragt deshalb einmal, ob du Installationen aus dieser Quelle erlaubst.
