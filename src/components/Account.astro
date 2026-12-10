@@ -29,7 +29,7 @@ const t = (k: string) => texts[k] ?? k;
     <label>{t("newPassword")}<input name="passwort" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
     <label>{t("repeatPassword")}<input name="wiederholung" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
     <label class="konto-honig" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
-    <label class="konto-haken"><input name="datenschutz" type="checkbox" required /><span>{t("privacyRead")} (<a href={pathTo(lang, "privacy")}>{t("privacyLink")}</a>)</span></label>
+    <label class="konto-haken"><input name="datenschutz" type="checkbox" required /><span>{t("privacyRead")} (<a href={pathTo(lang, "terms")}>{t("termsLink")}</a>, <a href={pathTo(lang, "privacy")}>{t("privacyLink")}</a>)</span></label>
     <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("register")}</button></div>
     <p class="leise"><a href="#" class="konto-zur-anmeldung">{t("haveAccount")}</a></p>
   </form>

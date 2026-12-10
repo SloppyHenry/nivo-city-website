@@ -142,3 +142,5 @@ collections:
           { name: title, label: Title, widget: string, i18n: true }, { name: body, label: Text, widget: markdown, i18n: true } ] }
       - { name: privacy, label: Privacy, file: "src/content/legal/{{locale}}/privacy.md", i18n: true, fields: [
           { name: title, label: Title, widget: string, i18n: true }, { name: body, label: Text, widget: markdown, i18n: true } ] }
+      - { name: terms, label: Terms of use, file: "src/content/legal/{{locale}}/terms.md", i18n: true, fields: [
+          { name: title, label: Title, widget: string, i18n: true }, { name: body, label: Text, widget: markdown, i18n: true } ] }

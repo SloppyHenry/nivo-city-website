@@ -18,7 +18,7 @@ export function getStaticPaths() {
 
 interface Props { lang: Lang; route: Route }
 const { lang, route } = Astro.props;
-const legal = route === "imprint" || route === "privacy";
+const legal = route === "imprint" || route === "privacy" || route === "terms";
 const page = legal ? undefined : await getEntry("pages", `${lang}/${route}`);
 const doc = legal ? await getEntry("legal", `${lang}/${route}`) : undefined;
 if (!page && !doc) throw new Error(`Missing content for ${lang}/${route}`);
