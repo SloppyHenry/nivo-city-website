@@ -83,10 +83,17 @@ sections: &sections
     - { name: cta, label: Call to action, widget: object, fields: [
         { name: title, label: Title, widget: string },
         { name: text, label: Text, widget: string },
+        { name: image, label: Background image, widget: image, required: false },
         { name: button, label: Button, widget: object, fields: [
             { name: label, label: Text, widget: string },
             { name: link, label: Target, widget: string, hint: *link_hint },
             { name: primary, label: Main button, widget: boolean, default: true, required: false } ] } ] }
+    - { name: faq, label: FAQ, widget: object, fields: [
+        { name: label, label: Small label, widget: string, required: false },
+        { name: title, label: Title, widget: string },
+        { name: items, label: Questions, widget: list, fields: [
+            { name: q, label: Question, widget: string },
+            { name: a, label: Answer, widget: text } ] } ] }
     - { name: text, label: Text, widget: object, fields: [
         { name: title, label: Title, widget: string, required: false },
         { name: body, label: Text, widget: markdown } ] }

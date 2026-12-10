@@ -34,7 +34,7 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
       );
     case "cards":
       return (
-        <section class="abschnitt">
+        <section class={s.items.every((c) => c.stat) && !s.title ? "abschnitt zahlenband" : "abschnitt"}>
           {s.label && <span class="etikett">{s.label}</span>}
           {s.title && <h2>{s.title}</h2>}
           <div class="raster">
@@ -49,9 +49,9 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
         </section>
       );
     case "split": {
-      const img = <img class="bild" src={s.image.src} alt={s.image.alt} loading="lazy" />;
+      const img = <div class="rahmen"><img class="bild" src={s.image.src} alt={s.image.alt} loading="lazy" /></div>;
       return (
-        <div class="zwei">
+        <div class={s.imageRight ? "zwei rechts" : "zwei"}>
           {!s.imageRight && img}
           <div>
             {s.label && <span class="etikett">{s.label}</span>}
@@ -69,8 +69,15 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
           {s.label && <span class="etikett">{s.label}</span>}
           <h2>{s.title}</h2>
           <div class="galerie">
-            {s.images.map((i) => <figure><img class="bild" src={i.src} alt={i.alt} loading="lazy" />{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
+            {s.images.map((i, n) => <figure><a href={`#bild-${n}`}><img class="bild" src={i.src} alt={i.alt} loading="lazy" /></a>{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
           </div>
+          {s.images.map((i, n) => (
+            <div class="vollbild" id={`bild-${n}`}>
+              <a class="zu" href="#_" aria-label="×">×</a>
+              <img src={i.src} alt={i.alt} loading="lazy" />
+              {i.caption && <p>{i.caption}</p>}
+            </div>
+          ))}
         </section>
       );
     case "table":
@@ -96,9 +103,17 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
       return <ReleaseNotes lang={lang} />;
     case "cta":
       return (
-        <section class="karte hell" style="text-align:center">
+        <section class="schluss" style={s.image ? `--schluss-bild: url("${s.image}")` : undefined}>
           <h2>{s.title}</h2><p>{s.text}</p>
           <a class={s.button.primary ? "knopf haupt gross" : "knopf gross"} href={href(s.button.link)}>{s.button.label}</a>
+        </section>
+      );
+    case "faq":
+      return (
+        <section class="abschnitt faq">
+          {s.label && <span class="etikett">{s.label}</span>}
+          <h2>{s.title}</h2>
+          {s.items.map((f) => <details><summary>{f.q}</summary><Fragment set:html={md(f.a)} /></details>)}
         </section>
       );
     case "text":

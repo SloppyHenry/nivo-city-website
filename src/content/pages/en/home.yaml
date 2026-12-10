@@ -1,23 +1,48 @@
 title: Nivo City – A life in the neon city
 sections:
   - type: hero
-    label: Early Access
-    text: A neon city where it is always night. You arrive with nothing – and decide for yourself who you become.
+    label: Early Access · Free
+    text: In Nivo it's always night. You arrive with nothing. Who you become is up to you.
     image: /bilder/strasse.png
     buttons:
       - { label: Download for free, link: "@download", primary: true }
       - { label: Learn more, link: "@game" }
   - type: cards
     items:
-      - { title: Earn, text: "Fries over the counter, garbage runs, busking – or shady deals down at the harbour." }
-      - { title: Spend, text: "From the shelter to the penthouse: flat, clothes, moped, real estate." }
-      - { title: Shape, text: "Reputation, record, property. Buy land, tear it down, build your own tower." }
+      - { title: Earn, accent: cyan, text: "Fries over the counter, garbage runs, busking – or shady deals down at the harbour." }
+      - { title: Spend, accent: pink, text: "From the shelter to the penthouse: flat, clothes, moped, real estate." }
+      - { title: Shape, accent: yellow, text: "Reputation, record, property. Buy land, tear it down, build your own tower." }
   - type: split
     image: { src: /bilder/kreuzung.png, alt: "Crossing with traffic lights and neon – scene from the game" }
     label: Reputation & Record
     title: The city is watching
-    text: Citizens talk, the police investigate, courts pass judgement and employers read your record. Respected professional, small-time crook or both at once – a double life is risky, but it pays.
+    text: People talk. The police investigate. Your boss reads your record. Honest, crooked or both – a double life pays. Until it doesn't.
     button: { label: About the game, link: "@game" }
+  - type: split
+    image: { src: /bilder/laden.png, alt: "Row of shops with a neon sign – scene from the game" }
+    imageRight: true
+    label: Every building
+    title: Open the door, walk in
+    text: Flats, shops, stairwells. Every building in Nivo can be entered. Inside, people live their lives – and you live yours.
+  - type: cards
+    items:
+      - { title: Buildings, stat: "500+", accent: cyan, text: "All of them enterable." }
+      - { title: Night, stat: "24/7", accent: pink, text: "The sun never rises." }
+      - { title: Price, stat: "€0", accent: yellow, text: "No real money. No loot boxes." }
+      - { title: Platforms, stat: "3", accent: violet, text: "Windows, macOS, Linux." }
+  - type: split
+    image: { src: /bilder/boulevard.png, alt: Boulevard at night }
+    label: Build
+    title: Buy the street
+    text: Buy a lot, tear it down, build anew. In build mode you lay out streets, avenues, whole districts. Alone or with friends on your server.
+    button: { label: Set up a server, link: "@download" }
+  - type: split
+    image: { src: /bilder/fassade.png, alt: "Neon facades in a side street" }
+    imageRight: true
+    label: NivOS
+    title: Your phone, for real
+    text: With the NivOS app you keep an eye on money, reputation and contacts on the go. Enter the server code, done.
+    button: { label: Get the app, link: "@app" }
   - type: gallery
     label: From the game
     title: Nivo by night
@@ -25,9 +50,21 @@ sections:
       - { src: /bilder/skyline.png, alt: Towers on Broadway, caption: Broadway }
       - { src: /bilder/fassade.png, alt: Neon facades in a side street, caption: Side street }
       - { src: /bilder/boulevard.png, alt: Boulevard with trees and street lamps, caption: Boulevard }
+      - { src: /bilder/kreuzung.png, alt: Crossing with traffic lights, caption: Crossing }
+      - { src: /bilder/laden.png, alt: Row of shops with a neon sign, caption: Shops }
   - type: news
     count: 2
+  - type: faq
+    label: Quick answers
+    title: FAQ
+    items:
+      - { q: What does Nivo City cost?, a: "Nothing. No price tag, no real money in the game, no loot boxes." }
+      - { q: Can I play alone?, a: "Yes. Or with others on a server – your own or a public one." }
+      - { q: Do I need an account?, a: "Not for single player. Online you use one account that works on every server." }
+      - { q: Will it run on my computer?, a: "It runs on Windows, macOS and Linux. Graphics can be turned down." }
+      - { q: Is the game finished?, a: "No, it's Early Access. Updates land regularly – see the patch notes for what's new." }
   - type: cta
-    title: Ready for the night?
-    text: Windows, macOS and Linux. Single player or online.
-    button: { label: Go to download, link: "@download", primary: true }
+    title: Nivo is waiting.
+    text: Free. Windows, macOS, Linux. Alone or online.
+    image: /bilder/skyline.png
+    button: { label: Download now, link: "@download", primary: true }

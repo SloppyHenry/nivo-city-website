@@ -38,7 +38,8 @@ const section = z.discriminatedUnion("type", [
   z.object({ type: z.literal("downloads") }),
   z.object({ type: z.literal("app") }),
   z.object({ type: z.literal("releases") }),
-  z.object({ type: z.literal("cta"), title: z.string(), text: z.string(), button: link }),
+  z.object({ type: z.literal("cta"), title: z.string(), text: z.string(), button: link, image: z.string().optional() }),
+  z.object({ type: z.literal("faq"), label: z.string().optional(), title: z.string(), items: z.array(z.object({ q: z.string(), a: z.string() })) }),
   z.object({ type: z.literal("text"), title: z.string().optional(), body: z.string(), id: z.string().optional() }),
 ]);
 
