@@ -20,7 +20,7 @@ sections:
     button: { label: Über das Spiel, link: "@game" }
   - type: gallery
     label: Aus dem Spiel
-    title: Neontal bei Nacht
+    title: Nivo bei Nacht
     images:
       - { src: /bilder/skyline.png, alt: Hochhäuser am Broadway, caption: Broadway }
       - { src: /bilder/fassade.png, alt: Neonfassaden in einer Seitenstraße, caption: Seitenstraße }

@@ -1,6 +1,6 @@
 title: Das Spiel – Nivo City
 heading: Das Spiel
-description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Neontal. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz und Bauen. Allein oder mit anderen auf einem dedizierten Server.
+description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Nivo. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz und Bauen. Allein oder mit anderen auf einem dedizierten Server.
 sections:
   - type: split
     image: { src: /bilder/laden.png, alt: "Ladenzeile mit Neonschild – Szene aus dem Spiel" }
@@ -12,7 +12,7 @@ sections:
       Das nächste Ziel steht immer am Handy: „Noch 340 CR bis Moped“.
   - type: cards
     label: Neu in Version 0.4
-    title: Neontal lebt
+    title: Nivo lebt
     items:
       - { title: Jedes Haus begehbar, accent: cyan, text: "Tür auf, rein. Wohnungen, Läden, Treppenhäuser – überall in der Stadt." }
       - { title: Leute mit Alltag, accent: pink, text: "Einkaufen, Kneipe, Bushaltestelle, Marktstand. Und Hunde, die überall schnüffeln." }

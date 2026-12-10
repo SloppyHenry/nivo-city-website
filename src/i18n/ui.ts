@@ -174,7 +174,7 @@ export const ui = {
     "account.taken": "Dieser Name oder diese E-Mail ist schon vergeben.",
     "account.dailyLimit": "Drei neue Konten pro Tag reichen. Morgen geht wieder was.",
     "account.checkFailed": "Sicherheitsprüfung hat nicht geklappt. Seite neu laden und nochmal.",
-    "account.created": "Willkommen in Neontal. Dein Konto gilt auf jedem Server.",
+    "account.created": "Willkommen in Nivo. Dein Konto gilt auf jedem Server.",
     "account.forgot": "Passwort vergessen? Im Spiel beim Anmelden zurücksetzen.",
     "account.hello": "Angemeldet als {name}",
     "account.since": "Konto seit {date}",
