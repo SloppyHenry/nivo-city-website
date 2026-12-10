@@ -63,6 +63,25 @@ const t = (k: string) => texts[k] ?? k;
       </form>
     </details>
 
+    <details class="karte-rand">
+      <summary>{t("exportTitle")}</summary>
+      <form class="konto-auskunft">
+        <p class="leise">{t("exportText")}</p>
+        <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
+        <div class="knopfreihe"><button class="knopf" type="submit">{t("exportButton")}</button></div>
+      </form>
+    </details>
+
+    <details class="karte-rand">
+      <summary>{t("emailTitle")}</summary>
+      <form class="konto-email">
+        <p class="leise konto-email-jetzt"></p>
+        <label>{t("emailNew")}<input name="email" type="email" autocomplete="email" maxlength="100" /></label>
+        <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
+        <div class="knopfreihe"><button class="knopf" type="submit">{t("emailButton")}</button></div>
+      </form>
+    </details>
+
     <details class="karte-rand gefahr">
       <summary>{t("dangerTitle")}</summary>
       <form class="konto-loeschen">
@@ -71,6 +90,7 @@ const t = (k: string) => texts[k] ?? k;
         <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("deleteAccount")}</button></div>
       </form>
     </details>
+    <p class="leise konto-rechte">{t("rightsText")} <a href={pathTo(lang, "privacy")}>{t("privacyLink")}</a></p>
     </section>
   </div>
 </div>

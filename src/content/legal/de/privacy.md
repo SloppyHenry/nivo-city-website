@@ -55,7 +55,7 @@ Die Spieldateien liegen bei GitHub (GitHub Inc., USA). Erst wenn du auf einen Do
 Online spielen und ein Konto anlegen darfst du ab 16 Jahren. Bist du jünger, brauchst du die Zustimmung deiner Eltern.
 
 ### Deine Rechte
-Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Schreib uns dazu einfach eine E-Mail. Dein Konto kannst du auch selbst auf der Kontoseite löschen.
+Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit (Art. 15–20 DSGVO). Das meiste kannst du selbst auf der [Kontoseite](../konto/) erledigen: deine Daten herunterladen, die E-Mail ändern oder entfernen und dein Konto löschen. Für alles andere schreib uns eine E-Mail.
 
 **Widerspruchsrecht:** Wo wir Daten auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO verarbeiten, kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO).
 

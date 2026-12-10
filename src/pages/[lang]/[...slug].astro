@@ -22,18 +22,28 @@ const legal = route === "imprint" || route === "privacy" || route === "terms";
 const page = legal ? undefined : await getEntry("pages", `${lang}/${route}`);
 const doc = legal ? await getEntry("legal", `${lang}/${route}`) : undefined;
 if (!page && !doc) throw new Error(`Missing content for ${lang}/${route}`);
-const { Content } = doc ? await render(doc) : { Content: null };
+const { Content, headings } = doc ? await render(doc) : { Content: null, headings: [] };
+const toc = headings.filter((h) => h.depth === 3);
 const sections = page?.data.sections ?? [];
 const hero = sections.filter((s) => s.type === "hero");
 const rest = sections.filter((s) => s.type !== "hero");
 ---
 <Layout lang={lang} route={route} title={page?.data.title ?? `${doc!.data.title} – Nivo City`} description={page?.data.description}>
   <Sections lang={lang} sections={hero} />
-  <main class={legal ? "prosa" : undefined}>
+  <main class={legal ? "recht" : undefined}>
     {page?.data.heading && <h1>{page.data.heading}</h1>}
     {page?.data.description && page.data.heading && <p class="leise prosa">{page.data.description}</p>}
     {doc && <h1>{doc.data.title}</h1>}
-    {Content && <Content />}
+    {doc && (
+      <div class="recht-raster">
+        {toc.length > 2 && (
+          <nav class="recht-inhalt" aria-label={doc.data.title}>
+            <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+          </nav>
+        )}
+        <article class="recht-text">{Content && <Content />}</article>
+      </div>
+    )}
     <Sections lang={lang} sections={rest} />
     {route === "account" && <Account lang={lang} />}
   </main>

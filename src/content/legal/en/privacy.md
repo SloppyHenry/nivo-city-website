@@ -55,7 +55,7 @@ The game files are hosted on GitHub (GitHub Inc., USA). Only when you click a do
 You may play online and create an account from the age of 16. If you are younger, you need your parents' consent.
 
 ### Your rights
-You have the right to access, rectification, erasure, restriction of processing and data portability (Art. 15–20 GDPR). Just send us an email. You can also delete your account yourself on the account page.
+You have the right to access, rectification, erasure, restriction of processing and data portability (Art. 15–20 GDPR). Most of it you can do yourself on the [account page](../account/): download your data, change or remove your email and delete your account. For anything else, send us an email.
 
 **Right to object:** Where we process data based on Art. 6(1)(f) GDPR, you can object at any time on grounds relating to your particular situation (Art. 21 GDPR).
 

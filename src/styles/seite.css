@@ -245,3 +245,25 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .rw { unicode-bidi: bidi-override; direction: rtl; display: inline-block; }
 .anschrift { margin: 4px 0 12px; }
 .anschrift summary { cursor: pointer; color: var(--neon-cyan); width: fit-content; }
+.konto-rechte { font-size: 15px; margin: 4px 0 0; }
+
+/* Legal pages: table of contents on the left, calm readable text on the right */
+.recht h1 { font-size: 44px; margin-bottom: 32px; }
+.recht-raster { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 56px; align-items: start; }
+.recht-inhalt { position: sticky; top: 100px; font-size: 15px; }
+.recht-inhalt ol { list-style: none; margin: 0; padding: 0; border-left: 1px solid var(--curb); counter-reset: n; }
+.recht-inhalt li { counter-increment: n; }
+.recht-inhalt a { display: block; padding: 6px 0 6px 16px; margin-left: -1px; border-left: 2px solid transparent; color: var(--ui-text-dim); text-decoration: none; }
+.recht-inhalt a::before { content: counter(n, decimal-leading-zero); font-family: var(--text-mono); font-size: 12px; color: var(--neon-pink); margin-right: 10px; }
+.recht-inhalt a:hover { color: var(--ui-text); border-left-color: var(--neon-cyan); }
+.recht-text { max-width: 720px; font-size: 17px; line-height: 1.75; color: color-mix(in srgb, var(--ui-text) 85%, var(--ui-text-dim)); counter-reset: n; }
+.recht-text > p:first-child { font-size: 20px; line-height: 1.6; color: var(--ui-text); padding: 18px 22px; border-left: 3px solid var(--neon-pink); background: color-mix(in srgb, var(--neon-pink) 7%, transparent); }
+.recht-text h3 { counter-increment: n; font-size: 24px; color: var(--ui-text); margin: 48px 0 14px; padding-top: 28px; border-top: 1px solid var(--sidewalk); scroll-margin-top: 90px; }
+.recht-text h3::before { content: counter(n, decimal-leading-zero); display: block; font-family: var(--text-mono); font-size: 13px; letter-spacing: 2px; color: var(--neon-pink); margin-bottom: 6px; }
+.recht-text h3:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.recht-text strong { color: var(--ui-text); }
+.recht-text a { color: var(--neon-cyan); text-underline-offset: 3px; }
+.recht-text ul { padding-left: 22px; }
+.recht-text li { margin-bottom: 6px; }
+.recht-text code { font-family: var(--text-mono); font-size: 14px; color: var(--neon-cyan); background: var(--night-sky); padding: 1px 6px; border: 1px solid var(--curb); }
+@media (max-width: 900px) { .recht-raster { grid-template-columns: 1fr; gap: 24px; } .recht-inhalt { position: static; } .recht h1 { font-size: 34px; } }

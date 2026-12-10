@@ -16,6 +16,7 @@ interface Server {
 interface Overview {
   name: string;
   erstellt: number;
+  email: string;
   gesperrt: string | null;
   server: Server[];
 }
@@ -128,6 +129,7 @@ export function start(root: HTMLElement) {
     banned.textContent = o.gesperrt ?? "";
     banned.hidden = !o.gesperrt;
     $<HTMLInputElement>(".konto-passwort [name=name]").value = o.name;
+    $(".konto-email-jetzt").textContent = o.email ? t("emailNow", { email: o.email }) : t("emailNone");
 
     const list = $<HTMLUListElement>(".konto-server");
     list.replaceChildren(...o.server.map(serverItem));
@@ -256,6 +258,41 @@ export function start(root: HTMLElement) {
       say(t("changed"));
     } else if (r.status === 401) showLogin();
     else say(problem(r.status, r.data, r.status === 403 ? t("oldWrong") : ""), true);
+  });
+
+  const exportForm = $<HTMLFormElement>(".konto-auskunft");
+  exportForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(exportForm);
+    busy(exportForm, true);
+    const r = await call("/auskunft", { passwort: f.get("passwort") });
+    busy(exportForm, false);
+    if (r.status === 200) {
+      exportForm.reset();
+      const blob = new Blob([JSON.stringify(r.data, null, 2)], { type: "application/json" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `nivo-city-${r.data?.konto?.name ?? "konto"}.json`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      say(t("exported"));
+    } else if (r.status === 401) showLogin();
+    else say(problem(r.status, r.data, r.status === 403 ? t("wrong") : ""), true);
+  });
+
+  const mailForm = $<HTMLFormElement>(".konto-email");
+  mailForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(mailForm);
+    busy(mailForm, true);
+    const r = await call("/email", { email: f.get("email"), passwort: f.get("passwort") });
+    busy(mailForm, false);
+    if (r.status === 200) {
+      mailForm.reset();
+      show(r.data);
+      say(r.data.email ? t("emailSaved") : t("emailRemoved"));
+    } else if (r.status === 401) showLogin();
+    else say(problem(r.status, r.data, r.status === 403 ? t("wrong") : ""), true);
   });
 
   const delForm = $<HTMLFormElement>(".konto-loeschen");
