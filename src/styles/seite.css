@@ -21,8 +21,9 @@ body {
   background: radial-gradient(ellipse at 50% -20%, var(--horizon-glow), transparent 60%), linear-gradient(var(--night-sky), var(--sign-panel));
   background-attachment: fixed;
 }
-body::after {
-  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 50;
+/* Scanlines only over the big hero image. */
+.buehne::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
   background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--sign-panel) 35%, transparent) 2px 3px);
 }
 h1, h2, h3 { font-weight: 500; margin: 0 0 var(--abstand); line-height: 1.2; }
