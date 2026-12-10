@@ -3,6 +3,7 @@
 // deploy/Caddyfile.website). The session lives in an HttpOnly cookie the script never sees.
 import type { Lang, UiKey } from "../i18n/ui";
 import { ui } from "../i18n/ui";
+import { pathTo } from "../i18n/utils";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -18,7 +19,19 @@ const t = (k: string) => texts[k] ?? k;
     <label>{t("name")}<input name="name" autocomplete="username" required maxlength="100" /></label>
     <label>{t("password")}<input name="passwort" type="password" autocomplete="current-password" required maxlength="200" /></label>
     <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("login")}</button></div>
-    <p class="leise">{t("noAccount")}<br />{t("forgot")}</p>
+    <p class="leise"><a href="#registrieren" class="konto-zur-registrierung">{t("noAccount")}</a><br />{t("forgot")}</p>
+  </form>
+
+  <form class="konto-registrieren karte-rand" id="registrieren" hidden>
+    <h2>{t("registerTitle")}</h2>
+    <label>{t("regName")}<input name="name" autocomplete="username" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_-]{3,20}" /></label>
+    <label>{t("regEmail")}<input name="email" type="email" autocomplete="email" maxlength="200" /></label>
+    <label>{t("newPassword")}<input name="passwort" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
+    <label>{t("repeatPassword")}<input name="wiederholung" type="password" autocomplete="new-password" required minlength="8" maxlength="200" /></label>
+    <label class="konto-honig" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" /></label>
+    <label class="konto-haken"><input name="datenschutz" type="checkbox" required /><span>{t("privacyRead")} (<a href={pathTo(lang, "privacy")}>{t("privacyLink")}</a>)</span></label>
+    <div class="knopfreihe"><button class="knopf haupt" type="submit">{t("register")}</button></div>
+    <p class="leise"><a href="#" class="konto-zur-anmeldung">{t("haveAccount")}</a></p>
   </form>
 
   <div class="konto-bereich" hidden>

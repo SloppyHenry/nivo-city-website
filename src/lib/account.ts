@@ -22,6 +22,28 @@ interface Overview {
 
 type Texts = Record<string, string>;
 
+import { solve } from "./pow";
+
+/** Solves the registration challenge in a worker; without workers in small async batches. */
+function solveChallenge(aufgabe: string, bits: number): Promise<string> {
+  try {
+    const w = new Worker(new URL("./pow-worker.ts", import.meta.url), { type: "module" });
+    return new Promise((resolve) => {
+      w.onmessage = (e: MessageEvent<string>) => {
+        w.terminate();
+        resolve(e.data);
+      };
+      w.onerror = () => {
+        w.terminate();
+        resolve(solve(aufgabe, bits));
+      };
+      w.postMessage({ aufgabe, bits });
+    });
+  } catch {
+    return solve(aufgabe, bits);
+  }
+}
+
 async function call(path: string, body?: unknown): Promise<{ status: number; data: any }> {
   try {
     const r = await fetch(`${API}${path}`, {
@@ -61,13 +83,43 @@ export function start(root: HTMLElement) {
     return fallback || data.text || t("offline");
   }
 
+  const regForm = $<HTMLFormElement>(".konto-registrieren");
+  const regButton = regForm.querySelector<HTMLButtonElement>("button[type=submit]")!;
+  let challenge: Promise<{ aufgabe: string; loesung: string } | null> | null = null;
+
   function showLogin() {
     area.hidden = true;
+    regForm.hidden = true;
     loginForm.hidden = false;
+  }
+
+  // Fetches and solves a fresh challenge; the submit button waits for it.
+  function prepare() {
+    regButton.disabled = true;
+    regButton.textContent = t("checking");
+    challenge = call("/aufgabe").then(async (r) => {
+      if (r.status !== 200) return null;
+      const loesung = await solveChallenge(r.data.aufgabe, r.data.schwierigkeit);
+      return { aufgabe: r.data.aufgabe as string, loesung };
+    });
+    challenge.then((c) => {
+      regButton.disabled = false;
+      regButton.textContent = t("register");
+      if (!c) say(t("offline"), true);
+    });
+  }
+
+  function showRegister() {
+    area.hidden = true;
+    loginForm.hidden = true;
+    regForm.hidden = false;
+    say("");
+    prepare();
   }
 
   function show(o: Overview) {
     loginForm.hidden = true;
+    regForm.hidden = true;
     area.hidden = false;
     $(".konto-name").textContent = t("hello", { name: o.name });
     $(".konto-seit").textContent = t("since", { date: date(o.erstellt) });
@@ -137,6 +189,53 @@ export function start(root: HTMLElement) {
     } else say(problem(r.status, r.data, r.status === 401 ? t("wrong") : ""), true);
   });
 
+  $(".konto-zur-registrierung").addEventListener("click", (e) => {
+    e.preventDefault();
+    showRegister();
+  });
+  $(".konto-zur-anmeldung").addEventListener("click", (e) => {
+    e.preventDefault();
+    say("");
+    showLogin();
+  });
+
+  regForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = new FormData(regForm);
+    if (f.get("passwort") !== f.get("wiederholung")) {
+      say(t("mismatch"), true);
+      return;
+    }
+    const c = challenge ? await challenge : null;
+    if (!c) {
+      prepare();
+      return;
+    }
+    busy(regForm, true);
+    const r = await call("/registrieren", {
+      name: String(f.get("name") ?? "").trim(),
+      email: String(f.get("email") ?? "").trim(),
+      passwort: f.get("passwort"),
+      datenschutz: f.get("datenschutz") === "on",
+      aufgabe: c.aufgabe,
+      loesung: c.loesung,
+      website: f.get("website") ?? "",
+    });
+    busy(regForm, false);
+    if (r.status === 200) {
+      regForm.reset();
+      show(r.data);
+      say(t("created"));
+      return;
+    }
+    // Every challenge is valid only once: get a new one for the next attempt.
+    prepare();
+    if (r.status === 409) say(t("taken"), true);
+    else if (r.status === 429) say(r.data.text?.includes("Versuche") ? t("slow") : t("dailyLimit"), true);
+    else if (r.status === 400 && /Sicherheit|abgelehnt|schnell/.test(r.data.text ?? "")) say(t("checkFailed"), true);
+    else say(problem(r.status, r.data), true);
+  });
+
   $(".konto-abmelden").addEventListener("click", async () => {
     await call("/abmelden", {});
     say("");
@@ -176,7 +275,8 @@ export function start(root: HTMLElement) {
   call("/ich").then((r) => {
     if (r.status === 200) show(r.data);
     else {
-      showLogin();
+      if (location.hash === "#registrieren") showRegister();
+      else showLogin();
       if (r.status !== 401) say(problem(r.status, r.data), true);
     }
   });

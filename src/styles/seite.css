@@ -138,6 +138,9 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 /* Account area */
 .konto { max-width: 720px; }
 .konto [hidden] { display: none !important; }
+.konto .konto-honig { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.konto .konto-haken { display: flex; gap: 10px; align-items: flex-start; }
+.konto .konto-haken input { width: auto; margin-top: 4px; }
 .konto section { margin-top: 40px; }
 .karte-rand { border: var(--rand); background: color-mix(in srgb, var(--sign-panel) 70%, transparent); padding: 18px 20px; }
 .konto form { display: grid; gap: 14px; }
