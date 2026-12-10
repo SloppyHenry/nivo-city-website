@@ -37,4 +37,5 @@ const rest = sections.filter((s) => s.type !== "hero");
     <Sections lang={lang} sections={rest} />
     {route === "account" && <Account lang={lang} />}
   </main>
+  {route === "imprint" && <script src="../../scripts/mail-schutz.ts"></script>}
 </Layout>

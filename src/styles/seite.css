@@ -242,3 +242,4 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
   .kopf nav { order: 3; flex-basis: 100%; }
   .kopf nav + .sprache { margin-left: auto; }
 }
+.rw { unicode-bidi: bidi-override; direction: rtl; display: inline-block; }

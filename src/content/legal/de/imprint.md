@@ -3,12 +3,12 @@ title: Impressum
 ---
 ### Angaben gemäß § 5 DDG
 Henry Roth  
-Im Rotterberg 17  
-53547 Hümmerich  
+<span class="rw">71 grebrettoR mI</span>  
+<span class="rw">hciremmüH 74535</span>  
 Deutschland
 
 ### Kontakt
-E-Mail: [mail@nivo-game.de](mailto:mail@nivo-game.de)
+E-Mail: <a class="mail-schutz rw" data-m="ed.emag-ovin@liam">ed.emag-ovin@liam</a>
 
 ### Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 Henry Roth, Anschrift wie oben

@@ -3,12 +3,12 @@ title: Imprint
 ---
 ### Information according to § 5 DDG (German Digital Services Act)
 Henry Roth  
-Im Rotterberg 17  
-53547 Hümmerich  
+<span class="rw">71 grebrettoR mI</span>  
+<span class="rw">hciremmüH 74535</span>  
 Germany
 
 ### Contact
-Email: [mail@nivo-game.de](mailto:mail@nivo-game.de)
+Email: <a class="mail-schutz rw" data-m="ed.emag-ovin@liam">ed.emag-ovin@liam</a>
 
 ### Responsible for content according to § 18 (2) MStV
 Henry Roth, address as above
