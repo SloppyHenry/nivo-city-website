@@ -14,10 +14,10 @@ sections:
     label: New in version 0.4
     title: The city is alive
     items:
-      - { title: Every house open, accent: cyan, text: "Floor plans, furnished shops and real doors – all across the city." }
-      - { title: People with a day, accent: pink, text: "They shop, go to pubs, wait at stops and stroll through markets. Dogs sniff and bark." }
-      - { title: Cologne and Bonn, accent: yellow, text: "Cologne Cathedral at the main station, Bonn landmarks and new neon districts." }
-      - { title: The phone, for real, accent: violet, text: "With the NivOS app you have money, reputation, shift and contacts on your own phone too." }
+      - { title: Every house open, accent: cyan, text: "Open the door, walk in. Flats, shops, stairwells – all over town." }
+      - { title: People with a day, accent: pink, text: "Shopping, pubs, bus stops, market stalls. And dogs sniffing everything." }
+      - { title: Cologne and Bonn, accent: yellow, text: "The cathedral at the main station, Bonn landmarks, new neon districts." }
+      - { title: The phone, for real, accent: violet, text: "With NivOS you keep an eye on money, reputation and contacts on the go." }
 
   - type: cards
     title: Who are you?

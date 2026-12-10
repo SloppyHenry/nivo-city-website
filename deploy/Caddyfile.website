@@ -3,20 +3,10 @@ www.nivo-game.de {
 	root * /srv/nivo-website
 	encode zstd gzip
 
-	# Language choice on the root by browser language.
-	@root_de {
-		path /
-		header_regexp Accept-Language (?i)^\s*de
-	}
-	redir @root_de /de/ 302
+	# English is the default; German is one click away in the language switch.
 	redir / /en/ 302
 
 	# Short link from the QR code in the game's settings (Phone app tab).
-	@app_de {
-		path /app /app/
-		header_regexp Accept-Language (?i)^\s*de
-	}
-	redir @app_de /de/app/ 302
 	@app path /app /app/
 	redir @app /en/app/ 302
 

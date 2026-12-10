@@ -3,23 +3,24 @@
 import type { Lang } from "../i18n/ui";
 import { useTranslations } from "../i18n/utils";
 import { getAppRelease } from "../lib/app";
+import { ANDROID, IOS } from "../lib/app_store";
 import { megabytes } from "../lib/releases";
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const app = await getAppRelease();
+const android = ANDROID || app?.apk.url;
 ---
 <section class="abschnitt" id="download">
-  {app ? (
-    <>
-      <div class="knopfreihe eine-zeile">
-        <a class="knopf haupt gross" href={app.apk.url}>{t("app.android")}</a>
-      </div>
-      <p class="groessen leise mono">{t("app.version", { v: app.version })} · APK · {megabytes(app.apk.size)}</p>
-    </>
+  {android || IOS ? (
+    <div class="knopfreihe eine-zeile">
+      {android && <a class="knopf haupt gross" href={android}>{t("app.android")}</a>}
+      {IOS && <a class="knopf haupt gross" href={IOS}>{t("app.iphone")}</a>}
+    </div>
   ) : (
     <p class="hinweis">{t("app.soon")}</p>
   )}
-  <p class="leise">{t("app.ios")}</p>
+  {app && !ANDROID && <p class="groessen leise mono">{t("app.version", { v: app.version })} · APK · {megabytes(app.apk.size)}</p>}
+  {!IOS && <p class="leise">{t("app.ios")}</p>}
 </section>

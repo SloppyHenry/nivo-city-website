@@ -231,7 +231,7 @@ export function start(root: HTMLElement) {
     // Every challenge is valid only once: get a new one for the next attempt.
     prepare();
     if (r.status === 409) say(t("taken"), true);
-    else if (r.status === 429) say(r.data.text?.includes("Versuche") ? t("slow") : t("dailyLimit"), true);
+    else if (r.status === 429) say(r.data.tageslimit ? t("dailyLimit") : t("slow"), true);
     else if (r.status === 400 && /Sicherheit|abgelehnt|schnell/.test(r.data.text ?? "")) say(t("checkFailed"), true);
     else say(problem(r.status, r.data), true);
   });

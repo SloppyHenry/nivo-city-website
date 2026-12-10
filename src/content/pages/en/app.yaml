@@ -1,20 +1,20 @@
 title: NivOS – the Nivo City phone app
 heading: NivOS
-description: Your character's phone, on your real phone. Log in with your Nivo City account, connect to your server with its invite code, and keep the city in your pocket.
+description: Your character's phone – on your real one. Log in, enter the server code, and Neontal fits in your pocket.
 sections:
   - type: app
   - type: cards
-    title: What NivOS does
+    title: What's inside
     items:
-      - { title: Live from the city, accent: cyan, text: "Money, reputation, your current shift and contacts – updated while you play." }
-      - { title: Just like in the game, accent: pink, text: "Lock screen, home screen and apps look like your character's phone. Move icons and widgets around as you like." }
-      - { title: Messages & market, accent: yellow, text: "Messages, directory, store and the order market – straight from the server." }
-      - { title: Safely logged in, accent: green, text: "Your password is never stored. The app keeps only a revocable login in the device's keychain." }
+      - { title: Live, accent: cyan, text: "Money, reputation, shift, contacts. Always up to date while you play." }
+      - { title: Just like in the game, accent: pink, text: "Lock screen, apps, widgets – your character's phone. Put everything where you want." }
+      - { title: Messages & market, accent: yellow, text: "Text, call, shop, take on jobs." }
+      - { title: No password stored, accent: green, text: "The app only keeps a login you can end any time." }
   - type: text
-    title: How to connect
+    title: How it works
     body: |
-      1. In the game, scan the QR code under **Settings → Phone app** to get here.
+      1. In the game, open **Settings → Phone app** and scan the QR code.
       2. Install the app and log in with your Nivo City account.
-      3. Enter your server's invite code.
+      3. Enter your server's invite code. Done.
 
-      The Android file (APK) comes straight from us, not from the Play Store, so Android asks once whether to allow installs from this source.
+      The Android app comes straight from us, not from the Play Store, so Android asks once if that's okay.
