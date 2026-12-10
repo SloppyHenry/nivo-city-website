@@ -27,7 +27,7 @@ Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO: Ohne diese Daten können wir dir
 
 **Protokoll:** Wichtige Ereignisse (zum Beispiel Registrierung, Passwortänderung, abgelehnte Anmeldungen mit dem verwendeten Namen) protokolliert der Koordinator zum Schutz vor Missbrauch. Einträge werden nach 90 Tagen gelöscht, beim Löschen deines Kontos wird dein Name darin geschwärzt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.
 
-**Passwort vergessen:** Hast du eine E-Mail-Adresse hinterlegt, schicken wir dir auf Wunsch einen Code zum Zurücksetzen. Der Code gilt nur kurz und wird danach gelöscht.
+**Passwort vergessen:** Hast du eine E-Mail-Adresse hinterlegt, schicken wir dir auf Wunsch einen Code zum Zurücksetzen. Der Code gilt nur kurz und wird danach gelöscht. Die E-Mail verschicken wir über den Mailserver der STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, bei der auch unsere Domain liegt (Auftragsverarbeitung nach Art. 28 DSGVO).
 
 ### Cookies
 Die Website setzt nur technisch notwendige Cookies, deshalb fragen wir nicht nach Einwilligung:

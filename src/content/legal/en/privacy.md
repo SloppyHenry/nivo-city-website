@@ -27,7 +27,7 @@ Legal basis is Art. 6(1)(b) GDPR: without this data we cannot provide an account
 
 **Log:** The coordinator logs important events (for example registration, password change, rejected logins with the name used) to prevent abuse. Entries are deleted after 90 days; when you delete your account, your name is blacked out in them. Legal basis: Art. 6(1)(f) GDPR.
 
-**Forgot password:** If you gave an email address, we can send you a reset code on request. The code is only valid for a short time and is deleted afterwards.
+**Forgot password:** If you gave an email address, we can send you a reset code on request. The code is only valid for a short time and is deleted afterwards. We send the email through the mail server of STRATO GmbH, Otto-Ostrowski-Straße 7, 10249 Berlin, Germany, where our domain is also hosted (data processing under Art. 28 GDPR).
 
 ### Cookies
 The website only sets technically necessary cookies, so we do not ask for consent:
