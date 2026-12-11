@@ -10,6 +10,47 @@ const accent = z.enum(["cyan", "pink", "yellow", "green", "orange", "violet"]).o
 
 const section = z.discriminatedUnion("type", [
   z.object({ type: z.literal("hero"), label: z.string().optional(), text: z.string(), image: z.string(), buttons: z.array(link).default([]) }),
+  z.object({ type: z.literal("spotlight") }),
+  z.object({
+    type: z.literal("showcase"),
+    label: z.string().optional(),
+    title: z.string(),
+    intro: z.string().optional(),
+    items: z.array(z.object({
+      tab: z.string(),
+      tag: z.string().optional(),
+      title: z.string(),
+      text: z.string(),
+      bullets: z.array(z.string()).default([]),
+      image: image,
+      accent,
+      button: link.optional(),
+    })),
+  }),
+  z.object({
+    type: z.literal("tiles"),
+    label: z.string().optional(),
+    title: z.string(),
+    intro: z.string().optional(),
+    items: z.array(z.object({
+      tag: z.string().optional(),
+      title: z.string(),
+      text: z.string(),
+      image: image,
+      accent,
+      link: z.string().optional(),
+    })),
+  }),
+  z.object({
+    type: z.literal("steps"),
+    label: z.string().optional(),
+    title: z.string(),
+    items: z.array(z.object({
+      title: z.string(),
+      text: z.string(),
+      accent,
+    })),
+  }),
   z.object({
     type: z.literal("cards"),
     label: z.string().optional(),
@@ -50,7 +91,15 @@ const pages = defineCollection({
 
 const news = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/news" }),
-  schema: z.object({ title: z.string(), date: z.coerce.date(), teaser: z.string(), link: z.string().optional(), draft: z.boolean().default(false) }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    teaser: z.string(),
+    image: z.string().optional(),
+    tag: z.string().optional(),
+    link: z.string().optional(),
+    draft: z.boolean().default(false),
+  }),
 });
 
 const legal = defineCollection({

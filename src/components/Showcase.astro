@@ -1,0 +1,109 @@
+---
+// Interactive tabbed showcase (e.g. "Choose your path", "Explore the city").
+import type { Lang } from "../i18n/ui";
+import { isExternal, resolveLink } from "../lib/links";
+
+interface Item {
+  tab: string;
+  tag?: string;
+  title: string;
+  text: string;
+  bullets: string[];
+  image: { src: string; alt: string; caption?: string };
+  accent?: "cyan" | "pink" | "yellow" | "green" | "orange" | "violet";
+  button?: { label: string; link: string; primary?: boolean };
+}
+
+interface Props {
+  lang: Lang;
+  label?: string;
+  title: string;
+  intro?: string;
+  items: Item[];
+}
+
+const { lang, label, title, intro, items } = Astro.props;
+const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", orange: "rot", violet: "violett" } as const;
+const uid = `sc-${Math.random().toString(36).slice(2, 8)}`;
+const href = (link: string) => resolveLink(lang, link);
+const rel = (link: string) => (isExternal(link) ? "noopener" : undefined);
+---
+<section class="abschnitt schaufenster-band" data-showcase>
+  <div class="schaufenster-kopf">
+    {label && <span class="etikett">{label}</span>}
+    <h2>{title}</h2>
+    {intro && <p class="leise schaufenster-intro">{intro}</p>}
+  </div>
+
+  <div class="schaufenster-tabs" role="tablist" aria-label={title}>
+    {items.map((item, idx) => (
+      <button
+        type="button"
+        role="tab"
+        id={`${uid}-tab-${idx}`}
+        aria-controls={`${uid}-panel-${idx}`}
+        aria-selected={idx === 0 ? "true" : "false"}
+        class={`schaufenster-tab ${idx === 0 ? "aktiv" : ""} ${item.accent ? `akzent-${colour[item.accent]}` : ""}`}
+        data-tab-index={idx}
+      >
+        <span class="tab-nr">0{idx + 1}</span>
+        <span>{item.tab}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="schaufenster-buehne">
+    {items.map((item, idx) => (
+      <div
+        role="tabpanel"
+        id={`${uid}-panel-${idx}`}
+        aria-labelledby={`${uid}-tab-${idx}`}
+        class={`schaufenster-panel ${idx === 0 ? "aktiv" : ""} ${item.accent ? `akzent-${colour[item.accent]}` : ""}`}
+        hidden={idx !== 0}
+        data-panel-index={idx}
+      >
+        <div class="schaufenster-bild">
+          <img class="bild" src={item.image.src} alt={item.image.alt} loading={idx === 0 ? "eager" : "lazy"} />
+          {item.tag && <span class="bild-tag">{item.tag}</span>}
+        </div>
+        <div class="schaufenster-info">
+          {item.tag && <span class="etikett">{item.tag}</span>}
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+          {item.bullets.length > 0 && (
+            <ul class="schaufenster-liste">
+              {item.bullets.map((b) => <li>{b}</li>)}
+            </ul>
+          )}
+          {item.button && (
+            <a class={item.button.primary ? "knopf haupt" : "knopf"} href={href(item.button.link)} rel={rel(item.button.link)}>
+              {item.button.label}
+            </a>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll("[data-showcase]").forEach((root) => {
+    if (root.hasAttribute("data-wired")) return;
+    root.setAttribute("data-wired", "1");
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-tab-index]"));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>("[data-panel-index]"));
+    const activate = (idx: number) => {
+      tabs.forEach((tab, i) => {
+        const active = i === idx;
+        tab.classList.toggle("aktiv", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      panels.forEach((panel, i) => {
+        const active = i === idx;
+        panel.classList.toggle("aktiv", active);
+        panel.hidden = !active;
+      });
+    };
+    tabs.forEach((tab, i) => tab.addEventListener("click", () => activate(i)));
+  });
+</script>

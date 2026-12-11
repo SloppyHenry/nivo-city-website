@@ -5,20 +5,60 @@ sections:
   - type: split
     image: { src: /bilder/laden.png, alt: "Row of shops with a neon sign – scene from the game" }
     imageRight: true
+    label: Life simulation
     title: Build a life
     text: |
       Every action pays off right away: the clink of coins, "+12 CR", a tip flashing yellow. Stars after your shift, a promotion after the week, and one day your own tower grows floor by floor.
 
       Your next goal is always on your phone: "340 CR left until the moped".
-  - type: cards
+    button: { label: Download for free, link: "@download", primary: true }
+  - type: showcase
+    label: Explore the city
     title: The city is alive
+    intro: Click through the world of Nivo – from open landmarks and electric cars to your own monitor-head avatar.
     items:
-      - { title: Every house open, accent: cyan, text: "Open the door, walk in. Flats, shops, stairwells – all over town." }
-      - { title: People with a day, accent: pink, text: "Shopping, pubs, bus stops, market stalls. And dogs sniffing everything." }
-      - { title: Cologne and Bonn, accent: yellow, text: "The cathedral at the main station, Bonn landmarks, new neon districts." }
-      - { title: The phone, for real, accent: violet, text: "With NivOS you keep an eye on money, reputation and contacts on the go." }
-
+      - tab: Landmarks
+        tag: Architecture
+        title: Cologne, Bonn and endless neon canyons
+        accent: yellow
+        image: { src: /bilder/dom.png, alt: "Cologne Cathedral by the main station in Nivo" }
+        text: "Rising between skyscrapers and neon hotels stands Cologne Cathedral right by the main station, joined by Bonn landmarks, the old town, harbour and neon districts."
+        bullets:
+          - "Detailed voxel landmarks with glowing facades"
+          - "Atmospheric night lighting with fog and horizon glow"
+          - "Create custom maps and districts in build mode"
+      - tab: Every house open
+        tag: Interiors
+        title: Open the door, walk in – everywhere
+        accent: cyan
+        image: { src: /bilder/laeden.png, alt: "Row of neon shops at night" }
+        text: "Flats, shops, stairwells and elevators: over 500 buildings can be entered seamlessly, and revolving doors turn as you walk through."
+        bullets:
+          - "Distinct apartment types matching each building group"
+          - "Residents have their own homes and daily routines"
+          - "Interactive elevator keypads in high-rises"
+      - tab: Drive & navi
+        tag: Mobility
+        title: Electric car, charging stations and live navi
+        accent: pink
+        image: { src: /bilder/auto.png, alt: "Electric car in the streets of Nivo" }
+        text: "Get behind the wheel with a HUD minimap, big city map (M), fastest-route navigation and a synced 3D map in NivOS."
+        bullets:
+          - "Turn-by-turn steps, arrival time and toggleable road route line"
+          - "Charging stations across town for your electric car"
+          - "Smooth AI traffic with steering front wheels"
+      - tab: Your character
+        tag: Avatar Editor
+        title: Monitor head, outfit and style
+        accent: violet
+        image: { src: /bilder/figuren.png, alt: "Three playable monitor-head characters from Nivo City" }
+        text: "Build your own character in the editor – from retro CRT monitors to handheld heads, hair, jackets and styles."
+        bullets:
+          - "Dozens of monitor heads, faces, hairstyles and outfits"
+          - "Your character holds their phone in-game whenever you open NivOS"
+          - "Visible to every other player on your server"
   - type: cards
+    label: Systems
     title: Who are you?
     items:
       - { title: Standing, stat: "0–100", accent: cyan, text: "How citizens see you. Good jobs, loans, flats." }
@@ -33,14 +73,41 @@ sections:
       - { cells: [Entry, "Snack bar, garbage collection, courier", "Fencing, keeping watch"] }
       - { cells: [Rising, "Foreman, truck driver, own shop", "Burglary, own crew"] }
       - { cells: [Top, "Company, developer, city legend", Grey eminence] }
-  - type: split
-    image: { src: /bilder/boulevard.png, alt: Boulevard at night }
-    label: Building
-    title: The city is yours
-    text: Buy land, tear down, rebuild. Build mode creates streets, avenues and whole districts – alone or together on a server.
+  - type: tiles
+    label: More depth
+    title: Everything inside Nivo
+    items:
+      - tag: Economy
+        title: Inventory & mini-games
+        accent: cyan
+        image: { src: /bilder/theke.png, alt: "Counter mini-game in Nivo City" }
+        text: "Manage items, real estate and vehicles in the inventory card (I) and earn tips at the counter."
+      - tag: World Editor
+        title: The city is yours
+        accent: yellow
+        image: { src: /bilder/baumodus.png, alt: "Build mode over the city" }
+        text: "Buy land, lay out streets, sculpt terrain with road protection and place new buildings."
+      - tag: Companion
+        title: Your phone, for real
+        accent: violet
+        image: { src: /bilder/fassade.png, alt: "Neon facades at night" }
+        text: "With NivOS you handle orders, contacts and navigation right from your smartphone."
+        link: "@app"
+      - tag: Multiplayer
+        title: Hassle-free servers
+        accent: pink
+        image: { src: /bilder/skyline.png, alt: "Nivo City skyline" }
+        text: "Play solo or with friends on your own dedicated server – join via invite code with no port forwarding."
+        link: "@download"
   - type: cards
+    label: Fair play
     title: Our promises
     items:
       - { title: No real money, accent: green, text: Everything in the game is earned in the game. }
       - { title: No loot boxes, accent: green, text: "Chance only in small things – in the trash can, not in a shop." }
       - { title: Breaks allowed, accent: green, text: No expiring daily streaks. The city waits for you. }
+  - type: cta
+    title: Ready for your first night?
+    text: Download Nivo City for free on Windows, macOS or Linux.
+    image: /bilder/dom.png
+    button: { label: Download for free, link: "@download", primary: true }

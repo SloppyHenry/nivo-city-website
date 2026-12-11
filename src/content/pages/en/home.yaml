@@ -6,24 +6,90 @@ sections:
     image: /bilder/strasse.png
     buttons:
       - { label: Download for free, link: "@download", primary: true }
-      - { label: Learn more, link: "@game" }
-  - type: cards
+      - { label: Explore the game, link: "@game" }
+  - type: spotlight
+  - type: tiles
+    label: Discover Nivo
+    title: A living neon city with no locked doors
+    intro: Not a backdrop, not a theme park. Homes, jobs, traffic, build mode and your real smartphone all work together as one city.
     items:
-      - { title: Earn, accent: cyan, text: "Fries over the counter, garbage runs, busking – or shady deals down at the harbour." }
-      - { title: Spend, accent: pink, text: "From the shelter to the penthouse: flat, clothes, moped, real estate." }
-      - { title: Shape, accent: yellow, text: "Reputation, record, property. Buy land, tear it down, build your own tower." }
-  - type: split
-    image: { src: /bilder/kreuzung.png, alt: "Crossing with traffic lights and neon – scene from the game" }
-    label: Reputation & Record
-    title: The city is watching
-    text: People talk. The police investigate. Your boss reads your record. Honest, crooked or both – a double life pays. Until it doesn't.
-    button: { label: About the game, link: "@game" }
-  - type: split
-    image: { src: /bilder/laden.png, alt: "Row of shops with a neon sign – scene from the game" }
-    imageRight: true
-    label: Every building
-    title: Open the door, walk in
-    text: Flats, shops, stairwells. Every building in Nivo can be entered. Inside, people live their lives – and you live yours.
+      - tag: Open World
+        title: Every building is open
+        accent: cyan
+        image: { src: /bilder/dom.png, alt: "Cologne Cathedral and skyscrapers in the neon night" }
+        text: "Flats, shops, stairwells and the cathedral by the main station – open the door and step inside."
+        link: "@game"
+      - tag: Mobility
+        title: Electric car, charging & navi
+        accent: pink
+        image: { src: /bilder/auto.png, alt: "Electric car with neon underglow on a night street" }
+        text: "Drive yourself through the city, recharge at stations and follow live turn-by-turn routes."
+        link: "@game"
+      - tag: World Editor
+        title: Build your own district
+        accent: yellow
+        image: { src: /bilder/baumodus.png, alt: "Build mode with city map and tool dock" }
+        text: "Lay out roads, avenues, terrain and buildings from the house browser – solo or on your server."
+        link: "@download"
+      - tag: Companion App
+        title: NivOS on your real phone
+        accent: violet
+        image: { src: /bilder/laeden.png, alt: "Neon shopfront row at night" }
+        text: "Track money, reputation, the order market, contacts and your live 3D route on the go."
+        link: "@app"
+  - type: showcase
+    label: Choose your path
+    title: How do you play Nivo?
+    intro: From your first tips at the fries stand to owning a tower or walking the line in the underworld – switch paths whenever you want.
+    items:
+      - tab: Honest climb
+        tag: Jobs & Mini-Games
+        title: Work shifts, earn tips, move up
+        accent: cyan
+        image: { src: /bilder/theke.png, alt: "Counter mini-game at the fries stand" }
+        text: "Start with shifts at the snack bar, take small jobs from contacts or fulfil orders on the market – every served order pays out right away."
+        bullets:
+          - "Counter mini-game at the fries stand with tips and inventory items"
+          - "Contacts hand out small jobs right across town"
+          - "Order market with escrow – also usable on the go via NivOS"
+          - "Higher standing unlocks better apartments and opportunities"
+        button: { label: More on jobs & standing, link: "@game" }
+      - tab: Underworld & risk
+        tag: Reputation, Heat & Record
+        title: A double life pays – until it doesn't
+        accent: pink
+        image: { src: /bilder/kreuzung.png, alt: "Crossing with traffic lights and neon at night" }
+        text: "Everyone in Nivo is watching: citizens talk, police investigate and employers read your record. Risk pays fast, but leaves traces."
+        bullets:
+          - "Two tracks: Standing (0–100) and Street cred (0–100)"
+          - "Heat levels with neon sirens – lying low cools things down"
+          - "Criminal record (A–E) tracks convictions and credit rating"
+          - "Stay clean, hustle in the shadows or play both sides"
+        button: { label: Explore game systems, link: "@game" }
+      - tab: Drive & navigate
+        tag: Mobility & Map
+        title: Cruise the night with EV charging and live navi
+        accent: yellow
+        image: { src: /bilder/auto.png, alt: "Player car with glowing wheels on a night street" }
+        text: "Take the wheel, keep an eye on your battery and let the fastest-route navigation guide you through traffic."
+        bullets:
+          - "Fastest A* routing with turn-by-turn steps and arrival time"
+          - "HUD minimap and full city map (M) with destination picker"
+          - "Routes stay synced live between the game and NivOS"
+          - "Dense AI traffic with steering wheels and smooth cornering"
+        button: { label: Download for free, link: "@download", primary: true }
+      - tab: Build & host
+        tag: Build Mode & Servers
+        title: Buy the street and shape the skyline
+        accent: green
+        image: { src: /bilder/baumodus.png, alt: "Aerial view in build mode over Nivo" }
+        text: "Lay out roads, sculpt terrain with road protection and place hundreds of buildings from the house browser."
+        bullets:
+          - "Roads, districts, greenery, terrain brush & house browser"
+          - "Custom maps automatically build navigation and minimaps"
+          - "Host a dedicated server via Docker or installer – join with an invite code"
+          - "One account across every server, completely free"
+        button: { label: Server & Download, link: "@download" }
   - type: cards
     items:
       - { title: Buildings, stat: "500+", accent: cyan, text: "All of them enterable." }
@@ -31,29 +97,42 @@ sections:
       - { title: Price, stat: "€0", accent: yellow, text: "No real money. No loot boxes." }
       - { title: Platforms, stat: "3", accent: violet, text: "Windows, macOS, Linux." }
   - type: split
-    image: { src: /bilder/boulevard.png, alt: Boulevard at night }
-    label: Build
-    title: Buy the street
-    text: Buy a lot, tear it down, build anew. In build mode you lay out streets, avenues, whole districts. Alone or with friends on your server.
-    button: { label: Set up a server, link: "@download" }
-  - type: split
-    image: { src: /bilder/fassade.png, alt: "Neon facades in a side street" }
+    image: { src: /bilder/laden.png, alt: "Row of shops with a neon sign – scene from the game" }
     imageRight: true
-    label: NivOS
-    title: Your phone, for real
-    text: With the NivOS app you keep an eye on money, reputation and contacts on the go. Enter the server code, done.
-    button: { label: Get the app, link: "@app" }
+    label: Living city
+    title: Residents with real daily routines
+    text: |
+      Nivo never sleeps – and neither do its people. Residents move into homes, go shopping, wait at bus stops or walk their dogs down neon side streets.
+
+      Even revolving doors swing with you as you step inside.
+    button: { label: About the game, link: "@game" }
+  - type: steps
+    label: Quick start
+    title: Into your first night in 3 steps
+    items:
+      - title: Download for free
+        accent: cyan
+        text: "Grab the installer or archive for Windows, macOS or Linux – no launcher bloat, no store."
+      - title: Create your character
+        accent: pink
+        text: "Build your monitor-head avatar and outfit in the editor. Single player works right away without an account."
+      - title: Play solo or online
+        accent: yellow
+        text: "Join friends with a server invite code and optionally pair your real phone with NivOS."
   - type: gallery
     label: From the game
     title: Nivo by night
     images:
+      - { src: /bilder/dom.png, alt: Cologne Cathedral by the main station at night, caption: Cathedral Square }
       - { src: /bilder/skyline.png, alt: Towers on Broadway, caption: Broadway }
-      - { src: /bilder/fassade.png, alt: Neon facades in a side street, caption: Side street }
+      - { src: /bilder/auto.png, alt: Electric car with neon glow in the city, caption: Night drive }
+      - { src: /bilder/baumodus.png, alt: Build mode with city map and tool dock, caption: Build mode }
+      - { src: /bilder/laeden.png, alt: Neon shopfronts at night, caption: Side street & shops }
       - { src: /bilder/boulevard.png, alt: Boulevard with trees and street lamps, caption: Boulevard }
       - { src: /bilder/kreuzung.png, alt: Crossing with traffic lights, caption: Crossing }
-      - { src: /bilder/laden.png, alt: Row of shops with a neon sign, caption: Shops }
+      - { src: /bilder/theke.png, alt: Counter mini-game at the fries stand, caption: Shift at the fries stand }
   - type: news
-    count: 2
+    count: 3
   - type: faq
     label: Quick answers
     title: FAQ

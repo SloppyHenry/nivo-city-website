@@ -20,15 +20,23 @@ const posts = (await getCollection("news", (p) => p.id.startsWith(`${lang}/`) &&
 <section class="abschnitt">
   <span class="etikett">{t("news.label")}</span>
   <h2>{t("news.title")}</h2>
-  <div class="raster">
+  <div class="raster news-raster">
     {shown.map((r) => r && <ReleaseCard release={r} lang={lang} />)}
     {posts.map((p) => (
-      <div class="karte">
-        <span class="etikett">{formatDate(p.data.date, lang)}</span>
-        <h3>{p.data.title}</h3>
-        <p>{p.data.teaser}</p>
-        {p.data.link && <a href={resolveLink(lang, p.data.link)}>→</a>}
-      </div>
+      <article class="karte news-karte">
+        {p.data.image && (
+          <div class="news-bild">
+            <img class="bild" src={p.data.image} alt="" loading="lazy" />
+            {p.data.tag && <span class="bild-tag">{p.data.tag}</span>}
+          </div>
+        )}
+        <div class="news-inhalt">
+          <span class="etikett">{formatDate(p.data.date, lang)}</span>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.teaser}</p>
+          {p.data.link && <a class="news-link" href={resolveLink(lang, p.data.link)}>{t("news.readMore")}</a>}
+        </div>
+      </article>
     ))}
   </div>
 </section>

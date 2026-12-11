@@ -1,0 +1,31 @@
+---
+// Full-bleed live release spotlight band right below the hero.
+// Automatically pulls the latest stable release from GitHub.
+import type { Lang } from "../i18n/ui";
+import { formatDate, pathTo, useTranslations } from "../i18n/utils";
+import { anchor, getReleases, latestStable, teaserHtml } from "../lib/releases";
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const release = latestStable(await getReleases());
+const teaser = release ? teaserHtml(release, lang) : "";
+---
+{release && (
+  <section class="aktuell-band">
+    <div class="aktuell-innen">
+      <div class="aktuell-meta">
+        <span class="live-pille"><span class="live-punkt" aria-hidden="true"></span>{t("spotlight.live")} · v{release.version}</span>
+        <span class="mono leise">{formatDate(release.date, lang)}</span>
+      </div>
+      <div class="aktuell-text">
+        <h2>{t("release.isOut", { v: release.version })}</h2>
+        {teaser && <p set:html={teaser} />}
+      </div>
+      <div class="aktuell-aktionen">
+        <a class="knopf haupt" href={pathTo(lang, "download")}>{t("release.get")}</a>
+        <a class="knopf" href={`${pathTo(lang, "patchnotes")}#${anchor(release)}`}>{t("release.notes")}</a>
+      </div>
+    </div>
+  </section>
+)}

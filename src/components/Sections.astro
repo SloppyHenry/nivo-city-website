@@ -3,14 +3,20 @@
 import type { CollectionEntry } from "astro:content";
 import { marked } from "marked";
 import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
 import { isExternal, resolveLink } from "../lib/links";
+import { getReleases, latestStable } from "../lib/releases";
 import AppDownload from "./AppDownload.astro";
 import Downloads from "./Downloads.astro";
 import News from "./News.astro";
 import ReleaseNotes from "./ReleaseNotes.astro";
+import Showcase from "./Showcase.astro";
+import Spotlight from "./Spotlight.astro";
 
 interface Props { lang: Lang; sections: CollectionEntry<"pages">["data"]["sections"] }
 const { lang, sections } = Astro.props;
+const t = useTranslations(lang);
+const current = latestStable(await getReleases());
 const href = (link: string) => resolveLink(lang, link);
 const rel = (link: string) => (isExternal(link) ? "noopener" : undefined);
 const md = (text: string) => marked.parse(text, { async: false });
@@ -21,14 +27,66 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
     case "hero":
       return (
         <section class="buehne" style={`--buehne-bild: url("${s.image}")`}>
+          <div class="buehne-gitter" aria-hidden="true"></div>
           <div class="innen">
             <h1 class="versteckt-titel">Nivo City</h1>
             <img class="logo-gross flackern" src="/logo/nivo_logo.svg" alt="" />
-            {s.label && <span class="etikett">{s.label}</span>}
+            <div class="buehne-badges">
+              {s.label && <span class="etikett">{s.label}</span>}
+              {current && <a class="version-pille" href={href("@patchnotes")}>v{current.version}</a>}
+            </div>
             <p class="unterzeile">{s.text}</p>
             <div class="knopfreihe">
               {s.buttons.map((b) => <a class={b.primary ? "knopf haupt gross" : "knopf gross"} href={href(b.link)} rel={rel(b.link)}>{b.label}</a>)}
             </div>
+            <p class="buehne-plattformen mono">{t("hero.platforms")}</p>
+          </div>
+          <div class="buehne-scroll" aria-hidden="true">↓</div>
+        </section>
+      );
+    case "spotlight":
+      return <Spotlight lang={lang} />;
+    case "showcase":
+      return <Showcase lang={lang} label={s.label} title={s.title} intro={s.intro} items={s.items} />;
+    case "tiles":
+      return (
+        <section class="abschnitt">
+          {s.label && <span class="etikett">{s.label}</span>}
+          <h2>{s.title}</h2>
+          {s.intro && <p class="leise kachel-intro">{s.intro}</p>}
+          <div class="kachel-raster">
+            {s.items.map((item) => {
+              const cls = `kachel ${item.accent ? `akzent-${colour[item.accent]}` : ""}`;
+              const inner = (
+                <>
+                  <div class="kachel-bild">
+                    <img class="bild" src={item.image.src} alt={item.image.alt} loading="lazy" />
+                    {item.tag && <span class="bild-tag">{item.tag}</span>}
+                  </div>
+                  <div class="kachel-text">
+                    <h3 class={item.accent ? colour[item.accent] : undefined}>{item.title}</h3>
+                    <p>{item.text}</p>
+                  </div>
+                </>
+              );
+              return item.link ? <a class={cls} href={href(item.link)} rel={rel(item.link)}>{inner}</a> : <article class={cls}>{inner}</article>;
+            })}
+          </div>
+        </section>
+      );
+    case "steps":
+      return (
+        <section class="abschnitt schritte-band">
+          {s.label && <span class="etikett">{s.label}</span>}
+          <h2>{s.title}</h2>
+          <div class="schritte-raster">
+            {s.items.map((step, i) => (
+              <div class={`schritt ${step.accent ? `akzent-${colour[step.accent]}` : ""}`}>
+                <span class={`schritt-nr ${step.accent ? colour[step.accent] : "cyan"}`}>0{i + 1}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </div>
+            ))}
           </div>
         </section>
       );
