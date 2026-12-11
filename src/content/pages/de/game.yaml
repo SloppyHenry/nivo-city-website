@@ -11,7 +11,6 @@ sections:
 
       Das nächste Ziel steht immer am Handy: „Noch 340 CR bis Moped“.
   - type: cards
-    label: Neu in Version 0.4
     title: Nivo lebt
     items:
       - { title: Jedes Haus begehbar, accent: cyan, text: "Tür auf, rein. Wohnungen, Läden, Treppenhäuser – überall in der Stadt." }

@@ -11,7 +11,6 @@ sections:
 
       Your next goal is always on your phone: "340 CR left until the moped".
   - type: cards
-    label: New in version 0.4
     title: The city is alive
     items:
       - { title: Every house open, accent: cyan, text: "Open the door, walk in. Flats, shops, stairwells – all over town." }
