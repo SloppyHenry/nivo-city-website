@@ -438,3 +438,60 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .news-inhalt p { flex: 1; color: color-mix(in srgb, var(--ui-text) 82%, var(--ui-text-dim)); font-size: 15px; }
 .news-link { font-family: var(--text-mono); font-size: 13px; text-decoration: none; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
 .news-link:hover { text-decoration: underline; }
+
+/* ---- Glass look, same as the in-game HUD: rounded glass panels with a thin violet edge and soft glow,
+   Plex Sans for words, Plex Mono only for numbers and keys. Overrides the square frames above. ---- */
+:root {
+  --glas: color-mix(in srgb, color-mix(in srgb, var(--fog) 22%, var(--night-sky)) 86%, transparent);
+  --glas-rand: 1px solid color-mix(in srgb, var(--neon-violet) 55%, transparent);
+  --glas-glow: 0 0 14px color-mix(in srgb, var(--neon-violet) 22%, transparent), inset 0 1px 0 color-mix(in srgb, var(--ui-text) 6%, transparent);
+  --rund: 12px;
+  --rund-klein: 8px;
+}
+.karte, .karte-rand, .kachel, .schritt, .news-karte, .konto-einstellungen details, .schaufenster-bild {
+  background: var(--glas); border: var(--glas-rand); border-radius: var(--rund);
+  box-shadow: var(--glas-glow); backdrop-filter: blur(8px);
+}
+.karte.hell { border-color: var(--neon-violet); }
+.kachel, .news-karte, .schaufenster-bild { overflow: hidden; }
+.kachel[class*="akzent-"], .schritt[class*="akzent-"] { border-top: var(--glas-rand); border-left: var(--glas-rand); }
+.kachel::before, .schritt::before, .karte::before { content: none; }
+.schritt { border-left: var(--glas-rand); }
+.schritt-nr { color: var(--neon-violet); }
+.schritt.akzent-pink .schritt-nr { color: var(--neon-pink); } .schritt.akzent-gelb .schritt-nr { color: var(--neon-yellow); } .schritt.akzent-gruen .schritt-nr { color: var(--neon-green); }
+.raster .karte:hover, .kachel:hover, .kachel.akzent-pink:hover { border-color: var(--neon-violet); box-shadow: 0 8px 26px color-mix(in srgb, var(--neon-violet) 30%, transparent); }
+.zahlenband .karte { background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+
+/* Header: a glass bar with a thin violet line instead of the pink neon edge */
+.kopf { border-bottom: var(--glas-rand); box-shadow: 0 4px 18px color-mix(in srgb, var(--neon-violet) 18%, transparent); background: var(--glas); backdrop-filter: blur(10px); }
+.kopf nav a { border-radius: var(--rund-klein); border-bottom: 0; }
+.kopf nav a:hover { background: color-mix(in srgb, var(--neon-violet) 16%, transparent); }
+.kopf nav a.aktiv { background: color-mix(in srgb, var(--neon-violet) 26%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neon-violet) 60%, transparent); }
+.kopf .sprache { border-radius: var(--rund-klein); border: var(--glas-rand); }
+
+/* Buttons: rounded glass; the main one keeps pink as the single accent */
+.knopf { border-radius: var(--rund-klein); border-width: 1px; background: var(--glas); }
+.knopf.gross { border-radius: var(--rund); }
+.schaufenster-tab, .version-pille, .live-pille, .bild-tag, .buehne .etikett, .abz { border-radius: 999px; }
+.schaufenster-tab { background: var(--glas); border: var(--glas-rand); }
+.schaufenster-tab .tab-nr { font-family: var(--text-mono); }
+
+/* Labels: calm sans like the HUD card titles, no shouting capitals */
+.etikett { font-family: var(--text-sans); font-weight: 500; text-transform: none; letter-spacing: .5px; font-size: 14px; }
+.buehne .etikett { box-shadow: none; border-color: color-mix(in srgb, var(--neon-cyan) 60%, transparent); background: var(--glas); }
+th, .live-pille, .bild-tag, .news-link { text-transform: none; letter-spacing: .3px; }
+h1::after { border-radius: 2px; background: var(--neon-violet); box-shadow: 0 0 8px color-mix(in srgb, var(--neon-violet) 60%, transparent); }
+
+/* Images, bands, forms */
+.bild, .vollbild img, .galerie figure a { border-radius: var(--rund-klein); }
+.rahmen::before { border-radius: var(--rund); border-width: 1px; }
+.konto input { border-radius: var(--rund-klein); border: var(--glas-rand); }
+.konto-avatar { border-radius: var(--rund); border-width: 1px; }
+.konto .konto-kopf { border-top: 0; }
+.band, .konto-meldung, .konto-meldung.fehler, .konto-gesperrt, .recht-text > p:first-child { border-radius: var(--rund-klein); }
+.band { border-width: 1px; }
+.recht-text code { border-radius: 4px; }
+.aktuell-band, .schaufenster-band, .zahlenband { border-color: color-mix(in srgb, var(--neon-violet) 35%, transparent); }
+.schluss { border-top: var(--glas-rand); box-shadow: 0 -4px 18px color-mix(in srgb, var(--neon-violet) 22%, transparent); }
+.fuss { border-top: var(--glas-rand); }
+main[style*="center"] h1::after { margin-inline: auto; }
