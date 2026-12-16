@@ -13,7 +13,7 @@ sections:
       - { cells: [Speicher, 3 GB frei, SSD] }
     note: Werte vorläufig.
   - type: split
-    image: { src: /bilder/skyline.png, alt: Hochhäuser am Broadway }
+    image: { src: /bilder/skyline.png, alt: Straße mit Leuchtschildern und Skyline }
     imageRight: true
     label: Mehrspieler
     title: Eigener Server

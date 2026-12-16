@@ -41,7 +41,7 @@ sections:
         tag: Mobilität
         title: E-Auto, Ladesäulen und Live-Navigation
         accent: pink
-        image: { src: /bilder/auto.png, alt: "E-Auto in den Straßen von Nivo" }
+        image: { src: /bilder/auto.png, alt: "Auto in den Straßen von Nivo" }
         text: "Steig ein und fahr los: Mit Minimap im HUD, großer Karte (M), schnellster Route und synchronisierter 3D-Karte in NivOS."
         bullets:
           - "Abbiegehinweise, Ankunftszeit und optionale Routenlinie auf der Straße"

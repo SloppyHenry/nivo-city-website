@@ -41,7 +41,7 @@ sections:
         tag: Mobility
         title: Electric car, charging stations and live navi
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Electric car in the streets of Nivo" }
+        image: { src: /bilder/auto.png, alt: "Car in the streets of Nivo" }
         text: "Get behind the wheel with a HUD minimap, big city map (M), fastest-route navigation and a synced 3D map in NivOS."
         bullets:
           - "Turn-by-turn steps, arrival time and toggleable road route line"

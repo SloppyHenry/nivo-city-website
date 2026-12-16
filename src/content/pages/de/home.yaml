@@ -22,7 +22,7 @@ sections:
       - tag: Mobilität
         title: E-Auto, Laden & Navi
         accent: pink
-        image: { src: /bilder/auto.png, alt: "E-Auto mit Neon-Unterbodenbeleuchtung in der Stadt" }
+        image: { src: /bilder/auto.png, alt: "Auto bei Nacht auf dem Weg zum Hafen" }
         text: "Fahr selbst durch die Nacht, lade an Säulen und lass dich per Minimap & 3D-Navi führen."
         link: "@game"
       - tag: Welt-Editor
@@ -70,7 +70,7 @@ sections:
         tag: Mobilität & Karte
         title: Durch die Nacht mit E-Auto und Live-Navi
         accent: yellow
-        image: { src: /bilder/auto.png, alt: "Spielerauto mit beleuchteten Rädern auf einer Nachtstraße" }
+        image: { src: /bilder/auto.png, alt: "Auto auf einer Nachtstraße unter Laternen" }
         text: "Setz dich ans Steuer, achte auf deinen Akkustand und lass dir die schnellste Route durch den Verkehr berechnen."
         bullets:
           - "Schnellste Route per A* mit Abbiegehinweisen und Ankunftszeit"
@@ -124,11 +124,13 @@ sections:
     title: Nivo bei Nacht
     images:
       - { src: /bilder/dom.png, alt: Kölner Dom am Hauptbahnhof bei Nacht, caption: Domplatz bei Nacht }
-      - { src: /bilder/skyline.png, alt: Hochhäuser am Broadway, caption: Broadway }
-      - { src: /bilder/auto.png, alt: E-Auto mit Neonbeleuchtung in der Stadt, caption: Nachtfahrt im E-Auto }
+      - { src: /bilder/skyline.png, alt: Straße mit Leuchtschildern und Skyline, caption: Broadway }
+      - { src: /bilder/auto.png, alt: Auto bei Nacht auf dem Weg zum Hafen, caption: Nachtfahrt }
       - { src: /bilder/baumodus.png, alt: Bau-Modus mit Stadtkarte und Werkzeugleiste, caption: Bau-Modus }
       - { src: /bilder/laeden.png, alt: Neon-Ladenzeile bei Nacht, caption: Seitenstraße & Läden }
-      - { src: /bilder/boulevard.png, alt: Boulevard mit Bäumen und Laternen, caption: Boulevard }
+      - { src: /bilder/boulevard.png, alt: Wohnhochhäuser mit Neonbalkonen, caption: Boulevard }
+      - { src: /bilder/regen.png, alt: Regen bei Nacht am Hafen, caption: Regen }
+      - { src: /bilder/hafen.png, alt: Hafen und Viertel von oben, caption: Hafen }
       - { src: /bilder/kreuzung.png, alt: Kreuzung mit Ampel, caption: Kreuzung }
       - { src: /bilder/theke.png, alt: Theken-Minispiel an der Pommesbude, caption: Schicht an der Pommesbude }
   - type: news

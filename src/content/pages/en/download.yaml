@@ -13,7 +13,7 @@ sections:
       - { cells: [Storage, 3 GB free, SSD] }
     note: Preliminary values.
   - type: split
-    image: { src: /bilder/skyline.png, alt: Towers on Broadway }
+    image: { src: /bilder/skyline.png, alt: Street with neon signs and skyline }
     imageRight: true
     label: Multiplayer
     title: Your own server

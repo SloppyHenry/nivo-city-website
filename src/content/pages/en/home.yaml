@@ -22,7 +22,7 @@ sections:
       - tag: Mobility
         title: Electric car, charging & navi
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Electric car with neon underglow on a night street" }
+        image: { src: /bilder/auto.png, alt: "Car at night on the way to the harbor" }
         text: "Drive yourself through the city, recharge at stations and follow live turn-by-turn routes."
         link: "@game"
       - tag: World Editor
@@ -70,7 +70,7 @@ sections:
         tag: Mobility & Map
         title: Cruise the night with EV charging and live navi
         accent: yellow
-        image: { src: /bilder/auto.png, alt: "Player car with glowing wheels on a night street" }
+        image: { src: /bilder/auto.png, alt: "Car on a night street under street lamps" }
         text: "Take the wheel, keep an eye on your battery and let the fastest-route navigation guide you through traffic."
         bullets:
           - "Fastest A* routing with turn-by-turn steps and arrival time"
@@ -124,11 +124,13 @@ sections:
     title: Nivo by night
     images:
       - { src: /bilder/dom.png, alt: Cologne Cathedral by the main station at night, caption: Cathedral Square }
-      - { src: /bilder/skyline.png, alt: Towers on Broadway, caption: Broadway }
-      - { src: /bilder/auto.png, alt: Electric car with neon glow in the city, caption: Night drive }
+      - { src: /bilder/skyline.png, alt: Street with neon signs and skyline, caption: Broadway }
+      - { src: /bilder/auto.png, alt: Car at night on the way to the harbor, caption: Night drive }
       - { src: /bilder/baumodus.png, alt: Build mode with city map and tool dock, caption: Build mode }
       - { src: /bilder/laeden.png, alt: Neon shopfronts at night, caption: Side street & shops }
-      - { src: /bilder/boulevard.png, alt: Boulevard with trees and street lamps, caption: Boulevard }
+      - { src: /bilder/boulevard.png, alt: Apartment towers with neon balconies, caption: Boulevard }
+      - { src: /bilder/regen.png, alt: Rain at night by the harbor, caption: Rain }
+      - { src: /bilder/hafen.png, alt: Harbor and district from above, caption: Harbor }
       - { src: /bilder/kreuzung.png, alt: Crossing with traffic lights, caption: Crossing }
       - { src: /bilder/theke.png, alt: Counter mini-game at the fries stand, caption: Shift at the fries stand }
   - type: news
