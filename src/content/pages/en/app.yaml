@@ -1,20 +1,55 @@
 title: NivOS – the Nivo City phone app
 heading: NivOS
-description: Your character's phone – on your real one. Log in, enter the server code, and Nivo fits in your pocket.
+description: Your character's phone – on your real smartphone. With 3D navigation, radio & music library, property market, taxi, orders and messages.
 sections:
   - type: app
-  - type: cards
-    title: What's inside
+  - type: split
+    image: { src: /bilder/nivos.png, alt: "NivOS on a smartphone: home screen, 3D navigation and music app" }
+    imageRight: true
+    label: Companion App
+    title: Nivo fits right in your pocket
+    text: |
+      NivOS isn't a dry companion menu – it's your character's entire smartphone, complete with lock screen, movable apps, widgets and its own app store.
+
+      Whenever you pick up the app, your character pulls out their phone in-game too.
+  - type: showcase
+    label: Apps inside NivOS
+    title: Everything your phone can do
+    intro: From the synced 3D city map to radio streaming and the property market – every system right at your fingertips.
     items:
-      - { title: Live, accent: cyan, text: "Money, reputation, shift, contacts. Always up to date while you play." }
-      - { title: Just like in the game, accent: pink, text: "Lock screen, apps, widgets – your character's phone. Put everything where you want." }
-      - { title: Messages & market, accent: yellow, text: "Text, call, shop, take on jobs." }
-      - { title: No password stored, accent: green, text: "The app only keeps a login you can end any time." }
+      - tab: Home & 3D Navi
+        tag: Live synced
+        title: Widgets, status and live 3D navigation
+        accent: cyan
+        image: { src: /bilder/nivos.png, alt: "NivOS home screen, 3D navigation route and music app" }
+        text: "See in-game time, balances and active shifts right on the home screen. The Navi app renders the city in 3D and syncs routes live with the game."
+        bullets:
+          - "Live sync with your game – works in single player and on servers"
+          - "3D city map with routing, parked car finder and nearest charging station"
+          - "Customisable app layout, appearance and live notifications"
+      - tab: Market, EV & more
+        tag: Daily life in Nivo
+        title: Orders, real estate, taxis and your electric car
+        accent: pink
+        image: { src: /bilder/nivos_apps.png, alt: "NivOS lock screen, order market and EV battery app" }
+        text: "Post or accept escrow orders, browse available flats and buildings with street photos, order a taxi or check your EV battery."
+        bullets:
+          - "Order market with escrow, messaging chat and contacts"
+          - "Property market with photos of every building – buy, live in or rent out"
+          - "Music & radio: play stations and the library on your PC or right on your phone"
+          - "Inventory, apartment and taxi apps always within reach"
+  - type: cards
+    title: At a glance
+    items:
+      - { title: Live, accent: cyan, text: "Money, reputation, shift, property and location. Always up to date while you play." }
+      - { title: Radio & library, accent: pink, text: "Switch stations for the game or listen to Nivo radio streams right on your phone." }
+      - { title: Property & market, accent: yellow, text: "Browse apartments, take on orders, call a taxi, message contacts." }
+      - { title: No password stored, accent: green, text: "The app uses a revocable device login instead of storing your password." }
   - type: text
     title: How it works
     body: |
       1. In the game, open **Settings → Phone app** and scan the QR code.
-      2. Install the app and log in with your Nivo City account.
-      3. Enter your server's invite code. Done.
+      2. Install the app and pair via QR code or your Nivo account.
+      3. Done – the app connects right to your local game or server.
 
       The Android app comes straight from us, not from the Play Store, so Android asks once if that's okay.

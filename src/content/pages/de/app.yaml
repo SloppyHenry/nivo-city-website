@@ -1,20 +1,55 @@
 title: NivOS – die Handy-App zu Nivo City
 heading: NivOS
-description: Das Handy deiner Figur – auf deinem echten. Einloggen, Server-Code rein, und Nivo steckt in der Hosentasche.
+description: Das Handy deiner Figur – auf deinem echten Smartphone. Mit 3D-Navi, Radio & Mediathek, Immobilienmarkt, Taxi, Aufträgen und Nachrichten.
 sections:
   - type: app
-  - type: cards
-    title: Was drin ist
+  - type: split
+    image: { src: /bilder/nivos.png, alt: "NivOS auf dem Smartphone: Startbildschirm, 3D-Navi und Musik-App" }
+    imageRight: true
+    label: Begleiter-App
+    title: Nivo steckt in deiner Hosentasche
+    text: |
+      NivOS ist kein trockenes Menü, sondern das komplette Smartphone deiner Spielfigur – mit Sperrbildschirm, verschiebbaren Apps, Widgets und eigenem Store.
+
+      Sobald du die App in die Hand nimmst, zückt auch deine Figur im Spiel ihr Handy.
+  - type: showcase
+    label: Apps in NivOS
+    title: Was dein Handy alles kann
+    intro: Von der synchronisierten 3D-Stadtkarte bis zum eigenen Radio-Stream und Immobilienmarkt – alle Systeme direkt griffbereit.
     items:
-      - { title: Live dabei, accent: cyan, text: "Geld, Ruf, Schicht, Kontakte. Alles aktuell, während du spielst." }
-      - { title: Wie im Spiel, accent: pink, text: "Sperrbildschirm, Apps, Widgets – genau wie das Handy deiner Figur. Schieb alles hin, wo du willst." }
-      - { title: Nachrichten & Markt, accent: yellow, text: "Schreiben, telefonieren, einkaufen, Aufträge annehmen." }
-      - { title: Kein Passwort gespeichert, accent: green, text: "Die App merkt sich nur eine Anmeldung, die du jederzeit beenden kannst." }
+      - tab: Start & 3D-Navi
+        tag: Live verbunden
+        title: Widgets, Status und echte 3D-Navigation
+        accent: cyan
+        image: { src: /bilder/nivos.png, alt: "NivOS Startbildschirm, 3D-Navi mit Route und Musik-App" }
+        text: "Auf dem Startbildschirm siehst du Spielzeit, Kontostand und aktive Schichten. Die Navi-App rendert deine Stadt in 3D und synchronisiert Routen live mit dem Spiel."
+        bullets:
+          - "Live-Synchronisation mit deinem Spiel – online wie im Einzelspieler"
+          - "3D-Stadtkarte mit Wegführung, geparktem Auto und nächster Ladesäule"
+          - "Eigene App-Anordnung, Darstellung und Benachrichtigungen"
+      - tab: Markt, E-Auto & mehr
+        tag: Alltag in Nivo
+        title: Aufträge, Immobilien, Taxi und E-Auto
+        accent: pink
+        image: { src: /bilder/nivos_apps.png, alt: "NivOS Sperrbildschirm, Auftragsmarkt und E-Auto-App" }
+        text: "Stell Aufträge mit Treuhand ein, stöbere mit Straßenfotos durch freie Wohnungen und Häuser, ruf dir ein Taxi oder checke den Akkustand deines E-Autos."
+        bullets:
+          - "Auftragsmarkt mit Treuhand, Nachrichten-Chat und Kontakten"
+          - "Immobilienmarkt mit Fotos jedes Gebäudes – kaufen, selbst nutzen, vermieten"
+          - "Musik & Radio: Sender und Mediathek am PC oder direkt auf dem Handy hören"
+          - "Inventar-, Wohnungs- und Taxi-App immer dabei"
+  - type: cards
+    title: Auf einen Blick
+    items:
+      - { title: Live dabei, accent: cyan, text: "Geld, Ruf, Schicht, Besitz und Standort. Alles aktuell, während du spielst." }
+      - { title: Radio & Mediathek, accent: pink, text: "Wechsle Sender fürs Spiel oder hör die Nivo-Radiostreams direkt am Handy." }
+      - { title: Immobilien & Markt, accent: yellow, text: "Wohnungen suchen, Aufträge annehmen, Taxi bestellen, Nachrichten schreiben." }
+      - { title: Kein Passwort gespeichert, accent: green, text: "Die App nutzt eine widerrufbare Geräte-Anmeldung statt deinem Passwort." }
   - type: text
     title: So geht's
     body: |
       1. Im Spiel **Einstellungen → Handy-App** öffnen und den QR-Code scannen.
-      2. App installieren, mit deinem Nivo-City-Konto einloggen.
-      3. Einladungscode deines Servers eingeben. Fertig.
+      2. App installieren und per QR-Code oder mit deinem Nivo-Konto koppeln.
+      3. Fertig – die App verbindet sich direkt mit deinem lokalen Spiel oder deinem Server.
 
       Die Android-App kommt direkt von uns, nicht aus dem Play Store. Android fragt deshalb einmal nach, ob das okay ist.

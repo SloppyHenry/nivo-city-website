@@ -14,7 +14,7 @@ interface Props {
 const { lang, route, title, description } = Astro.props;
 const t = useTranslations(lang);
 const site = Astro.site!;
-const nav: Route[] = ["home", "game", "download", "patchnotes"];
+const nav: Route[] = ["home", "game", "app", "download", "patchnotes"];
 const current = latestStable(await getReleases());
 const other = otherLang(lang);
 ---

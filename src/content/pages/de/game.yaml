@@ -1,60 +1,60 @@
 title: Das Spiel – Nivo City
 heading: Das Spiel
-description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Nivo. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz und Bauen. Allein oder mit anderen auf einem dedizierten Server.
+description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Nivo. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz, Wohnungen und Karten-Editor. Allein oder mit anderen auf einem dedizierten Server.
 sections:
   - type: split
-    image: { src: /bilder/laden.png, alt: "Ladenzeile mit Neonschild – Szene aus dem Spiel" }
+    image: { src: /bilder/laden.png, alt: "Hafenkran Nordkai 9, Altstadt-Häuser und Marktstände bei Nacht" }
     imageRight: true
     label: Lebenssimulation
     title: Ein Leben aufbauen
     text: |
-      Jede Handlung zahlt sofort zurück: Münzklang, „+12 CR“, Trinkgeld blinkt gelb. Nach der Schicht gibt's Sterne, nach der Woche eine Beförderung, irgendwann wächst dein eigenes Hochhaus Stockwerk für Stockwerk.
+      Jede Handlung zahlt sofort zurück: Münzklang, „+12 CR“, Trinkgeld blinkt gelb. Nach der Schicht gibt's Sterne, bald richtest du deine Wohnung ein, kaufst dein erstes Auto oder steigst am Immobilienmarkt ein.
 
-      Das nächste Ziel steht immer am Handy: „Noch 340 CR bis Moped“.
+      Dein nächstes Ziel hast du immer auf dem Handy im Blick – direkt über NivOS.
     button: { label: Kostenlos laden, link: "@download", primary: true }
   - type: showcase
     label: Erkunde die Stadt
     title: Nivo lebt
-    intro: Klick dich durch die Welt von Nivo – von begehbaren Wahrzeichen über E-Autos bis zu deinem eigenen Monitor-Avatar.
+    intro: Klick dich durch die Welt von Nivo – von begehbaren Wahrzeichen über E-Autos und Regen-Atmosphäre bis zu deinem eigenen Monitor-Avatar.
     items:
       - tab: Dom & Wahrzeichen
-        tag: Architektur
+        tag: Architektur & Wetter
         title: Köln, Bonn und endlose Neon-Schluchten
         accent: yellow
-        image: { src: /bilder/dom.png, alt: "Kölner Dom am Hauptbahnhof in Nivo" }
-        text: "Zwischen Wolkenkratzern und Neon-Hotels erhebt sich der Kölner Dom am Hauptbahnhof, dazu kommen Bonner Wahrzeichen, Altstadt, Hafen und neue Viertel."
+        image: { src: /bilder/dom_regen.png, alt: "Kölner Dom im Regen mit leuchtenden Buntglasfenstern und spiegelndem Asphalt" }
+        text: "Zwischen Wolkenkratzern und Neon-Hotels erhebt sich der Kölner Dom am Hauptbahnhof, dazu kommen Bonner Wahrzeichen, Altstadt, Hafen, Makro-Voxel-Bäume und wechselndes Nachtwetter."
         bullets:
           - "Detailreiche Voxel-Wahrzeichen mit leuchtenden Fassaden"
-          - "Atmosphärische Nachtbeleuchtung mit Nebel und Horizont-Glow"
-          - "Eigene Karten mit beliebigen Vierteln im Bau-Modus"
+          - "Dynamisches Wetter mit Regen, nassen Reflexionen, Schnee und Gewitter"
+          - "Makro-Voxel-Bäume, Hecken und Pflanzen mit dezenten Neon-Akzenten"
       - tab: Jedes Haus begehbar
-        tag: Innenräume
+        tag: Innenräume & Wohnen
         title: Tür auf, rein – überall in der Stadt
         accent: cyan
-        image: { src: /bilder/laeden.png, alt: "Ladenzeile bei Nacht" }
-        text: "Wohnungen, Läden, Treppenhäuser und Aufzüge: Über 500 Gebäude lassen sich nahtlos betreten, und Drehtüren schwingen beim Durchgehen mit."
+        image: { src: /bilder/laeden.png, alt: "Leuchtende Seitenstraße mit Läden und Bäumen bei Nacht" }
+        text: "Wohnungen, Läden, Treppenhäuser und Aufzüge: Über 500 Gebäude lassen sich nahtlos betreten. Deine eigene Starter-Wohnung hat sogar einen reflektierenden Badspiegel für den Look-Editor."
         bullets:
-          - "Unterschiedliche Wohnungstypen je nach Gebäudegruppe"
-          - "Bewohner haben eigene Wohnungen und einen Tagesablauf"
-          - "Aufzüge mit Tastenfeld in Hochhäusern"
+          - "Starte in einer eigenen Wohnung mit Home-Marker (H) auf dem Navi"
+          - "Wohnungen und ganze Häuser über den Immobilienmarkt kaufen oder vermieten"
+          - "Bewohner mit eigenen Wohnungen, Tagesablauf und schwingenden Drehtüren"
       - tab: Fahren & Navi
-        tag: Mobilität
-        title: E-Auto, Ladesäulen und Live-Navigation
+        tag: Mobilität & Radio
+        title: E-Auto, Autoradio, Laden und Live-Navigation
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Auto in den Straßen von Nivo" }
-        text: "Steig ein und fahr los: Mit Minimap im HUD, großer Karte (M), schnellster Route und synchronisierter 3D-Karte in NivOS."
+        image: { src: /bilder/auto.png, alt: "Auto bei Nacht in einer Neon-Häuserschlucht" }
+        text: "Steig ein, dreh per Mausrad durch die Radiosender und fahr los: Mit Minimap im Glas-HUD, großer Karte (M), schnellster Route und synchronisierter 3D-Karte in NivOS."
         bullets:
-          - "Abbiegehinweise, Ankunftszeit und optionale Routenlinie auf der Straße"
-          - "Ladestationen in der Stadt für dein E-Auto"
-          - "Flüssiger KI-Verkehr mit lenkenden Vorderrädern"
+          - "Autoradio mit eigenen Sendern, Logos und Mediathek – im Spiel und am Handy"
+          - "Abbiegehinweise, Ankunftszeit, Home-Route (H) und Ladesäulen in der Stadt"
+          - "Flüssiger KI-Verkehr und bestellbare Taxis über NivOS"
       - tab: Deine Figur
-        tag: Avatar-Editor
+        tag: Charakter-Editor
         title: Monitor-Kopf, Outfit und Stil
         accent: violet
-        image: { src: /bilder/figuren.png, alt: "Drei spielbare Monitor-Figuren aus Nivo City" }
-        text: "Stell dir im Editor deine eigene Figur zusammen – von Retro-Röhrenmonitor bis Handheld-Kopf, Frisuren, Jacken und Stilen."
+        image: { src: /bilder/figuren.png, alt: "Charakter-Editor im Glas-HUD mit 3D-Monitor-Figur" }
+        text: "Stell dir im Editor – oder jederzeit am Spiegel in deiner Wohnung – deine Figur zusammen: vom Retro-Röhrenmonitor bis zur Smartwatch, mit Frisuren, Jacken und Accessoires."
         bullets:
-          - "Dutzende Monitor-Köpfe, Gesichter, Haare und Outfits"
+          - "Neun Monitor-Köpfe, Gesichter, Haare, Outfits und Gehäusefarben"
           - "Deine Figur hält dein echtes NivOS-Handy, sobald du die App öffnest"
           - "Sichtbar für alle Mitspieler auf demselben Server"
   - type: cards
@@ -78,26 +78,26 @@ sections:
     title: Alles, was in Nivo steckt
     items:
       - tag: Wirtschaft
-        title: Inventar & Minispiele
+        title: Aufträge, Inventar & Schichten
         accent: cyan
-        image: { src: /bilder/theke.png, alt: "Theken-Minispiel im Spiel" }
-        text: "Verwalte Gegenstände, Immobilien und Fahrzeuge in der Inventar-Karte (I) und verdiene Trinkgeld an der Theke."
+        image: { src: /bilder/theke.png, alt: "Glas-HUD mit offenen Aufträgen und laufender Schicht" }
+        text: "Verwalte Gegenstände, Immobilien und Fahrzeuge im Inventar (I), erledige Aufträge (J) und verdiene Trinkgeld."
       - tag: Welt-Editor
         title: Die Stadt gehört dir
         accent: yellow
-        image: { src: /bilder/baumodus.png, alt: "Bau-Modus über der Stadt" }
-        text: "Grundstücke kaufen, Straßen ziehen, Gelände angleichen (mit Straßenschutz) und neue Häuser setzen."
+        image: { src: /bilder/baumodus.png, alt: "Karten-Editor mit Werkzeugleiste über Neontal" }
+        text: "Straßen samt Höhenprofilen, echte Flüsse & Seen, Gelände-Pinsel mit Erosion und Haus-Browser – auch per Gamepad."
       - tag: Begleiter
         title: Dein Handy, echt
         accent: violet
-        image: { src: /bilder/fassade.png, alt: "Neonfassaden bei Nacht" }
-        text: "Mit NivOS steuerst du Aufträge, Kontakte und Navigation auch direkt vom Smartphone."
+        image: { src: /bilder/nivos.png, alt: "NivOS Begleiter-App mit Startbildschirm, 3D-Navi und Radio" }
+        text: "Mit NivOS steuerst du Immobilien, Radio, Taxi, Aufträge, Kontakte und 3D-Navi direkt vom Smartphone."
         link: "@app"
       - tag: Multiplayer
         title: Eigene Server ohne Hürden
         accent: pink
-        image: { src: /bilder/skyline.png, alt: "Skyline von Nivo" }
-        text: "Spiele allein oder mit Freunden auf eurem dedizierten Server – per Einladungs-Code ohne Portfreigabe."
+        image: { src: /bilder/server.png, alt: "Browser-Dashboard der Nivo-City-Serververwaltung im Glas-Look" }
+        text: "Spiele allein oder mit Freunden auf eurem dedizierten Server – mit Browser-Verwaltung und Einladungs-Code."
         link: "@download"
   - type: cards
     label: Fairplay

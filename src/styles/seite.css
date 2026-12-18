@@ -79,7 +79,7 @@ main { max-width: var(--breite); margin: 0 auto; padding: 32px var(--abstand) 48
 .abz { display: inline-block; padding: 0 6px; border: 1px solid currentColor; font-size: 11px; margin-right: 4px; }
 .gruen { color: var(--neon-green); } .gelb { color: var(--neon-yellow); } .rot { color: var(--neon-orange); }
 .pink { color: var(--neon-pink); } .cyan { color: var(--neon-cyan); } .violett { color: var(--neon-violet); }
-.bild { width: 100%; display: block; border: 1px solid var(--curb); image-rendering: pixelated; }
+.bild { width: 100%; display: block; border: 1px solid var(--curb); }
 .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 48px; }
 .galerie figure { margin: 0; }
 .galerie figcaption { font-size: 14px; color: var(--ui-text-dim); padding-top: 6px; }
@@ -96,7 +96,6 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
     linear-gradient(to right, color-mix(in srgb, var(--night-sky) 92%, transparent) 0%, color-mix(in srgb, var(--night-sky) 60%, transparent) 40%, transparent 70%),
     linear-gradient(to top, var(--night-sky) 0%, transparent 35%),
     var(--buehne-bild) center / cover no-repeat;
-  image-rendering: pixelated;
   border-bottom: 2px solid var(--neon-violet);
 }
 .buehne .innen { max-width: var(--breite); margin: 0 auto; padding: 48px var(--abstand); width: 100%; }
@@ -202,7 +201,7 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 @media (max-width: 760px) { .galerie { grid-template-columns: 1fr; } .galerie figure, .galerie figure:first-child { grid-column: auto; grid-row: auto; } }
 .vollbild { display: none; position: fixed; inset: 0; z-index: 100; background: color-mix(in srgb, var(--night-sky) 94%, transparent); place-items: center; align-content: center; gap: 10px; padding: 24px; }
 .vollbild:target { display: grid; }
-.vollbild img { max-width: 100%; max-height: 82vh; border: 2px solid var(--neon-cyan); box-shadow: var(--glow-cyan); image-rendering: pixelated; }
+.vollbild img { max-width: 100%; max-height: 82vh; border: 2px solid var(--neon-cyan); box-shadow: var(--glow-cyan); }
 .vollbild p { color: var(--ui-text-dim); font-family: var(--text-mono); }
 .vollbild .zu { position: absolute; top: 12px; right: 20px; font-size: 40px; text-decoration: none; color: var(--neon-pink); }
 
@@ -214,7 +213,7 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .faq details p { color: var(--ui-text-dim); margin: 10px 0 0; }
 
 .schluss { position: relative; width: 100vw; margin: 40px 0 -48px calc(50% - 50vw); padding: 120px var(--abstand); text-align: center; border-top: 2px solid var(--neon-pink); box-shadow: 0 -2px 14px color-mix(in srgb, var(--neon-pink) 35%, transparent);
-  background: linear-gradient(color-mix(in srgb, var(--night-sky) 70%, transparent), color-mix(in srgb, var(--night-sky) 85%, transparent)), var(--schluss-bild, none) center / cover no-repeat, var(--sign-panel); image-rendering: pixelated; }
+  background: linear-gradient(color-mix(in srgb, var(--night-sky) 70%, transparent), color-mix(in srgb, var(--night-sky) 85%, transparent)), var(--schluss-bild, none) center / cover no-repeat, var(--sign-panel); }
 .schluss h2 { font-size: 52px; text-shadow: var(--glow-pink); }
 .schluss p { font-size: 19px; margin-bottom: 24px; }
 

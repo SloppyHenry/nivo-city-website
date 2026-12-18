@@ -11,11 +11,14 @@ sections:
       - { cells: [Grafik, "Vulkan 1.1 / Metal, 2 GB", 4 GB VRAM] }
       - { cells: [Arbeitsspeicher, 8 GB, 16 GB] }
       - { cells: [Speicher, 3 GB frei, SSD] }
-    note: Werte vorläufig.
+    note: Werte vorläufig. Gamepad und Steam Deck werden unterstützt.
   - type: split
-    image: { src: /bilder/skyline.png, alt: Straße mit Leuchtschildern und Skyline }
+    image: { src: /bilder/server.png, alt: "Übersicht der Nivo-City-Serververwaltung im Browser im Glas-HUD-Look" }
     imageRight: true
     label: Mehrspieler
-    title: Eigener Server
-    text: Der dedizierte Server läuft als Docker-Image und wird im Browser verwaltet – im selben Neon-Look. Öffentliche Server erscheinen direkt in der Serverliste im Spiel.
+    title: Eigener Server im Glas-Look
+    text: |
+      Der dedizierte Server läuft als Docker-Image oder über den Installer und wird bequem im Browser verwaltet – inklusive Karten-Übersicht, Wetter- und Verkehrseinstellungen sowie Einladungs-Codes ohne Portfreigabe.
+
+      Öffentliche Server erscheinen auf Wunsch direkt in der Serverliste im Spiel.
     button: { label: Server-Anleitung auf GitHub, link: "https://github.com/SloppyHenry/nivo-city-server" }

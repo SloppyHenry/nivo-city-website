@@ -11,7 +11,7 @@ sections:
   - type: tiles
     label: Entdecke Nivo
     title: Eine ganze Neon-Stadt voller Möglichkeiten
-    intro: Keine Kulisse, keine gesperrten Türen. In Nivo greifen Wohnen, Jobs, Verkehr, Bau-Modus und dein echtes Smartphone ineinander.
+    intro: Keine Kulisse, keine gesperrten Türen. In Nivo greifen Wohnen, Jobs, Verkehr, Karten-Editor und dein echtes Smartphone ineinander.
     items:
       - tag: Begehbare Welt
         title: Jedes Haus steht offen
@@ -20,22 +20,22 @@ sections:
         text: "Wohnungen, Läden, Treppenhäuser und der Dom am Hauptbahnhof – Tür auf, rein."
         link: "@game"
       - tag: Mobilität
-        title: E-Auto, Laden & Navi
+        title: E-Auto, Radio & Live-Navi
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Auto bei Nacht auf dem Weg zum Hafen" }
-        text: "Fahr selbst durch die Nacht, lade an Säulen und lass dich per Minimap & 3D-Navi führen."
+        image: { src: /bilder/auto.png, alt: "Auto bei Nacht in einer Neon-Häuserschlucht" }
+        text: "Fahr selbst durch die Nacht, hör Autoradio, lade an Säulen und lass dich per Minimap & Navi führen."
         link: "@game"
       - tag: Welt-Editor
         title: Bau dir dein Viertel
         accent: yellow
-        image: { src: /bilder/baumodus.png, alt: "Bau-Modus mit Stadtkarte und Werkzeugleiste" }
-        text: "Straßen, Alleen, Gelände-Pinsel und Haus-Browser – allein oder gemeinsam auf eurem Server."
+        image: { src: /bilder/baumodus.png, alt: "Überarbeiteter Karten-Editor mit Werkzeugleiste über Neontal" }
+        text: "Straßen, Straßenhöhen, Flüsse & Seen, Gelände-Pinsel und Haus-Browser – auch mit Gamepad & Steam Deck."
         link: "@download"
       - tag: Begleiter-App
         title: NivOS auf deinem Handy
         accent: violet
-        image: { src: /bilder/laeden.png, alt: "Neon-Ladenzeile bei Nacht" }
-        text: "Geld, Ruf, Auftragsmarkt, Kontakte und Live-Route direkt auf deinem echten Smartphone."
+        image: { src: /bilder/nivos.png, alt: "NivOS Begleiter-App mit Startbildschirm, 3D-Navi und Musik-App" }
+        text: "Geld, Immobilienmarkt, Radio, Auftragsmarkt, Taxi und 3D-Navi direkt auf deinem echten Smartphone."
         link: "@app"
   - type: showcase
     label: Wähle deinen Weg
@@ -43,22 +43,22 @@ sections:
     intro: Vom ersten Trinkgeld an der Pommesbude bis zum eigenen Hochhaus oder dem zwielichtigen Doppelleben – wechsel jederzeit deinen Kurs.
     items:
       - tab: Ehrlicher Aufstieg
-        tag: Jobs & Minispiele
-        title: Schicht schieben, Trinkgeld kassieren, aufsteigen
+        tag: Jobs & Aufträge
+        title: Schicht schieben, Aufträge erfüllen, aufsteigen
         accent: cyan
-        image: { src: /bilder/theke.png, alt: "Theken-Minispiel an der Pommesbude" }
-        text: "Starte mit Schichten am Imbiss, nimm Aufträge von Kontakten an oder erfülle Jobs vom Auftragsmarkt – jede korrekte Bestellung zählt."
+        image: { src: /bilder/theke.png, alt: "Glas-HUD im Spiel mit aktiver Schicht und Aufträgen" }
+        text: "Starte mit Schichten am Imbiss, nimm Aufträge von Bewohnern an oder erfülle Jobs vom Auftragsmarkt – jede Lieferung und jede Bestellung zählt."
         bullets:
-          - "Theken-Minispiel an der Pommesbude mit Trinkgeld und Items"
-          - "Kontakte vergeben kleine Jobs direkt in deiner Stadt"
+          - "Schichten und Theken-Minispiel an der Pommesbude mit Trinkgeld"
+          - "Bewohner und Kontakte vergeben laufend Aufträge quer durch die Stadt"
           - "Auftragsmarkt mit Treuhand – auch unterwegs über NivOS"
-          - "Steigendes Ansehen öffnet bessere Wohnungen und Chancen"
+          - "Steigendes Ansehen öffnet bessere Wohnungen, Immobilien und Chancen"
         button: { label: Mehr zu Jobs & Ruf, link: "@game" }
       - tab: Unterwelt & Risiko
         tag: Ruf, Hitze & Akte
         title: Ein Doppelleben lohnt sich – bis es auffliegt
         accent: pink
-        image: { src: /bilder/kreuzung.png, alt: "Kreuzung mit Ampel und Neonlicht bei Nacht" }
+        image: { src: /bilder/regen.png, alt: "Nachtstraße im Regen mit Neon-Diner und nassem Asphalt" }
         text: "In Nivo sieht jeder hin: Bürger reden, die Polizei ermittelt und Arbeitgeber lesen dein Führungszeugnis. Risiko zahlt gut, hinterlässt aber Spuren."
         bullets:
           - "Zwei Welten: Ansehen (0–100) und Straßenruf (0–100)"
@@ -68,27 +68,27 @@ sections:
         button: { label: Alle Spielsysteme, link: "@game" }
       - tab: Fahren & Navigieren
         tag: Mobilität & Karte
-        title: Durch die Nacht mit E-Auto und Live-Navi
+        title: Durch die Nacht mit E-Auto, Radio und Live-Navi
         accent: yellow
-        image: { src: /bilder/auto.png, alt: "Auto auf einer Nachtstraße unter Laternen" }
-        text: "Setz dich ans Steuer, achte auf deinen Akkustand und lass dir die schnellste Route durch den Verkehr berechnen."
+        image: { src: /bilder/navi.png, alt: "Große Navigationskarte und Glas-HUD im Spiel" }
+        text: "Setz dich ans Steuer, schalte per Mausrad durch die Radiosender, achte auf deinen Akku und lass dir die schnellste Route berechnen."
         bullets:
-          - "Schnellste Route per A* mit Abbiegehinweisen und Ankunftszeit"
-          - "HUD-Minimap und große Stadtkarte (M) mit Zielauswahl"
-          - "Routen synchronisieren sich live mit der NivOS-App"
-          - "Dichter KI-Verkehr mit lenkenden Rädern und sanfter Kurvenfahrt"
+          - "Schnellste Route mit Abbiegehinweisen, Home-Marker (H) und Ankunftszeit"
+          - "HUD-Minimap und große Stadtkarte (M) mit Ziel- und Ladesäulen-Auswahl"
+          - "Routen und E-Auto-Stand synchronisieren sich live mit der NivOS-App"
+          - "Taxi rufen oder selbst fahren durch dichten KI-Verkehr"
         button: { label: Jetzt kostenlos laden, link: "@download", primary: true }
       - tab: Bauen & Server
-        tag: Bau-Modus & Multiplayer
-        title: Kauf die Straße und gestalte deine eigene Stadt
+        tag: Karten-Editor & Multiplayer
+        title: Gestalte deine eigene Stadt – allein oder im Team
         accent: green
-        image: { src: /bilder/baumodus.png, alt: "Vogelperspektive im Bau-Modus über Nivo" }
-        text: "Im Bau-Modus ziehst du Straßen, modellierst das Gelände mit Straßenschutz und platzierst hunderte Gebäude aus dem Haus-Browser."
+        image: { src: /bilder/baumodus.png, alt: "Karten-Editor mit Werkzeugleiste über der nächtlichen Stadt" }
+        text: "Im neu gestalteten Karten-Editor ziehst du Straßen samt Höhenprofilen, legst Flüsse und Seen an, modellierst Gelände und platzierst hunderte Gebäude."
         bullets:
-          - "Straßen, Viertel, Grünflächen, Gelände-Pinsel & Haus-Browser"
-          - "Eigene Karten mit automatischer Navigation & Minimap"
-          - "Dedizierter Server per Docker oder Installer – ohne Portfreigabe per Einladungs-Code"
-          - "Ein Konto für alle Server, komplett ohne Echtgeld"
+          - "Werkzeugleiste für Straßen, Viertel, Makro-Voxel-Grün, Wasser, Gelände & Häuser"
+          - "Hang-, Plateau-, Noise- und Erosions-Pinsel mit Straßenschutz"
+          - "Volle Bedienung auch mit Gamepad und auf dem Steam Deck"
+          - "Dedizierter Server mit Browser-Dashboard – ohne Portfreigabe per Einladungs-Code"
         button: { label: Server & Download, link: "@download" }
   - type: cards
     items:
@@ -97,14 +97,14 @@ sections:
       - { title: Preis, stat: "0 €", accent: yellow, text: "Kein Echtgeld. Keine Lootboxen." }
       - { title: Plattformen, stat: "3", accent: violet, text: "Windows, macOS, Linux." }
   - type: split
-    image: { src: /bilder/laden.png, alt: "Ladenzeile mit Neonschild – Szene aus dem Spiel" }
+    image: { src: /bilder/laden.png, alt: "Hafenkran Nordkai 9, Altstadt-Häuser und Marktstände bei Nacht" }
     imageRight: true
     label: Lebendige Stadt
     title: Bewohner mit echtem Tagesablauf
     text: |
-      Nivo schläft nicht – und die Bewohner auch nicht. Sie ziehen in Wohnungen ein, gehen einkaufen, warten an Haltestellen oder schlendern mit ihren Hunden durch die Seitenstraßen.
+      Nivo schläft nicht – und die Bewohner auch nicht. Sie wohnen in eigenen Apartments, gehen einkaufen, warten an Haltestellen oder schlendern durch Regen und Neonlicht.
 
-      Selbst Drehtüren schwingen mit, wenn du ein Gebäude betrittst.
+      Starte in deiner eigenen Wohnung, wirf einen Blick in den Badspiegel für einen neuen Look und mach die Stadt zu deiner.
     button: { label: Mehr über das Spiel, link: "@game" }
   - type: steps
     label: Schnellstart
@@ -115,24 +115,24 @@ sections:
         text: "Hol dir den Installer oder das Paket für Windows, macOS oder Linux – kein Launcher-Zwang, kein Shop."
       - title: Figur gestalten & loslegen
         accent: pink
-        text: "Bau dir im Avatar-Editor deinen Monitor-Kopf und dein Outfit. Einzelspieler geht sofort ohne Konto."
+        text: "Bau dir im Charakter-Editor deinen Monitor-Kopf und dein Outfit. Einzelspieler geht sofort ohne Konto."
       - title: Allein oder mit Freunden online
         accent: yellow
-        text: "Verbinde dich per Einladungs-Code mit einem Server und kopple auf Wunsch dein Handy per NivOS."
+        text: "Verbinde dich per Einladungs-Code mit einem Server und kopple auf Wunsch dein Handy per QR-Code mit NivOS."
   - type: gallery
     label: Aus dem Spiel
     title: Nivo bei Nacht
     images:
-      - { src: /bilder/dom.png, alt: Kölner Dom am Hauptbahnhof bei Nacht, caption: Domplatz bei Nacht }
-      - { src: /bilder/skyline.png, alt: Straße mit Leuchtschildern und Skyline, caption: Broadway }
-      - { src: /bilder/auto.png, alt: Auto bei Nacht auf dem Weg zum Hafen, caption: Nachtfahrt }
-      - { src: /bilder/baumodus.png, alt: Bau-Modus mit Stadtkarte und Werkzeugleiste, caption: Bau-Modus }
-      - { src: /bilder/laeden.png, alt: Neon-Ladenzeile bei Nacht, caption: Seitenstraße & Läden }
-      - { src: /bilder/boulevard.png, alt: Wohnhochhäuser mit Neonbalkonen, caption: Boulevard }
-      - { src: /bilder/regen.png, alt: Regen bei Nacht am Hafen, caption: Regen }
-      - { src: /bilder/hafen.png, alt: Hafen und Viertel von oben, caption: Hafen }
-      - { src: /bilder/kreuzung.png, alt: Kreuzung mit Ampel, caption: Kreuzung }
-      - { src: /bilder/theke.png, alt: Theken-Minispiel an der Pommesbude, caption: Schicht an der Pommesbude }
+      - { src: /bilder/regen.png, alt: "Nachtstraße im Regen mit Neon-Diner und nassem Asphalt", caption: "Regennacht vor dem Diner" }
+      - { src: /bilder/dom.png, alt: "Kölner Dom und Hochhäuser in der Neon-Nacht", caption: "Domplatte bei Nacht" }
+      - { src: /bilder/baumodus.png, alt: "Karten-Editor mit Werkzeugleiste über Neontal", caption: "Karten-Editor" }
+      - { src: /bilder/auto.png, alt: "Auto bei Nacht in einer Neon-Häuserschlucht", caption: "Nachtfahrt durchs Zentrum" }
+      - { src: /bilder/dom_regen.png, alt: "Kölner Dom im Regen mit spiegelndem Pflaster", caption: "Regen am Dom" }
+      - { src: /bilder/boulevard.png, alt: "Boulevard mit Hochhäusern und leuchtenden Bäumen", caption: "Türmeviertel" }
+      - { src: /bilder/laden.png, alt: "Hafenkran Nordkai 9 und Marktstände bei Nacht", caption: "Nordkai & Altstadt" }
+      - { src: /bilder/figuren.png, alt: "Charakter-Editor mit Monitor-Kopf vor nächtlicher Skyline", caption: "Charakter-Editor" }
+      - { src: /bilder/navi.png, alt: "Glas-HUD mit großer Navigationskarte im Spiel", caption: "Glas-HUD & Navi" }
+      - { src: /bilder/hafen.png, alt: "Hafen und Containerkräne von oben bei Nacht", caption: "Velahafen" }
   - type: news
     count: 3
   - type: faq
@@ -142,7 +142,7 @@ sections:
       - { q: Was kostet Nivo City?, a: "Nichts. Kein Kaufpreis, kein Echtgeld im Spiel, keine Lootboxen." }
       - { q: Kann ich allein spielen?, a: "Ja. Oder mit anderen auf einem Server – deinem eigenen oder einem öffentlichen." }
       - { q: Brauche ich ein Konto?, a: "Für den Einzelspieler nicht. Online spielst du mit einem Konto, das auf jedem Server gilt." }
-      - { q: Läuft das auf meinem Rechner?, a: "Es läuft auf Windows, macOS und Linux. Die Grafik lässt sich herunterdrehen." }
+      - { q: Läuft das auf meinem Rechner?, a: "Es läuft auf Windows, macOS und Linux. Die Grafik lässt sich herunterdrehen – und Gamepad sowie Steam Deck werden unterstützt." }
       - { q: Ist das Spiel fertig?, a: "Nein, Early Access. Es kommen regelmäßig Updates – was neu ist, steht in den Patchnotizen." }
   - type: cta
     title: Nivo wartet.
