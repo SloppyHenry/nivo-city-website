@@ -468,9 +468,30 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .kopf nav a.aktiv { background: color-mix(in srgb, var(--neon-violet) 26%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--neon-violet) 60%, transparent); }
 .kopf .sprache { border-radius: var(--rund-klein); border: var(--glas-rand); }
 
-/* Buttons: rounded glass; the main one keeps pink as the single accent */
-.knopf { border-radius: var(--rund-klein); border-width: 1px; background: var(--glas); }
+/* Buttons: rounded Nivo Glass; primary CTA uses violet→pink gradient like the in-game menu */
+.knopf {
+  border-radius: var(--rund-klein); border: 1px solid color-mix(in srgb, var(--neon-cyan) 65%, transparent);
+  background: var(--glas); color: var(--ui-text); box-shadow: none;
+  transition: background .18s, border-color .18s, box-shadow .18s, transform .18s;
+}
+.knopf:hover {
+  background: color-mix(in srgb, var(--neon-cyan) 16%, var(--glas));
+  border-color: var(--neon-cyan); box-shadow: 0 0 12px color-mix(in srgb, var(--neon-cyan) 32%, transparent);
+}
+.knopf.haupt {
+  color: var(--ui-text);
+  border-color: color-mix(in srgb, var(--neon-pink) 75%, var(--neon-violet));
+  background: linear-gradient(135deg, color-mix(in srgb, var(--neon-pink) 34%, var(--fog)), color-mix(in srgb, var(--neon-violet) 32%, var(--night-sky)));
+  box-shadow: 0 0 12px color-mix(in srgb, var(--neon-pink) 24%, transparent);
+}
+.knopf.haupt:hover {
+  border-color: var(--neon-pink);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--neon-pink) 46%, var(--fog)), color-mix(in srgb, var(--neon-violet) 42%, var(--night-sky)));
+  box-shadow: 0 0 16px color-mix(in srgb, var(--neon-pink) 38%, transparent);
+}
 .knopf.gross { border-radius: var(--rund); }
+:focus-visible { outline: 2px solid var(--neon-cyan); outline-offset: 2px; }
+h3 { color: var(--ui-text); }
 .schaufenster-tab, .version-pille, .live-pille, .bild-tag, .buehne .etikett, .abz { border-radius: 999px; }
 .schaufenster-tab { background: var(--glas); border: var(--glas-rand); }
 .schaufenster-tab .tab-nr { font-family: var(--text-mono); }
@@ -484,8 +505,9 @@ h1::after { border-radius: 2px; background: var(--neon-violet); box-shadow: 0 0 
 /* Images, bands, forms */
 .bild, .vollbild img, .galerie figure a { border-radius: var(--rund-klein); }
 .rahmen::before { border-radius: var(--rund); border-width: 1px; }
-.konto input { border-radius: var(--rund-klein); border: var(--glas-rand); }
-.konto-avatar { border-radius: var(--rund); border-width: 1px; }
+.konto input { border-radius: var(--rund-klein); border: var(--glas-rand); background: color-mix(in srgb, var(--night-sky) 80%, var(--fog)); }
+.konto input:focus { border-color: var(--neon-cyan); box-shadow: 0 0 8px color-mix(in srgb, var(--neon-cyan) 38%, transparent); }
+.konto-avatar { border-radius: var(--rund); border: 1px solid color-mix(in srgb, var(--neon-violet) 75%, transparent); color: var(--neon-cyan); background: var(--glas); box-shadow: var(--glas-glow); }
 .konto .konto-kopf { border-top: 0; }
 .band, .konto-meldung, .konto-meldung.fehler, .konto-gesperrt, .recht-text > p:first-child { border-radius: var(--rund-klein); }
 .band { border-width: 1px; }

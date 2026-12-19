@@ -8,7 +8,7 @@ sections:
     label: Lebenssimulation
     title: Ein Leben aufbauen
     text: |
-      Jede Handlung zahlt sofort zurück: Münzklang, „+12 CR“, Trinkgeld blinkt gelb. Nach der Schicht gibt's Sterne, bald richtest du deine Wohnung ein, kaufst dein erstes Auto oder steigst am Immobilienmarkt ein.
+      Jede Handlung zahlt sofort zurück: Münzklang, „+12 Gelt“, Trinkgeld blinkt gelb. Nach der Schicht gibt's Sterne, bald richtest du deine Wohnung ein, kaufst dein erstes Auto oder steigst am Immobilienmarkt ein.
 
       Dein nächstes Ziel hast du immer auf dem Handy im Blick – direkt über NivOS.
     button: { label: Kostenlos laden, link: "@download", primary: true }
