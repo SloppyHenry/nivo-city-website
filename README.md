@@ -37,10 +37,10 @@ npm run build    # type check and build to dist/
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds and uploads `dist/` with rsync over SSH.
-It needs the secret `DEPLOY_KEY` and the variables `DEPLOY_HOST` and
-`DEPLOY_KNOWN_HOSTS`. The web server serves the folder as static files with
-HTTPS.
+`.github/workflows/deploy.yml` builds `dist/` in one job and uploads it with rsync over SSH in
+a second one, so npm packages never see the deploy key. It needs the secret `DEPLOY_KEY` and the
+variables `DEPLOY_HOST` and `DEPLOY_KNOWN_HOSTS`. The web server serves the folder as static files
+with HTTPS.
 
 ## Account area
 
