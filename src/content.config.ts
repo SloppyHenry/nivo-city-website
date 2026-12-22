@@ -1,7 +1,8 @@
 // Editorial content, one file per language: src/content/<collection>/<lang>/<id>.
 // Pages are built from sections so editors can reorder and extend them in the CMS.
 // Links starting with "@" point to a page by its internal name, e.g. "@download#server".
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const link = z.object({ label: z.string(), link: z.string(), primary: z.boolean().default(false) });
