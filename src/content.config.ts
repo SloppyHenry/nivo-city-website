@@ -36,7 +36,7 @@ const section = z.discriminatedUnion("type", [
     items: z.array(z.object({
       tag: z.string().optional(),
       title: z.string(),
-      text: z.string(),
+      text: z.string().optional(),
       image: image,
       accent,
       link: z.string().optional(),

@@ -15,10 +15,6 @@ sections:
   - type: split
     image: { src: /bilder/server.png, alt: "Nivo City server admin dashboard in the browser glass HUD look" }
     imageRight: true
-    label: Multiplayer
-    title: Your own server in the glass look
-    text: |
-      The dedicated server runs as a Docker image or via the installer and is managed right in the browser – including a map overview, weather and traffic controls, and invite codes with no port forwarding.
-
-      Public servers can show up directly in the in-game server list.
+    title: "Your server, your rules"
+    text: "It runs with Docker or the installer and is managed in the browser. Friends join with an invite code, no port forwarding needed."
     button: { label: Server guide on GitHub, link: "https://github.com/SloppyHenry/nivo-city-server" }

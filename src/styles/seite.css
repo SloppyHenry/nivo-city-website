@@ -416,6 +416,7 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .kachel:hover .kachel-bild img { transform: scale(1.06); filter: brightness(1.12); }
 .kachel-text { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
 .kachel-text h3 { font-size: 20px; margin-bottom: 8px; }
+.kachel-text h3:last-child { margin: 0; }
 .kachel-text p { margin: 0; font-size: 15px; color: color-mix(in srgb, var(--ui-text) 82%, var(--ui-text-dim)); }
 
 /* 3-Step Start Strip */

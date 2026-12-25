@@ -67,7 +67,7 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
                   </div>
                   <div class="kachel-text">
                     <h3 class={item.accent ? colour[item.accent] : undefined}>{item.title}</h3>
-                    <p>{item.text}</p>
+                    {item.text && <p>{item.text}</p>}
                   </div>
                 </>
               );

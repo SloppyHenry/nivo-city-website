@@ -1,188 +1,56 @@
-title: Nivo City – A life in the neon city
+title: "Nivo City – a life simulation in the neon city"
 sections:
   - type: hero
-    label: Early Access · Free
-    text: In Nivo it's always night. You arrive with nothing. Who you become is up to you.
+    label: "Early Access"
+    text: "The sun never comes up in Nivo. You have a shabby flat, 200 CR and neighbours who talk about you."
     image: /bilder/strasse.webp
     buttons:
-      - { label: Download for free, link: "@download", primary: true }
-      - { label: Explore the game, link: "@game" }
+      - { label: "Download for free", link: "@download", primary: true }
+      - { label: "The game", link: "@game" }
   - type: spotlight
-  - type: tiles
-    label: Discover Nivo
-    title: A living neon city with no locked doors
-    intro: Not a backdrop, not a theme park. Homes, jobs, traffic, the map editor and your real smartphone all work together as one city.
-    items:
-      - tag: Open World
-        title: Every building is open
-        accent: cyan
-        image: { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises" }
-        text: "Flats, shops, stairwells and the cathedral by the main station – open the door and step inside."
-        link: "@game"
-      - tag: Mobility
-        title: Electric car, radio & live navi
-        accent: pink
-        image: { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town" }
-        text: "Drive yourself through the night, tune the car radio, recharge at stations and follow live routes."
-        link: "@game"
-      - tag: World Editor
-        title: Build your own district
-        accent: yellow
-        image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
-        text: "Lay out roads, elevation profiles, rivers & lakes, terrain brushes and buildings – also with gamepad & Steam Deck."
-        link: "@download"
-      - tag: Companion App
-        title: NivOS on your real phone
-        accent: violet
-        image: { src: /bilder/nivos.png, alt: "NivOS companion app showing home screen, 3D navigation and music app" }
-        text: "Money, property market, radio, order market, taxi and live 3D navi right on your real smartphone."
-        link: "@app"
+  - type: split
+    image: { src: /bilder/regen.webp, alt: "Rainy night at a crossing with a glowing record shop and skyscrapers" }
+    imageRight: true
+    title: "Sell chips or pick pockets?"
+    text: "The snack bar pays tips. Stealing is quicker, but people talk, the police investigate, and your next boss reads your record."
+    button: { label: "Jobs and reputation", link: "@game" }
+  - type: split
+    image: { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town" }
+    title: "Radio on, battery nearly flat"
+    text: "The navi knows the nearest charger. Underglow won't help you find it, but it looks better."
   - type: tiles
     label: "Coming with the next version"
-    title: "New places for your nights"
-    intro: "This is what we are building right now. It is not part of the current download yet."
+    title: "Where to tonight?"
     items:
-      - tag: "Concerts"
-        title: "Aurora Arena"
-        accent: yellow
-        image: { src: /bilder/arena.webp, alt: "Aurora Arena at night with its glowing arch and concert posters", upcoming: true }
-        text: "Every evening a support act plays before the main band. All bands were invented for Nivo."
-      - tag: "Cinema"
-        title: "Lumo Palace & drive-in"
-        accent: pink
-        image: { src: /bilder/kino.webp, alt: "Front of the Lumo cinema palace with pink neon lettering and light bulbs", upcoming: true }
-        text: "Find a seat with your friends or park your car in front of the big screen."
-      - tag: "Nightlife"
-        title: "Clubs, pubs & bars"
-        accent: violet
-        image: { src: /bilder/club.webp, alt: "Large disco with light beams, a dance floor and guests at the bar", upcoming: true }
-        text: "Large disco, techno club, Irish pub or pool bar: the guests are already there."
-      - tag: "On the water"
-        title: "Party ship & boats"
-        accent: cyan
-        image: { src: /bilder/partyschiff.webp, alt: "Party ship Libella with guests and string lights in front of the skyline", upcoming: true }
-        text: "Party on the Libella with a view of the skyline or steer a boat along the river yourself."
-      - tag: "Subway"
-        title: "Take the U1 across town"
-        accent: orange
-        image: { src: /bilder/ubahn.webp, alt: "Subway train of line U1 with open doors at the platform", upcoming: true }
-        text: "Down the stairs, step in and ride: line U1 connects stations across Neontal."
-      - tag: "Diving"
-        title: "Below the surface"
-        accent: green
-        image: { src: /bilder/unterwasser.webp, alt: "Glowing corals on the bed below the shimmering surface of the water", upcoming: true }
-        text: "Swim and dive down to glowing corals and fish."
-  - type: showcase
-    label: Choose your path
-    title: How do you play Nivo?
-    intro: From your first tips at the fries stand to owning a tower or walking the line in the underworld – switch paths whenever you want.
-    items:
-      - tab: Honest climb
-        tag: Jobs & Orders
-        title: Work shifts, complete orders, move up
-        accent: cyan
-        image: { src: /bilder/theke.png, alt: "In-game glass HUD showing active shift and open orders" }
-        text: "Start with shifts at the snack bar, pick up jobs from residents or fulfil orders on the market – every delivery and order pays out right away."
-        bullets:
-          - "Shifts and counter mini-game at the fries stand with tips"
-          - "Residents and contacts hand out jobs across the city"
-          - "Order market with escrow – also usable on the go via NivOS"
-          - "Higher standing unlocks better apartments, property and opportunities"
-        button: { label: More on jobs & standing, link: "@game" }
-      - tab: Underworld & risk
-        tag: Reputation, Heat & Record
-        title: A double life pays – until it doesn't
-        accent: pink
-        image: { src: /bilder/regen.webp, alt: "Rainy night at a crossing with a glowing record shop and skyscrapers" }
-        text: "Everyone in Nivo is watching: citizens talk, police investigate and employers read your record. Risk pays fast, but leaves traces."
-        bullets:
-          - "Two tracks: Standing (0–100) and Street cred (0–100)"
-          - "Heat levels with neon sirens – lying low cools things down"
-          - "Criminal record (A–E) tracks convictions and credit rating"
-          - "Stay clean, hustle in the shadows or play both sides"
-        button: { label: Explore game systems, link: "@game" }
-      - tab: Drive & navigate
-        tag: Mobility & Map
-        title: Cruise the night with EV charging, radio and live navi
-        accent: yellow
-        image: { src: /bilder/navi.png, alt: "Full city navigation map overlay inside the in-game glass HUD" }
-        text: "Take the wheel, spin through radio stations with the scroll wheel, watch your battery and let the fastest route guide you."
-        bullets:
-          - "Fastest routing with turn-by-turn steps, home marker (H) and ETA"
-          - "HUD minimap and full city map (M) with destination and charger picker"
-          - "Routes and EV battery stay synced live with the NivOS app"
-          - "Call a taxi or drive yourself through dense AI traffic"
-        button: { label: Download for free, link: "@download", primary: true }
-      - tab: Build & host
-        tag: Map Editor & Multiplayer
-        title: Shape your own city – solo or together
-        accent: green
-        image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
-        text: "In the redesigned map editor you lay out roads with elevation profiles, carve real rivers and lakes, sculpt terrain and place hundreds of buildings."
-        bullets:
-          - "Tool rail for streets, districts, macro-voxel greenery, water, terrain & houses"
-          - "Slope, plateau, noise and erosion brushes with road protection"
-          - "Full gamepad and Steam Deck support throughout the editor"
-          - "Dedicated server with browser dashboard – join via invite code, no port forwarding"
-        button: { label: Server & Download, link: "@download" }
-  - type: cards
-    items:
-      - { title: Buildings, stat: "500+", accent: cyan, text: "All of them enterable." }
-      - { title: Night, stat: "24/7", accent: pink, text: "The sun never rises." }
-      - { title: Price, stat: "€0", accent: yellow, text: "No real money. No loot boxes." }
-      - { title: Platforms, stat: "3", accent: violet, text: "Windows, macOS, Linux." }
+      - { title: "Aurora Arena", image: { src: /bilder/arena.webp, alt: "Aurora Arena at night with its glowing arch and concert posters" } }
+      - { title: "Lumo cinema", image: { src: /bilder/kino.webp, alt: "Front of the Lumo cinema palace with pink neon lettering and light bulbs" } }
+      - { title: "Clubs and pubs", image: { src: /bilder/club.webp, alt: "Large disco with light beams, a dance floor and guests at the bar" } }
+      - { title: "Party ship Libella", image: { src: /bilder/partyschiff.webp, alt: "Party ship Libella with guests and string lights in front of the skyline" } }
+      - { title: "Subway", image: { src: /bilder/ubahn.webp, alt: "Subway train of line U1 with open doors at the platform" } }
+      - { title: "Diving in the river", image: { src: /bilder/unterwasser.webp, alt: "Glowing corals on the bed below the shimmering surface of the water" } }
   - type: split
-    image: { src: /bilder/schnee.webp, alt: "Snow-covered old-town street at night with colourful neon signs" }
+    image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
     imageRight: true
-    label: Living city
-    title: Residents with real daily routines
-    text: |
-      Nivo never sleeps – and neither do its people. Residents live in apartments, go shopping, wait at bus stops or stroll through neon-lit rain.
-
-      Start in your own apartment, check the bathroom mirror to change your look, and make the city yours.
-    button: { label: About the game, link: "@game" }
-  - type: steps
-    label: Quick start
-    title: Into your first night in 3 steps
-    items:
-      - title: Download for free
-        accent: cyan
-        text: "Grab the installer or archive for Windows, macOS or Linux – no launcher bloat, no store."
-      - title: Create your character
-        accent: pink
-        text: "Build your monitor-head avatar and outfit in the character editor. Single player works right away without an account."
-      - title: Play solo or online
-        accent: yellow
-        text: "Join friends with a server invite code and optionally pair your real phone with NivOS via QR code."
+    title: "Don't like the street? Tear it down."
+    text: "The map editor comes with the game. Rebuild Neontal or start with an empty map."
+    button: { label: "Download", link: "@download" }
   - type: gallery
-    label: From the game
-    title: Nivo by night
+    title: "Neontal"
     images:
-      - { src: /bilder/skyline.webp, alt: "Neontal skyline at night with its lights mirrored in the water", caption: "Waterfront skyline" }
-      - { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises", caption: "The cathedral at night" }
-      - { src: /bilder/regen.webp, alt: "Rainy night at a crossing with a glowing record shop and skyscrapers", caption: "Rainy night" }
-      - { src: /bilder/schnee.webp, alt: "Snow-covered old-town street at night with colourful neon signs", caption: "Snow in the old town" }
-      - { src: /bilder/hafen.webp, alt: "Container ship below the cranes at Nordkai 9 at night", caption: "Nordkai 9", upcoming: true }
-      - { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town", caption: "Tuned for the night" }
-      - { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal", caption: "Map editor" }
-      - { src: /bilder/arena_innen.webp, alt: "Packed Aurora Arena with a crowd in the stands and screens above the stage", caption: "Concert at the Aurora Arena", upcoming: true }
-      - { src: /bilder/flughafen.webp, alt: "Aircraft on the apron in front of the lit terminal at night", caption: "On the apron", upcoming: true }
-      - { src: /bilder/kinosaal.webp, alt: "Cinema hall with red seats and a painted motorbike race on the screen", caption: "Hall at the Lumo Palace", upcoming: true }
-      - { src: /bilder/supermarkt.webp, alt: "Supermarket with staffed tills, shelves and customers", caption: "At the supermarket", upcoming: true }
-      - { src: /bilder/feuerwehr.webp, alt: "Fire station with three lit gates below the full moon", caption: "Fire station at full moon", upcoming: true }
+      - { src: /bilder/skyline.webp, alt: "Neontal skyline at night with its lights mirrored in the water" }
+      - { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises" }
+      - { src: /bilder/schnee.webp, alt: "Snow-covered old-town street at night with colourful neon signs" }
   - type: news
-    count: 3
+    count: 2
   - type: faq
-    label: Quick answers
-    title: FAQ
+    title: "Quick answers"
     items:
-      - { q: What does Nivo City cost?, a: "Nothing. No price tag, no real money in the game, no loot boxes." }
-      - { q: Can I play alone?, a: "Yes. Or with others on a server – your own or a public one." }
-      - { q: Do I need an account?, a: "Not for single player. Online you use one account that works on every server." }
-      - { q: Will it run on my computer?, a: "It runs on Windows, macOS and Linux. Graphics can be scaled down – and gamepad & Steam Deck are supported." }
-      - { q: Is the game finished?, a: "No, it's Early Access. Updates land regularly – see the patch notes for what's new." }
+      - { q: "What does it cost?", a: "Nothing. There is no shop and there are no loot boxes either." }
+      - { q: "Can I play alone?", a: "Yes, without an account. To play with friends you need a server, which can be your own." }
+      - { q: "Will it run on my computer?", a: "It runs on Windows, macOS, Linux and the Steam Deck. The requirements are on the [download page](/en/download)." }
+      - { q: "Is it finished?", a: "No. This is early access: things are missing, things break, updates arrive." }
   - type: cta
-    title: Nivo is waiting.
-    text: Free. Windows, macOS, Linux. Alone or online.
+    title: "The flat is yours."
+    text: "For Windows, macOS and Linux."
     image: /bilder/skyline.webp
-    button: { label: Download now, link: "@download", primary: true }
+    button: { label: "Download for free", link: "@download", primary: true }

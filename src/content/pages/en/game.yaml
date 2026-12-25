@@ -1,97 +1,39 @@
-title: The Game – Nivo City
-heading: The Game
-description: Nivo City is a life simulation in the neon city of Nivo. Work honestly or hustle, with reputation, criminal record, police and courts, homes, property and the map editor. Alone or with others on a dedicated server.
+title: "The Game – Nivo City"
+heading: "The Game"
+description: "Work, steal, collect rent, drive too fast. Nivo remembers all of it."
 sections:
-  - type: split
-    image: { src: /bilder/wohnung.webp, alt: "Living room with a golden sofa, wooden floor and a heron picture on the wall", upcoming: true }
-    imageRight: true
-    label: Life simulation
-    title: Build a life
-    text: |
-      Every action pays off right away: the clink of coins, "+12 CR", a tip flashing yellow. Earn stars after your shift, furnish your apartment, buy your first car or invest in the property market.
-
-      Your next goal is always right in your pocket – live in NivOS.
-    button: { label: Download for free, link: "@download", primary: true }
   - type: showcase
-    label: Explore the city
-    title: The city is alive
-    intro: Click through the world of Nivo – from open landmarks, dynamic rain and electric cars to your own monitor-head avatar.
+    title: "Neontal"
     items:
-      - tab: Landmarks
-        tag: Architecture & Weather
-        title: Cologne, Bonn and endless neon canyons
+      - tab: "The cathedral"
+        title: "The cathedral lives here now"
         accent: yellow
         image: { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises" }
-        text: "Rising between skyscrapers and neon hotels stands Cologne Cathedral right by the main station, joined by Bonn landmarks, the old town, harbour, macro-voxel trees and dynamic night weather."
-        bullets:
-          - "Detailed voxel landmarks with glowing facades"
-          - "Dynamic weather with rain, wet reflections, snow and thunderstorms"
-          - "Macro-voxel trees, hedges and greenery with subtle neon accents"
-      - tab: Every house open
-        tag: Interiors & Homes
-        title: Open the door, walk in – everywhere
+        text: "Cologne hasn't noticed. Around it: high-rises, an old town, a harbour and weather that is rarely good."
+      - tab: "Houses"
+        title: "You can walk into all of them"
         accent: cyan
-        image: { src: /bilder/supermarkt.webp, alt: "Supermarket with staffed tills, shelves and customers", upcoming: true }
-        text: "Flats, shops, stairwells and elevators: over 500 buildings can be entered seamlessly. Your own starter apartment even comes with a reflecting bathroom mirror that opens the look editor."
-        bullets:
-          - "Start in your own apartment with a home marker (H) on the navi"
-          - "Buy, live in or rent out apartments and whole buildings via the property market"
-          - "Residents with their own homes, daily routines and swinging revolving doors"
-      - tab: Drive & navi
-        tag: Mobility & Radio
-        title: Electric car, car radio, charging and live navi
+        image: { src: /bilder/wohnung.webp, alt: "Living room with a golden sofa, wooden floor and a heron picture on the wall", upcoming: true }
+        text: "More than 500 houses, and none of them is a backdrop. Many flats are for sale, and so are some whole buildings."
+      - tab: "Cars"
+        title: "The workshop gets expensive"
         accent: pink
         image: { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town" }
-        text: "Get behind the wheel, scroll through radio stations with the mouse wheel and drive: with a HUD minimap, big city map (M), fastest routing and a synced 3D map in NivOS."
-        bullets:
-          - "Car radio with station logos, dial and music library – in-game and on your phone"
-          - "Turn-by-turn steps, ETA, home route (H) and charging stations across town"
-          - "Smooth AI traffic and on-demand taxis via NivOS"
-      - tab: Your character
-        tag: Character Editor
-        title: Monitor head, outfit and style
+        text: "Paint, wraps, rims, lights under the car. You'll still sit in the same traffic jam."
+      - tab: "Your character"
+        title: "Your head is a monitor"
         accent: violet
         image: { src: /bilder/figuren.png, alt: "Character editor in the glass HUD with a 3D monitor-head avatar" }
-        text: "Build your own character in the editor – or anytime at the mirror in your flat – from retro CRT monitors to smartwatches, with hairstyles, jackets and accessories."
-        bullets:
-          - "Nine monitor heads, faces, hairstyles, outfits and casing colours"
-          - "Your character holds their phone in-game whenever you open NivOS"
-          - "Visible to every other player on your server"
-  - type: tiles
-    label: "Coming with the next version"
-    title: "The city is growing"
-    intro: "Large new buildings you can walk into. They are not part of the current version yet."
-    items:
-      - tag: "Concerts"
-        title: "Inside the arena"
-        accent: yellow
-        image: { src: /bilder/arena_innen.webp, alt: "Packed Aurora Arena with a crowd in the stands and screens above the stage", upcoming: true }
-        text: "Walk through the foyer, stands and floor; the crowd fills the hall in the evening."
-      - tag: "Cinema"
-        title: "Curtain up at the Lumo Palace"
-        accent: pink
-        image: { src: /bilder/kinosaal.webp, alt: "Cinema hall with red seats and a painted motorbike race on the screen", upcoming: true }
-        text: "Several halls from small to large. When the film starts, the lights go down."
-      - tag: "Airport"
-        title: "Terminal, tower & apron"
-        accent: cyan
-        image: { src: /bilder/flughafen.webp, alt: "Aircraft on the apron in front of the lit terminal at night", upcoming: true }
-        text: "An airport with gates, passenger bridges, a control tower and aircraft at their stands."
-      - tag: "City"
-        title: "Stations & bowling centre"
-        accent: orange
-        image: { src: /bilder/feuerwehr.webp, alt: "Fire station with three lit gates below the full moon", upcoming: true }
-        text: "The fire station, police and clinic are furnished, and a bowling centre opens its doors."
+        text: "Pick a case, a face and a haircut. You can change later at the bathroom mirror."
   - type: cards
-    label: Systems
-    title: Who are you?
+    title: "What the city knows about you"
     items:
-      - { title: Standing, stat: "0–100", accent: cyan, text: "How citizens see you. Good jobs, loans, flats." }
-      - { title: Street cred, stat: "0–100", accent: pink, text: "Your name in the underworld. Fences, crews, shady jobs." }
-      - { title: Heat, stat: "★★★☆☆", accent: orange, text: "Up to five neon sirens. Lying low cools you down." }
-      - { title: Record, stat: "A–E", accent: yellow, text: "Convictions, probation, credit rating – everything stays visible." }
+      - { title: "Standing", stat: "0–100", accent: cyan, text: "Gets you better jobs, loans and flats." }
+      - { title: "Street cred", stat: "0–100", accent: pink, text: "Counts with fences and crews." }
+      - { title: "Heat", stat: "★★★☆☆", accent: orange, text: "How badly the police want you." }
+      - { title: "Record", stat: "A–E", accent: yellow, text: "A conviction stays a conviction." }
   - type: table
-    title: Jobs & paths
+    title: "Two ways up"
     columns: [Tier, Honest, Crooked]
     rows:
       - { cells: [Street, "Begging, busking", Pickpocketing] }
@@ -99,40 +41,17 @@ sections:
       - { cells: [Rising, "Foreman, truck driver, own shop", "Burglary, own crew"] }
       - { cells: [Top, "Company, developer, city legend", Grey eminence] }
   - type: tiles
-    label: More depth
-    title: Everything inside Nivo
+    label: "Coming with the next version"
+    title: "Doors opening soon"
     items:
-      - tag: Economy
-        title: Orders, inventory & shifts
-        accent: cyan
-        image: { src: /bilder/theke.png, alt: "In-game glass HUD with open orders and active shift" }
-        text: "Manage items, property and vehicles in the inventory (I), take orders (J) and earn tips on shift."
-      - tag: World Editor
-        title: The city is yours
-        accent: yellow
-        image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
-        text: "Roads with elevation profiles, real rivers & lakes, terrain erosion brushes and house browser – gamepad ready."
-      - tag: Companion
-        title: Your phone, for real
-        accent: violet
-        image: { src: /bilder/nivos.png, alt: "NivOS companion app showing home screen, 3D navigation and radio" }
-        text: "With NivOS you handle real estate, radio, taxis, orders, contacts and 3D navigation right from your phone."
-        link: "@app"
-      - tag: Multiplayer
-        title: Hassle-free servers
-        accent: pink
-        image: { src: /bilder/server.png, alt: "Nivo City server admin dashboard in the browser glass HUD look" }
-        text: "Play solo or with friends on your own dedicated server – managed in the browser and joined via invite code."
-        link: "@download"
-  - type: cards
-    label: Fair play
-    title: Our promises
-    items:
-      - { title: No real money, accent: green, text: Everything in the game is earned in the game. }
-      - { title: No loot boxes, accent: green, text: "Chance only in small things – in the trash can, not in a shop." }
-      - { title: Breaks allowed, accent: green, text: No expiring daily streaks. The city waits for you. }
+      - { title: "Aurora Arena", image: { src: /bilder/arena_innen.webp, alt: "Packed Aurora Arena with a crowd in the stands and screens above the stage" } }
+      - { title: "Cinema hall", image: { src: /bilder/kinosaal.webp, alt: "Cinema hall with red seats and a painted motorbike race on the screen" } }
+      - { title: "Airport", image: { src: /bilder/flughafen.webp, alt: "Aircraft on the apron in front of the lit terminal at night" } }
+      - { title: "Fire station", image: { src: /bilder/feuerwehr.webp, alt: "Fire station with three lit gates below the full moon" } }
+      - { title: "Supermarket", image: { src: /bilder/supermarkt.webp, alt: "Supermarket with staffed tills, shelves and customers" } }
+      - { title: "New harbour", image: { src: /bilder/hafen.webp, alt: "Container ship below the cranes at Nordkai 9 at night" } }
   - type: cta
-    title: Ready for your first night?
-    text: Download Nivo City for free on Windows, macOS or Linux.
+    title: "It's dark out anyway."
+    text: "For Windows, macOS and Linux."
     image: /bilder/regen.webp
-    button: { label: Download for free, link: "@download", primary: true }
+    button: { label: "Download for free", link: "@download", primary: true }

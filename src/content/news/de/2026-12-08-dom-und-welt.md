@@ -1,8 +1,8 @@
 ---
-title: "Der Dom, 500+ begehbare Häuser und eigene Server"
+title: "Der Dom"
 date: 2026-12-08
 tag: Welt
 image: /bilder/dom.webp
-teaser: "Jedes Gebäude in Nivo lässt sich betreten – vom Imbiss bis zum Hochhaus. Und mit einem Klick startest du euren eigenen dedizierten Server."
+teaser: "Er steht am Hauptbahnhof, und du kannst hinein. Wie in jedes andere Haus auch."
 link: "@game"
 ---

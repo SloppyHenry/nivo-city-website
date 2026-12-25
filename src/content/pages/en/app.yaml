@@ -1,50 +1,26 @@
 title: NivOS – the Nivo City phone app
 heading: NivOS
-description: Your character's phone – on your real smartphone. With 3D navigation, radio & music library, property market, taxi, orders and messages.
+description: "Your character's phone, on your phone."
 sections:
   - type: app
   - type: split
-    image: { src: /bilder/nivos.png, alt: "NivOS on a smartphone: home screen, 3D navigation and music app" }
+    image: { src: /bilder/nivos.png, alt: "NivOS companion app showing home screen, 3D navigation and music app" }
     imageRight: true
-    label: Companion App
-    title: Nivo fits right in your pocket
-    text: |
-      NivOS isn't a dry companion menu – it's your character's entire smartphone, complete with lock screen, movable apps, widgets and its own app store.
-
-      Whenever you pick up the app, your character pulls out their phone in-game too.
+    title: "You take out your phone, so do they"
+    text: "When you open NivOS, your character is holding their phone in the game. Money, orders, messages and radio are the same."
   - type: showcase
-    label: Apps inside NivOS
-    title: Everything your phone can do
-    intro: From the synced 3D city map to radio streaming and the property market – every system right at your fingertips.
+    title: "What's on it"
     items:
-      - tab: Home & 3D Navi
-        tag: Live synced
-        title: Widgets, status and live 3D navigation
+      - tab: "Navi"
+        title: "The city in 3D"
         accent: cyan
-        image: { src: /bilder/nivos.png, alt: "NivOS home screen, 3D navigation route and music app" }
-        text: "See in-game time, balances and active shifts right on the home screen. The Navi app renders the city in 3D and syncs routes live with the game."
-        bullets:
-          - "Live sync with your game – works in single player and on servers"
-          - "3D city map with routing, parked car finder and nearest charging station"
-          - "Customisable app layout, appearance and live notifications"
-      - tab: Market, EV & more
-        tag: Daily life in Nivo
-        title: Orders, real estate, taxis and your electric car
+        image: { src: /bilder/nivos.png, alt: "NivOS companion app showing home screen, 3D navigation and music app" }
+        text: "Plan the route on your phone, drive it in the car. The app also finds where you parked."
+      - tab: "Daily life"
+        title: "Find a flat, call a taxi"
         accent: pink
         image: { src: /bilder/nivos_apps.png, alt: "NivOS lock screen, order market and EV battery app" }
-        text: "Post or accept escrow orders, browse available flats and buildings with street photos, order a taxi or check your EV battery."
-        bullets:
-          - "Order market with escrow, messaging chat and contacts"
-          - "Property market with photos of every building – buy, live in or rent out"
-          - "Music & radio: play stations and the library on your PC or right on your phone"
-          - "Inventory, apartment and taxi apps always within reach"
-  - type: cards
-    title: At a glance
-    items:
-      - { title: Live, accent: cyan, text: "Money, reputation, shift, property and location. Always up to date while you play." }
-      - { title: Radio & library, accent: pink, text: "Switch stations for the game or listen to Nivo radio streams right on your phone." }
-      - { title: Property & market, accent: yellow, text: "Browse apartments, take on orders, call a taxi, message contacts." }
-      - { title: No password stored, accent: green, text: "The app uses a revocable device login instead of storing your password." }
+        text: "Every flat comes with a photo from the street. Orders run through escrow, in case you don't trust your client."
   - type: text
     title: How it works
     body: |

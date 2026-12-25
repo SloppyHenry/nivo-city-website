@@ -15,10 +15,6 @@ sections:
   - type: split
     image: { src: /bilder/server.png, alt: "Übersicht der Nivo-City-Serververwaltung im Browser im Glas-HUD-Look" }
     imageRight: true
-    label: Mehrspieler
-    title: Eigener Server im Glas-Look
-    text: |
-      Der dedizierte Server läuft als Docker-Image oder über den Installer und wird bequem im Browser verwaltet – inklusive Karten-Übersicht, Wetter- und Verkehrseinstellungen sowie Einladungs-Codes ohne Portfreigabe.
-
-      Öffentliche Server erscheinen auf Wunsch direkt in der Serverliste im Spiel.
+    title: "Dein Server, deine Regeln"
+    text: "Er läuft per Docker oder Installer und wird im Browser bedient. Freunde kommen mit einem Einladungscode rein, ohne Portfreigabe."
     button: { label: Server-Anleitung auf GitHub, link: "https://github.com/SloppyHenry/nivo-city-server" }
