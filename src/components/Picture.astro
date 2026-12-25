@@ -1,0 +1,13 @@
+---
+// Picture from public/ with its real size; `upcoming` marks what the released game does not have yet.
+import type { Lang } from "../i18n/ui";
+import { useTranslations } from "../i18n/utils";
+import { imageSize } from "../lib/images";
+
+interface Props { lang: Lang; src: string; alt: string; class?: string; upcoming?: boolean; loading?: "lazy" | "eager" }
+const { lang, src, alt, class: cls = "bild", upcoming, loading = "lazy" } = Astro.props;
+const t = useTranslations(lang);
+const size = await imageSize(src);
+---
+<img class={cls} src={src} alt={alt} {...size} loading={loading} decoding="async" />
+{upcoming && <span class="bald-tag">{t("image.upcoming")}</span>}

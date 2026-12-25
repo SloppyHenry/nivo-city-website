@@ -29,7 +29,8 @@ fields:
     { name: image, label: Image, widget: object, i18n: true, fields: [
       { name: src, label: File, widget: image, i18n: duplicate },
       { name: alt, label: Alt text, widget: string, i18n: true },
-      { name: caption, label: Caption, widget: string, required: false, i18n: true } ] }
+      { name: caption, label: Caption, widget: string, required: false, i18n: true },
+      { name: upcoming, label: Not released yet, widget: boolean, default: false, required: false, i18n: duplicate } ] }
 
 sections: &sections
   name: sections
@@ -69,7 +70,8 @@ sections: &sections
         { name: images, label: Images, widget: list, fields: [
             { name: src, label: File, widget: image },
             { name: alt, label: Alt text, widget: string },
-            { name: caption, label: Caption, widget: string, required: false } ] } ] }
+            { name: caption, label: Caption, widget: string, required: false },
+            { name: upcoming, label: Not released yet, widget: boolean, default: false, required: false } ] } ] }
     - { name: table, label: Table, widget: object, fields: [
         { name: title, label: Title, widget: string },
         { name: columns, label: Column headings, widget: list },

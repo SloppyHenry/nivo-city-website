@@ -79,7 +79,7 @@ main { max-width: var(--breite); margin: 0 auto; padding: 32px var(--abstand) 48
 .abz { display: inline-block; padding: 0 6px; border: 1px solid currentColor; font-size: 11px; margin-right: 4px; }
 .gruen { color: var(--neon-green); } .gelb { color: var(--neon-yellow); } .rot { color: var(--neon-orange); }
 .pink { color: var(--neon-pink); } .cyan { color: var(--neon-cyan); } .violett { color: var(--neon-violet); }
-.bild { width: 100%; display: block; border: 1px solid var(--curb); }
+.bild { width: 100%; height: auto; display: block; border: 1px solid var(--curb); }
 .galerie { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; margin-bottom: 48px; }
 .galerie figure { margin: 0; }
 .galerie figcaption { font-size: 14px; color: var(--ui-text-dim); padding-top: 6px; }
@@ -195,13 +195,13 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 .galerie figure { grid-column: span 2; overflow: hidden; }
 .galerie figure:first-child { grid-column: span 4; grid-row: span 2; }
 .galerie figure:first-child img { aspect-ratio: auto; height: calc(100% - 30px); }
-.galerie figure a { display: block; overflow: hidden; }
+.galerie figure a { display: block; position: relative; overflow: hidden; }
 .galerie img { transition: transform .4s, filter .4s; }
 .galerie a:hover img { transform: scale(1.05); filter: brightness(1.15); }
 @media (max-width: 760px) { .galerie { grid-template-columns: 1fr; } .galerie figure, .galerie figure:first-child { grid-column: auto; grid-row: auto; } }
 .vollbild { display: none; position: fixed; inset: 0; z-index: 100; background: color-mix(in srgb, var(--night-sky) 94%, transparent); place-items: center; align-content: center; gap: 10px; padding: 24px; }
 .vollbild:target { display: grid; }
-.vollbild img { max-width: 100%; max-height: 82vh; border: 2px solid var(--neon-cyan); box-shadow: var(--glow-cyan); }
+.vollbild img { width: auto; height: auto; max-width: 100%; max-height: 82vh; border: 2px solid var(--neon-cyan); box-shadow: var(--glow-cyan); }
 .vollbild p { color: var(--ui-text-dim); font-family: var(--text-mono); }
 .vollbild .zu { position: absolute; top: 12px; right: 20px; font-size: 40px; text-decoration: none; color: var(--neon-pink); }
 
@@ -381,6 +381,12 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
   color: var(--ui-text); background: color-mix(in srgb, var(--sign-panel) 88%, transparent);
   border: 1px solid var(--neon-cyan); padding: 3px 9px;
 }
+.bald-tag {
+  position: absolute; right: 10px; bottom: 10px; pointer-events: none;
+  font-family: var(--text-mono); font-size: 11px; letter-spacing: .5px;
+  color: var(--ui-text); background: color-mix(in srgb, var(--sign-panel) 90%, transparent);
+  border: 1px solid var(--neon-yellow); border-radius: 999px; padding: 3px 9px;
+}
 .schaufenster-info h3 { font-size: 28px; color: var(--ui-text); margin-bottom: 12px; }
 .schaufenster-info p { font-size: 17px; color: color-mix(in srgb, var(--ui-text) 86%, var(--ui-text-dim)); }
 .schaufenster-liste { list-style: none; padding: 0; margin: 16px 0 22px; display: grid; gap: 8px; }
@@ -391,6 +397,7 @@ td { border-bottom: 1px solid var(--sidewalk); padding: 6px; vertical-align: top
 /* Visual Image-Backed Feature Tiles (Minecraft / Halo "Discover" style) */
 .kachel-intro { max-width: 680px; margin-bottom: 24px; font-size: 18px; }
 .kachel-raster { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+.kachel-raster.zu-dritt { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
 .kachel {
   display: flex; flex-direction: column; text-decoration: none; color: inherit;
   background: color-mix(in srgb, var(--sign-panel) 92%, transparent);

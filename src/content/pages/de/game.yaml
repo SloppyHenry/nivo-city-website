@@ -3,7 +3,7 @@ heading: Das Spiel
 description: Nivo City ist eine Lebenssimulation in der Neon-Stadt Nivo. Ehrlich arbeiten oder gaunern, mit Ruf, Akte, Polizei und Justiz, Besitz, Wohnungen und Karten-Editor. Allein oder mit anderen auf einem dedizierten Server.
 sections:
   - type: split
-    image: { src: /bilder/laden.png, alt: "Hafenkran Nordkai 9, Altstadt-Häuser und Marktstände bei Nacht" }
+    image: { src: /bilder/wohnung.webp, alt: "Wohnzimmer mit goldenem Sofa, Holzboden und Reiherbild an der Wand", upcoming: true }
     imageRight: true
     label: Lebenssimulation
     title: Ein Leben aufbauen
@@ -21,7 +21,7 @@ sections:
         tag: Architektur & Wetter
         title: Köln, Bonn und endlose Neon-Schluchten
         accent: yellow
-        image: { src: /bilder/dom_regen.png, alt: "Kölner Dom im Regen mit leuchtenden Buntglasfenstern und spiegelndem Asphalt" }
+        image: { src: /bilder/dom.webp, alt: "Kölner Dom bei Nacht mit leuchtenden Buntglasfenstern zwischen Hochhäusern" }
         text: "Zwischen Wolkenkratzern und Neon-Hotels erhebt sich der Kölner Dom am Hauptbahnhof, dazu kommen Bonner Wahrzeichen, Altstadt, Hafen, Makro-Voxel-Bäume und wechselndes Nachtwetter."
         bullets:
           - "Detailreiche Voxel-Wahrzeichen mit leuchtenden Fassaden"
@@ -31,7 +31,7 @@ sections:
         tag: Innenräume & Wohnen
         title: Tür auf, rein – überall in der Stadt
         accent: cyan
-        image: { src: /bilder/laeden.png, alt: "Leuchtende Seitenstraße mit Läden und Bäumen bei Nacht" }
+        image: { src: /bilder/supermarkt.webp, alt: "Supermarkt mit besetzten Kassen, Regalen und Kundschaft", upcoming: true }
         text: "Wohnungen, Läden, Treppenhäuser und Aufzüge: Über 500 Gebäude lassen sich nahtlos betreten. Deine eigene Starter-Wohnung hat sogar einen reflektierenden Badspiegel für den Look-Editor."
         bullets:
           - "Starte in einer eigenen Wohnung mit Home-Marker (H) auf dem Navi"
@@ -41,7 +41,7 @@ sections:
         tag: Mobilität & Radio
         title: E-Auto, Autoradio, Laden und Live-Navigation
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Auto bei Nacht in einer Neon-Häuserschlucht" }
+        image: { src: /bilder/tuning.webp, alt: "Zwei getunte Autos mit Folien und rosa und türkisem Unterbodenlicht in der Altstadt" }
         text: "Steig ein, dreh per Mausrad durch die Radiosender und fahr los: Mit Minimap im Glas-HUD, großer Karte (M), schnellster Route und synchronisierter 3D-Karte in NivOS."
         bullets:
           - "Autoradio mit eigenen Sendern, Logos und Mediathek – im Spiel und am Handy"
@@ -57,6 +57,31 @@ sections:
           - "Neun Monitor-Köpfe, Gesichter, Haare, Outfits und Gehäusefarben"
           - "Deine Figur hält dein echtes NivOS-Handy, sobald du die App öffnest"
           - "Sichtbar für alle Mitspieler auf demselben Server"
+  - type: tiles
+    label: "Kommt mit der nächsten Version"
+    title: "Die Stadt wächst"
+    intro: "Große neue Gebäude, die du betreten kannst. In der aktuellen Version sind sie noch nicht enthalten."
+    items:
+      - tag: "Konzerte"
+        title: "In der Arena"
+        accent: yellow
+        image: { src: /bilder/arena_innen.webp, alt: "Volle Aurora Arena mit Publikum auf den Rängen und Leinwänden über der Bühne", upcoming: true }
+        text: "Foyer, Ränge und Innenraum sind begehbar, das Publikum füllt abends die Halle."
+      - tag: "Kino"
+        title: "Vorhang auf im Lumo Palast"
+        accent: pink
+        image: { src: /bilder/kinosaal.webp, alt: "Kinosaal mit roten Sitzreihen und einem gemalten Motorradrennen auf der Leinwand", upcoming: true }
+        text: "Mehrere Säle vom kleinen Raum bis zum großen Saal. Läuft der Film, geht das Licht aus."
+      - tag: "Flughafen"
+        title: "Terminal, Tower & Vorfeld"
+        accent: cyan
+        image: { src: /bilder/flughafen.webp, alt: "Flugzeuge nachts auf dem Vorfeld vor dem beleuchteten Terminal", upcoming: true }
+        text: "Ein Flughafen mit Gates, Fluggastbrücken, Kontrollturm und Flugzeugen an ihren Plätzen."
+      - tag: "Stadt"
+        title: "Wachen & Bowlingcenter"
+        accent: orange
+        image: { src: /bilder/feuerwehr.webp, alt: "Feuerwache mit drei leuchtenden Toren unter dem Vollmond", upcoming: true }
+        text: "Feuerwache, Polizei und Klinik sind eingerichtet, dazu öffnet ein Bowlingcenter."
   - type: cards
     label: Systeme
     title: Wer bist du?
@@ -85,7 +110,7 @@ sections:
       - tag: Welt-Editor
         title: Die Stadt gehört dir
         accent: yellow
-        image: { src: /bilder/baumodus.png, alt: "Karten-Editor mit Werkzeugleiste über Neontal" }
+        image: { src: /bilder/karteneditor.webp, alt: "Karteneditor mit Werkzeugleisten über den Hochhäusern von Neontal" }
         text: "Straßen samt Höhenprofilen, echte Flüsse & Seen, Gelände-Pinsel mit Erosion und Haus-Browser – auch per Gamepad."
       - tag: Begleiter
         title: Dein Handy, echt
@@ -109,5 +134,5 @@ sections:
   - type: cta
     title: Bereit für deine erste Nacht?
     text: Lade Nivo City kostenlos für Windows, macOS oder Linux herunter.
-    image: /bilder/dom.png
+    image: /bilder/regen.webp
     button: { label: Jetzt kostenlos laden, link: "@download", primary: true }

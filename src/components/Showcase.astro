@@ -1,6 +1,7 @@
 ---
 // Interactive tabbed showcase (e.g. "Choose your path", "Explore the city").
 import type { Lang } from "../i18n/ui";
+import Picture from "./Picture.astro";
 import { isExternal, resolveLink } from "../lib/links";
 
 interface Item {
@@ -9,7 +10,7 @@ interface Item {
   title: string;
   text: string;
   bullets: string[];
-  image: { src: string; alt: string; caption?: string };
+  image: { src: string; alt: string; caption?: string; upcoming?: boolean };
   accent?: "cyan" | "pink" | "yellow" | "green" | "orange" | "violet";
   button?: { label: string; link: string; primary?: boolean };
 }
@@ -63,7 +64,7 @@ const rel = (link: string) => (isExternal(link) ? "noopener" : undefined);
         data-panel-index={idx}
       >
         <div class="schaufenster-bild">
-          <img class="bild" src={item.image.src} alt={item.image.alt} loading={idx === 0 ? "eager" : "lazy"} />
+          <Picture lang={lang} src={item.image.src} alt={item.image.alt} upcoming={item.image.upcoming} />
           {item.tag && <span class="bild-tag">{item.tag}</span>}
         </div>
         <div class="schaufenster-info">

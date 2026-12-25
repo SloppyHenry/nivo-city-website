@@ -6,7 +6,7 @@ import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
 const link = z.object({ label: z.string(), link: z.string(), primary: z.boolean().default(false) });
-const image = z.object({ src: z.string(), alt: z.string(), caption: z.string().optional() });
+const image = z.object({ src: z.string(), alt: z.string(), caption: z.string().optional(), upcoming: z.boolean().default(false) });
 const accent = z.enum(["cyan", "pink", "yellow", "green", "orange", "violet"]).optional();
 
 const section = z.discriminatedUnion("type", [

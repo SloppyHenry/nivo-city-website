@@ -8,6 +8,7 @@ import { isExternal, resolveLink } from "../lib/links";
 import { getReleases, latestStable } from "../lib/releases";
 import AppDownload from "./AppDownload.astro";
 import Downloads from "./Downloads.astro";
+import Picture from "./Picture.astro";
 import News from "./News.astro";
 import ReleaseNotes from "./ReleaseNotes.astro";
 import Showcase from "./Showcase.astro";
@@ -20,6 +21,7 @@ const current = latestStable(await getReleases());
 const href = (link: string) => resolveLink(lang, link);
 const rel = (link: string) => (isExternal(link) ? "noopener" : undefined);
 const md = (text: string) => marked.parse(text, { async: false });
+const pic = (i: { src: string; alt: string; upcoming?: boolean }) => ({ src: i.src, alt: i.alt, upcoming: i.upcoming });
 const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", orange: "rot", violet: "violett" } as const;
 ---
 {sections.map((s) => {
@@ -54,13 +56,13 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
           {s.label && <span class="etikett">{s.label}</span>}
           <h2>{s.title}</h2>
           {s.intro && <p class="leise kachel-intro">{s.intro}</p>}
-          <div class="kachel-raster">
+          <div class={s.items.length % 3 === 0 ? "kachel-raster zu-dritt" : "kachel-raster"}>
             {s.items.map((item) => {
               const cls = `kachel ${item.accent ? `akzent-${colour[item.accent]}` : ""}`;
               const inner = (
                 <>
                   <div class="kachel-bild">
-                    <img class="bild" src={item.image.src} alt={item.image.alt} loading="lazy" />
+                    <Picture lang={lang} {...pic(item.image)} />
                     {item.tag && <span class="bild-tag">{item.tag}</span>}
                   </div>
                   <div class="kachel-text">
@@ -107,7 +109,7 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
         </section>
       );
     case "split": {
-      const img = <div class="rahmen"><img class="bild" src={s.image.src} alt={s.image.alt} loading="lazy" /></div>;
+      const img = <div class="rahmen"><Picture lang={lang} {...pic(s.image)} /></div>;
       return (
         <div class={s.imageRight ? "zwei rechts" : "zwei"}>
           {!s.imageRight && img}
@@ -127,12 +129,12 @@ const colour = { cyan: "cyan", pink: "pink", yellow: "gelb", green: "gruen", ora
           {s.label && <span class="etikett">{s.label}</span>}
           <h2>{s.title}</h2>
           <div class="galerie">
-            {s.images.map((i, n) => <figure><a href={`#bild-${n}`}><img class="bild" src={i.src} alt={i.alt} loading="lazy" /></a>{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
+            {s.images.map((i, n) => <figure><a href={`#bild-${n}`}><Picture lang={lang} {...pic(i)} /></a>{i.caption && <figcaption>{i.caption}</figcaption>}</figure>)}
           </div>
           {s.images.map((i, n) => (
             <div class="vollbild" id={`bild-${n}`}>
               <a class="zu" href="#_" aria-label="×">×</a>
-              <img src={i.src} alt={i.alt} loading="lazy" />
+              <Picture lang={lang} src={i.src} alt={i.alt} class="gross" />
               {i.caption && <p>{i.caption}</p>}
             </div>
           ))}

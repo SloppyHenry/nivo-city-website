@@ -5,6 +5,7 @@ import type { Lang } from "../i18n/ui";
 import { formatDate, useTranslations } from "../i18n/utils";
 import { resolveLink } from "../lib/links";
 import { getReleases, latestStable } from "../lib/releases";
+import Picture from "./Picture.astro";
 import ReleaseCard from "./ReleaseCard.astro";
 
 interface Props { lang: Lang; count: number }
@@ -26,7 +27,7 @@ const posts = (await getCollection("news", (p) => p.id.startsWith(`${lang}/`) &&
       <article class="karte news-karte">
         {p.data.image && (
           <div class="news-bild">
-            <img class="bild" src={p.data.image} alt="" loading="lazy" />
+            <Picture lang={lang} src={p.data.image} alt="" />
             {p.data.tag && <span class="bild-tag">{p.data.tag}</span>}
           </div>
         )}

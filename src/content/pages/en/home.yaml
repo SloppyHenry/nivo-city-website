@@ -3,7 +3,7 @@ sections:
   - type: hero
     label: Early Access · Free
     text: In Nivo it's always night. You arrive with nothing. Who you become is up to you.
-    image: /bilder/strasse.png
+    image: /bilder/strasse.webp
     buttons:
       - { label: Download for free, link: "@download", primary: true }
       - { label: Explore the game, link: "@game" }
@@ -16,19 +16,19 @@ sections:
       - tag: Open World
         title: Every building is open
         accent: cyan
-        image: { src: /bilder/dom.png, alt: "Cologne Cathedral and skyscrapers in the neon night" }
+        image: { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises" }
         text: "Flats, shops, stairwells and the cathedral by the main station – open the door and step inside."
         link: "@game"
       - tag: Mobility
         title: Electric car, radio & live navi
         accent: pink
-        image: { src: /bilder/auto.png, alt: "Car driving through a neon skyscraper canyon at night" }
+        image: { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town" }
         text: "Drive yourself through the night, tune the car radio, recharge at stations and follow live routes."
         link: "@game"
       - tag: World Editor
         title: Build your own district
         accent: yellow
-        image: { src: /bilder/baumodus.png, alt: "Redesigned map editor with glass tool rail over Neontal" }
+        image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
         text: "Lay out roads, elevation profiles, rivers & lakes, terrain brushes and buildings – also with gamepad & Steam Deck."
         link: "@download"
       - tag: Companion App
@@ -37,6 +37,41 @@ sections:
         image: { src: /bilder/nivos.png, alt: "NivOS companion app showing home screen, 3D navigation and music app" }
         text: "Money, property market, radio, order market, taxi and live 3D navi right on your real smartphone."
         link: "@app"
+  - type: tiles
+    label: "Coming with the next version"
+    title: "New places for your nights"
+    intro: "This is what we are building right now. It is not part of the current download yet."
+    items:
+      - tag: "Concerts"
+        title: "Aurora Arena"
+        accent: yellow
+        image: { src: /bilder/arena.webp, alt: "Aurora Arena at night with its glowing arch and concert posters", upcoming: true }
+        text: "Every evening a support act plays before the main band. All bands were invented for Nivo."
+      - tag: "Cinema"
+        title: "Lumo Palace & drive-in"
+        accent: pink
+        image: { src: /bilder/kino.webp, alt: "Front of the Lumo cinema palace with pink neon lettering and light bulbs", upcoming: true }
+        text: "Find a seat with your friends or park your car in front of the big screen."
+      - tag: "Nightlife"
+        title: "Clubs, pubs & bars"
+        accent: violet
+        image: { src: /bilder/club.webp, alt: "Large disco with light beams, a dance floor and guests at the bar", upcoming: true }
+        text: "Large disco, techno club, Irish pub or pool bar: the guests are already there."
+      - tag: "On the water"
+        title: "Party ship & boats"
+        accent: cyan
+        image: { src: /bilder/partyschiff.webp, alt: "Party ship Libella with guests and string lights in front of the skyline", upcoming: true }
+        text: "Party on the Libella with a view of the skyline or steer a boat along the river yourself."
+      - tag: "Subway"
+        title: "Take the U1 across town"
+        accent: orange
+        image: { src: /bilder/ubahn.webp, alt: "Subway train of line U1 with open doors at the platform", upcoming: true }
+        text: "Down the stairs, step in and ride: line U1 connects stations across Neontal."
+      - tag: "Diving"
+        title: "Below the surface"
+        accent: green
+        image: { src: /bilder/unterwasser.webp, alt: "Glowing corals on the bed below the shimmering surface of the water", upcoming: true }
+        text: "Swim and dive down to glowing corals and fish."
   - type: showcase
     label: Choose your path
     title: How do you play Nivo?
@@ -58,7 +93,7 @@ sections:
         tag: Reputation, Heat & Record
         title: A double life pays – until it doesn't
         accent: pink
-        image: { src: /bilder/regen.png, alt: "Rainy neon street with diner sign and wet asphalt reflections" }
+        image: { src: /bilder/regen.webp, alt: "Rainy night at a crossing with a glowing record shop and skyscrapers" }
         text: "Everyone in Nivo is watching: citizens talk, police investigate and employers read your record. Risk pays fast, but leaves traces."
         bullets:
           - "Two tracks: Standing (0–100) and Street cred (0–100)"
@@ -82,7 +117,7 @@ sections:
         tag: Map Editor & Multiplayer
         title: Shape your own city – solo or together
         accent: green
-        image: { src: /bilder/baumodus.png, alt: "Map editor with tool rail over the city at night" }
+        image: { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal" }
         text: "In the redesigned map editor you lay out roads with elevation profiles, carve real rivers and lakes, sculpt terrain and place hundreds of buildings."
         bullets:
           - "Tool rail for streets, districts, macro-voxel greenery, water, terrain & houses"
@@ -97,7 +132,7 @@ sections:
       - { title: Price, stat: "€0", accent: yellow, text: "No real money. No loot boxes." }
       - { title: Platforms, stat: "3", accent: violet, text: "Windows, macOS, Linux." }
   - type: split
-    image: { src: /bilder/laden.png, alt: "Nordkai 9 harbor crane, gabled old-town buildings and market stalls at night" }
+    image: { src: /bilder/schnee.webp, alt: "Snow-covered old-town street at night with colourful neon signs" }
     imageRight: true
     label: Living city
     title: Residents with real daily routines
@@ -123,16 +158,18 @@ sections:
     label: From the game
     title: Nivo by night
     images:
-      - { src: /bilder/regen.png, alt: "Rainy neon street with diner sign and wet asphalt reflections", caption: "Rainy night by the diner" }
-      - { src: /bilder/dom.png, alt: "Cologne Cathedral and skyscrapers in the neon night", caption: "Cathedral Square" }
-      - { src: /bilder/baumodus.png, alt: "Redesigned map editor with tool rail over Neontal", caption: "Map editor" }
-      - { src: /bilder/auto.png, alt: "Car driving through a neon skyscraper canyon at night", caption: "Night drive downtown" }
-      - { src: /bilder/dom_regen.png, alt: "Cologne Cathedral in the rain with glistening pavement", caption: "Rain at the cathedral" }
-      - { src: /bilder/boulevard.png, alt: "Boulevard with skyscrapers and glowing macro-voxel trees", caption: "Tower District" }
-      - { src: /bilder/laden.png, alt: "Nordkai 9 harbor crane and market stalls at night", caption: "Nordkai & Old Town" }
-      - { src: /bilder/figuren.png, alt: "Character editor with monitor-head avatar against night skyline", caption: "Character editor" }
-      - { src: /bilder/navi.png, alt: "In-game glass HUD with full navigation map", caption: "Glass HUD & Navi" }
-      - { src: /bilder/hafen.png, alt: "Harbor and container cranes from above at night", caption: "Vela Harbor" }
+      - { src: /bilder/skyline.webp, alt: "Neontal skyline at night with its lights mirrored in the water", caption: "Waterfront skyline" }
+      - { src: /bilder/dom.webp, alt: "Cologne Cathedral at night with glowing stained glass between high-rises", caption: "The cathedral at night" }
+      - { src: /bilder/regen.webp, alt: "Rainy night at a crossing with a glowing record shop and skyscrapers", caption: "Rainy night" }
+      - { src: /bilder/schnee.webp, alt: "Snow-covered old-town street at night with colourful neon signs", caption: "Snow in the old town" }
+      - { src: /bilder/hafen.webp, alt: "Container ship below the cranes at Nordkai 9 at night", caption: "Nordkai 9", upcoming: true }
+      - { src: /bilder/tuning.webp, alt: "Two tuned cars with wraps and pink and cyan underglow in the old town", caption: "Tuned for the night" }
+      - { src: /bilder/karteneditor.webp, alt: "Map editor with its tool bars above the high-rises of Neontal", caption: "Map editor" }
+      - { src: /bilder/arena_innen.webp, alt: "Packed Aurora Arena with a crowd in the stands and screens above the stage", caption: "Concert at the Aurora Arena", upcoming: true }
+      - { src: /bilder/flughafen.webp, alt: "Aircraft on the apron in front of the lit terminal at night", caption: "On the apron", upcoming: true }
+      - { src: /bilder/kinosaal.webp, alt: "Cinema hall with red seats and a painted motorbike race on the screen", caption: "Hall at the Lumo Palace", upcoming: true }
+      - { src: /bilder/supermarkt.webp, alt: "Supermarket with staffed tills, shelves and customers", caption: "At the supermarket", upcoming: true }
+      - { src: /bilder/feuerwehr.webp, alt: "Fire station with three lit gates below the full moon", caption: "Fire station at full moon", upcoming: true }
   - type: news
     count: 3
   - type: faq
@@ -147,5 +184,5 @@ sections:
   - type: cta
     title: Nivo is waiting.
     text: Free. Windows, macOS, Linux. Alone or online.
-    image: /bilder/skyline.png
+    image: /bilder/skyline.webp
     button: { label: Download now, link: "@download", primary: true }
